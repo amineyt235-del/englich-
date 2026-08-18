@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>درج المفردات — Oxford 3000</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wood-dark:#17231F;
+    --wood:#1F312B;
+    --wood-light:#2A4038;
+    --ivory:#FBF6EA;
+    --ivory-dim:#F1E9D6;
+    --ink:#22271F;
+    --ink-soft:#5B6357;
+    --sage:#4C7A66;
+    --sage-dark:#375A4B;
+    --brass:#C79A3E;
+    --brass-light:#E7C876;
+    --rust:#B4482F;
+    --rust-light:#D97052;
+    --line: rgba(34,39,31,0.14);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background: radial-gradient(1200px 800px at 50% -10%, #223932 0%, var(--wood-dark) 60%);
+    color: var(--ivory);
+    font-family:'Tajawal',sans-serif;
+    min-height:100vh;
+    padding: 18px 14px 60px;
+  }
+  .wrap{max-width:520px;margin:0 auto;}
+  .brand{
+    text-align:center;
+    padding: 14px 0 18px;
+  }
+  .brand .tag{
+    font-family:'Special Elite',monospace;
+    letter-spacing:2px;
+    font-size:11px;
+    color: var(--brass-light);
+    text-transform:uppercase;
+    opacity:.85;
+  }
+  .brand h1{
+    margin:6px 0 2px;
+    font-size:26px;
+    font-weight:900;
+  }
+  .brand p{margin:0;color:#C9D6CC;font-size:13px;}
+
+  .drawer{
+    background: linear-gradient(180deg, var(--wood-light), var(--wood));
+    border:1px solid rgba(199,154,62,0.25);
+    border-radius:16px;
+    padding:16px;
+    margin-bottom:14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.04);
+  }
+  .drawer-label{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-bottom:12px;
+  }
+  .drawer-label .name{
+    font-family:'Special Elite',monospace;
+    color:var(--brass-light);
+    font-size:12px;
+    letter-spacing:1px;
+  }
+  .level-pill{
+    display:inline-flex;align-items:center;gap:6px;
+    background: rgba(199,154,62,0.14);
+    border:1px solid rgba(199,154,62,0.4);
+    color:var(--brass-light);
+    padding:3px 10px;border-radius:999px;
+    font-size:12px; font-weight:700;
+  }
+
+  .progress-row{display:flex;gap:10px;margin-bottom:6px;}
+  .stat{
+    flex:1;
+    background: rgba(0,0,0,0.18);
+    border-radius:12px;
+    padding:12px 10px;
+    text-align:center;
+  }
+  .stat .num{font-size:20px;font-weight:900;color:var(--ivory);}
+  .stat .lbl{font-size:11px;color:#B9C6BE;margin-top:2px;}
+
+  .bar-track{
+    height:8px;background:rgba(0,0,0,0.25);border-radius:6px;overflow:hidden;margin-top:12px;
+  }
+  .bar-fill{
+    height:100%;
+    background: linear-gradient(90deg, var(--sage), var(--brass));
+    border-radius:6px;
+    transition: width .4s ease;
+  }
+  .bar-caption{display:flex;justify-content:space-between;font-size:11px;color:#B9C6BE;margin-top:6px;}
+
+  .btn{
+    display:block; width:100%;
+    border:none; border-radius:12px;
+    padding:14px 16px;
+    font-family:'Tajawal',sans-serif;
+    font-weight:700; font-size:15px;
+    cursor:pointer;
+    margin-top:10px;
+    transition: transform .12s ease, filter .12s ease;
+  }
+  .btn:active{transform:scale(0.98);}
+  .btn-primary{
+    background: linear-gradient(180deg, var(--sage), var(--sage-dark));
+    color:#F4FBF6;
+    box-shadow: 0 6px 14px rgba(76,122,102,0.35);
+  }
+  .btn-brass{
+    background: linear-gradient(180deg, var(--brass-light), var(--brass));
+    color:#2A2103;
+    box-shadow: 0 6px 14px rgba(199,154,62,0.3);
+  }
+  .btn-ghost{
+    background: rgba(255,255,255,0.06);
+    color: var(--ivory);
+    border:1px solid rgba(255,255,255,0.14);
+  }
+  .btn-rust{
+    background: linear-gradient(180deg, var(--rust-light), var(--rust));
+    color:#FFF3EE;
+  }
+  .btn[disabled]{opacity:.45; cursor:not-allowed;}
+  .btn-row{display:flex; gap:10px;}
+  .btn-row .btn{margin-top:10px;}
+
+  .section-title{
+    font-family:'Special Elite',monospace;
+    color:var(--brass-light);
+    font-size:12px;
+    letter-spacing:1.5px;
+    margin: 4px 2px 8px;
+    text-transform:uppercase;
+  }
+
+  .boxes{display:flex; gap:8px; margin-top:4px;}
+  .box-tab{
+    flex:1;
+    background: rgba(0,0,0,0.18);
+    border:1px solid rgba(255,255,255,0.06);
+    border-radius:10px;
+    text-align:center;
+    padding:9px 4px;
+  }
+  .box-tab .n{font-size:16px;font-weight:900;color:var(--brass-light);}
+  .box-tab .l{font-size:10px;color:#AEBAB2;margin-top:2px;}
+
+  .settings-row{
+    display:flex;align-items:center;justify-content:space-between;
+    background: rgba(0,0,0,0.18);
+    border-radius:12px; padding:10px 12px; margin-top:10px;
+  }
+  .settings-row span{font-size:13px;color:#D7E1DB;}
+  .stepper{display:flex;align-items:center;gap:10px;}
+  .stepper button{
+    width:30px;height:30px;border-radius:8px;border:none;
+    background: rgba(199,154,62,0.2); color:var(--brass-light);
+    font-size:16px; cursor:pointer; font-weight:900;
+  }
+  .stepper .val{min-width:26px; text-align:center; font-weight:900;}
+
+  /* Card / Session View */
+  .session{display:none;}
+  .session.active{display:block;}
+  .home.hidden, .drawer.hidden{display:none;}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .topbar button.back{
+    background:none;border:none;color:var(--brass-light);font-size:14px;cursor:pointer;
+    display:flex;align-items:center;gap:6px; padding:6px 2px;
+  }
+  .counter{font-family:'Special Elite',monospace;font-size:12px;color:#B9C6BE;}
+
+  .card-stage{
+    perspective:1200px;
+    margin: 10px 0 16px;
+  }
+  .card{
+    position:relative;
+    height:280px;
+    border-radius:14px;
+    cursor:pointer;
+    transform-style:preserve-3d;
+    transition: transform .5s cubic-bezier(.2,.7,.3,1);
+  }
+  .card.flipped{transform:rotateY(180deg);}
+  .face{
+    position:absolute; inset:0;
+    backface-visibility:hidden;
+    border-radius:14px;
+    background: var(--ivory);
+    color:var(--ink);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:22px;
+    box-shadow: 0 14px 32px rgba(0,0,0,0.4), inset 0 0 0 1px rgba(0,0,0,0.05);
+    background-image:
+      linear-gradient(var(--ivory), var(--ivory)),
+      repeating-linear-gradient(180deg, transparent, transparent 27px, rgba(34,39,31,0.06) 28px);
+    background-blend-mode: normal;
+  }
+  .face .tab{
+    position:absolute; top:0; right:22px;
+    background:var(--rust);
+    color:#fff; font-family:'Special Elite',monospace; font-size:10px;
+    padding:4px 10px; border-radius:0 0 6px 6px;
+    letter-spacing:1px;
+  }
+  .face-back{
+    transform:rotateY(180deg);
+    justify-content:flex-start;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .word-en{
+    font-family:'Special Elite',monospace;
+    font-size:34px;
+    text-align:center;
+    color:var(--ink);
+    line-height:1.25;
+    word-break:break-word;
+  }
+  .word-pos{
+    margin-top:10px;
+    font-size:13px;
+    color:var(--ink-soft);
+    font-style:italic;
+  }
+  .hint{
+    position:absolute; bottom:14px; font-size:11px; color:#8B9484;
+  }
+  .translation-box{
+    width:100%;
+    text-align:center;
+    margin-bottom:16px;
+  }
+  .translation-word{
+    font-size:30px;
+    font-weight:900;
+    color:var(--rust);
+    line-height:1.3;
+    word-break:break-word;
+  }
+  .translation-loading{
+    font-size:13px;
+    color:var(--ink-soft);
+    font-family:'Special Elite',monospace;
+  }
+  .translation-error{
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+  .quiz-options{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    margin-bottom:14px;
+  }
+  .quiz-option{
+    width:100%;
+    text-align:center;
+    padding:11px 10px;
+    border-radius:10px;
+    border:1px solid rgba(34,39,31,0.16);
+    background: rgba(0,0,0,0.03);
+    color: var(--ink);
+    font-family:'Tajawal',sans-serif;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    transition: transform .1s ease, filter .1s ease;
+  }
+  .quiz-option:active{transform:scale(0.98);}
+  .quiz-option.correct{
+    background: rgba(76,122,102,0.18);
+    border-color: var(--sage);
+    color: var(--sage-dark);
+  }
+  .quiz-option.wrong{
+    background: rgba(180,72,47,0.16);
+    border-color: var(--rust);
+    color: var(--rust);
+  }
+  .quiz-option:disabled{cursor:default;}
+  .note-area{
+    width:100%;
+  }
+  .note-area label{
+    display:block; font-size:12px; color:var(--ink-soft); margin-bottom:6px; text-align:center;
+  }
+  .note-area textarea{
+    width:100%; height:120px; resize:none;
+    border:1px dashed rgba(34,39,31,0.3);
+    border-radius:8px; background:rgba(0,0,0,0.02);
+    padding:10px; font-family:'Tajawal',sans-serif; font-size:14px; color:var(--ink);
+    direction:rtl;
+  }
+
+  .review-actions{display:flex; gap:10px; margin-top:2px;}
+  .review-actions .btn{margin-top:0;}
+
+  .empty-state{
+    text-align:center; padding:40px 16px;
+    color:#C9D6CC;
+  }
+  .empty-state .big{font-size:40px;margin-bottom:10px;}
+
+  .toast{
+    position:fixed; bottom:20px; left:50%; transform:translateX(-50%);
+    background: var(--brass); color:#2A2103; font-weight:700;
+    padding:10px 18px; border-radius:999px; font-size:13px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.4);
+    opacity:0; pointer-events:none; transition:opacity .3s ease, bottom .3s ease;
+    z-index:50;
+  }
+  .toast.show{opacity:1; bottom:30px;}
+
+  .finish-wrap{text-align:center; padding:20px 10px;}
+  .finish-wrap .big{font-size:44px;}
+  .finish-wrap h2{margin:8px 0 4px;}
+  .finish-wrap p{color:#C9D6CC; font-size:14px; margin:0 0 4px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand">
+    <div class="tag">Oxford 3000 · A1 → B2</div>
+    <h1>درج المفردات</h1>
+    <p>احفظ كلمة كلمة، بالترتيب، ولا تنسَ ما حفظته</p>
+  </div>
+
+  <div id="loadingBox" class="drawer"><div class="empty-state">...جارِ التحميل</div></div>
+
+  <div id="homeView" style="display:none;">
+
+    <div class="drawer">
+      <div class="drawer-label">
+        <span class="name">تقدّمك العام</span>
+        <span class="level-pill" id="levelPill">A1</span>
+      </div>
+      <div class="progress-row">
+        <div class="stat"><div class="num" id="learnedCount">0</div><div class="lbl">كلمة محفوظة</div></div>
+        <div class="stat"><div class="num" id="dueCount">0</div><div class="lbl">بانتظار المراجعة</div></div>
+        <div class="stat"><div class="num" id="streakCount">0</div><div class="lbl">أيام متتالية</div></div>
+      </div>
+      <div class="bar-track"><div class="bar-fill" id="progBar" style="width:0%"></div></div>
+      <div class="bar-caption"><span id="progText">0 / 3308</span><span id="progPct">0%</span></div>
+    </div>
+
+    <div class="drawer">
+      <div class="drawer-label"><span class="name">حفظ كلمات جديدة</span></div>
+      <div class="settings-row">
+        <span>عدد الكلمات اليوم</span>
+        <div class="stepper">
+          <button id="decBtn">−</button>
+          <span class="val" id="dailyVal">10</span>
+          <button id="incBtn">+</button>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="startLearnBtn">ابدأ حفظ كلمات جديدة</button>
+      <div id="todayDoneMsg" style="display:none; text-align:center; font-size:12px; color:var(--brass-light); margin-top:10px;">
+        ✓ أنهيت حفظ كلمات اليوم — عد غدًا لدرج جديد
+      </div>
+    </div>
+
+    <div class="drawer">
+      <div class="drawer-label"><span class="name">صناديق المراجعة (Leitner)</span></div>
+      <div class="boxes">
+        <div class="box-tab"><div class="n" id="box1n">0</div><div class="l">صندوق 1</div></div>
+        <div class="box-tab"><div class="n" id="box2n">0</div><div class="l">صندوق 2</div></div>
+        <div class="box-tab"><div class="n" id="box3n">0</div><div class="l">صندوق 3</div></div>
+        <div class="box-tab"><div class="n" id="box4n">0</div><div class="l">صندوق 4</div></div>
+        <div class="box-tab"><div class="n" id="box5n">0</div><div class="l">صندوق 5</div></div>
+      </div>
+      <button class="btn btn-brass" id="startReviewBtn">راجع الكلمات المستحقة الآن</button>
+      <button class="btn btn-ghost" id="reviewAnyBtn">مراجعة حرة لكل الكلمات المحفوظة</button>
+    </div>
+
+  </div>
+
+  <!-- LEARN SESSION -->
+  <div id="learnView" class="session">
+    <div class="topbar">
+      <button class="back" onclick="goHome()">‹ رجوع</button>
+      <span class="counter" id="learnCounter">1 / 10</span>
+    </div>
+    <div class="card-stage">
+      <div class="card" id="learnCard" onclick="flipLearnCard()">
+        <div class="face">
+          <span class="tab" id="learnLevelTab">A1</span>
+          <div class="word-en" id="learnWord">word</div>
+          <div class="word-pos" id="learnPos">n.</div>
+          <span class="hint">اضغط لقلب البطاقة</span>
+        </div>
+        <div class="face face-back">
+          <div class="translation-box" id="learnTranslationBox">
+            <div class="translation-loading">...جارِ الترجمة</div>
+          </div>
+          <div class="note-area">
+            <label>ملاحظتك الخاصة (اختياري) — أضف مثالاً أو رابطًا ذهنيًا</label>
+            <textarea id="learnNote" placeholder="مثال: أتذكرها بواسطة..." onclick="event.stopPropagation()"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="learnNextBtn">التالية ›</button>
+  </div>
+
+  <!-- FINISH TODAY VIEW -->
+  <div id="finishView" class="session">
+    <div class="drawer finish-wrap">
+      <div class="big">📚</div>
+      <h2>أحسنت!</h2>
+      <p id="finishSummary">حفظت 10 كلمات جديدة اليوم</p>
+      <p style="font-size:13px;">الآن سنراجعها سريعًا لترسيخها في الذاكرة</p>
+      <button class="btn btn-primary" onclick="finishToReview()">ابدأ المراجعة الآن</button>
+      <button class="btn btn-ghost" onclick="goHome()">لاحقًا، ارجع للرئيسية</button>
+    </div>
+  </div>
+
+  <!-- REVIEW SESSION -->
+  <div id="reviewView" class="session">
+    <div class="topbar">
+      <button class="back" onclick="goHome()">‹ رجوع</button>
+      <span class="counter" id="reviewCounter">1 / 10</span>
+    </div>
+    <div class="card-stage">
+      <div class="card" id="reviewCard" onclick="flipReviewCard()">
+        <div class="face">
+          <span class="tab" id="reviewLevelTab">A1</span>
+          <div class="word-en" id="reviewWord">word</div>
+          <div class="word-pos" id="reviewPos">n.</div>
+          <span class="hint">فكّر بمعناها، ثم اضغط لعرض 5 خيارات</span>
+        </div>
+        <div class="face face-back">
+          <div class="translation-box" id="reviewQuizBox">
+            <div class="translation-loading">...جارِ تحضير الخيارات</div>
+          </div>
+          <div class="note-area">
+            <label>ملاحظتك</label>
+            <textarea id="reviewNote" placeholder="لا توجد ملاحظة بعد" onclick="event.stopPropagation()"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="review-actions">
+      <button class="btn btn-primary" id="reviewNextBtn" disabled>اختر الإجابة الصحيحة أولاً</button>
+    </div>
+  </div>
+
+  <!-- REVIEW EMPTY -->
+  <div id="reviewEmptyView" class="session">
+    <div class="drawer empty-state">
+      <div class="big">🌿</div>
+      <h2 style="color:var(--ivory)">لا توجد كلمات مستحقة الآن</h2>
+      <p>أحسنت، أنت محدَّث! عد لاحقًا حسب جدول الصناديق، أو راجع بحرية كل ما حفظته.</p>
+      <button class="btn btn-ghost" onclick="goHome()">رجوع للرئيسية</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const MASTER = [{"id":0,"w":"a, an","p":"indefinite article","lv":"A1"},{"id":1,"w":"about","p":"prep., adv.","lv":"A1"},{"id":2,"w":"above","p":"prep., adv.","lv":"A1"},{"id":3,"w":"across","p":"prep., adv.","lv":"A1"},{"id":4,"w":"action","p":"n.","lv":"A1"},{"id":5,"w":"activity","p":"n.","lv":"A1"},{"id":6,"w":"actor","p":"n.","lv":"A1"},{"id":7,"w":"actress","p":"n.","lv":"A1"},{"id":8,"w":"add","p":"v.","lv":"A1"},{"id":9,"w":"address","p":"n.","lv":"A1"},{"id":10,"w":"adult","p":"n.","lv":"A1"},{"id":11,"w":"advice","p":"n.","lv":"A1"},{"id":12,"w":"afraid","p":"adj.","lv":"A1"},{"id":13,"w":"after","p":"prep.","lv":"A1"},{"id":14,"w":"afternoon","p":"n.","lv":"A1"},{"id":15,"w":"again","p":"adv.","lv":"A1"},{"id":16,"w":"age","p":"n.","lv":"A1"},{"id":17,"w":"ago","p":"adv.","lv":"A1"},{"id":18,"w":"agree","p":"v.","lv":"A1"},{"id":19,"w":"air","p":"n.","lv":"A1"},{"id":20,"w":"airport","p":"n.","lv":"A1"},{"id":21,"w":"all","p":"det., pron.","lv":"A1"},{"id":22,"w":"also","p":"adv.","lv":"A1"},{"id":23,"w":"always","p":"adv.","lv":"A1"},{"id":24,"w":"amazing","p":"adj.","lv":"A1"},{"id":25,"w":"and","p":"conj.","lv":"A1"},{"id":26,"w":"angry","p":"adj.","lv":"A1"},{"id":27,"w":"animal","p":"n.","lv":"A1"},{"id":28,"w":"another","p":"det./pron.","lv":"A1"},{"id":29,"w":"answer","p":"n., v.","lv":"A1"},{"id":30,"w":"any","p":"det., pron.","lv":"A1"},{"id":31,"w":"anyone","p":"pron.","lv":"A1"},{"id":32,"w":"anything","p":"pron.","lv":"A1"},{"id":33,"w":"apartment","p":"n.","lv":"A1"},{"id":34,"w":"apple","p":"n.","lv":"A1"},{"id":35,"w":"April","p":"n.","lv":"A1"},{"id":36,"w":"area","p":"n.","lv":"A1"},{"id":37,"w":"arm","p":"n.","lv":"A1"},{"id":38,"w":"around","p":"prep., adv.","lv":"A1"},{"id":39,"w":"arrive","p":"v.","lv":"A1"},{"id":40,"w":"art","p":"n.","lv":"A1"},{"id":41,"w":"article","p":"n.","lv":"A1"},{"id":42,"w":"artist","p":"n.","lv":"A1"},{"id":43,"w":"as","p":"prep.","lv":"A1"},{"id":44,"w":"ask","p":"v.","lv":"A1"},{"id":45,"w":"at","p":"prep.","lv":"A1"},{"id":46,"w":"August","p":"n.","lv":"A1"},{"id":47,"w":"aunt","p":"n.","lv":"A1"},{"id":48,"w":"autumn","p":"n.","lv":"A1"},{"id":49,"w":"away","p":"adv.","lv":"A1"},{"id":50,"w":"baby","p":"n.","lv":"A1"},{"id":51,"w":"back","p":"n., adv.","lv":"A1"},{"id":52,"w":"bad","p":"adj.","lv":"A1"},{"id":53,"w":"bag","p":"n.","lv":"A1"},{"id":54,"w":"ball","p":"n.","lv":"A1"},{"id":55,"w":"banana","p":"n.","lv":"A1"},{"id":56,"w":"band","p":"n.","lv":"A1"},{"id":57,"w":"bank (money)","p":"n.","lv":"A1"},{"id":58,"w":"bath","p":"n.","lv":"A1"},{"id":59,"w":"bathroom","p":"n.","lv":"A1"},{"id":60,"w":"be","p":"v., auxiliary v.","lv":"A1"},{"id":61,"w":"beach","p":"n.","lv":"A1"},{"id":62,"w":"beautiful","p":"adj.","lv":"A1"},{"id":63,"w":"because","p":"conj.","lv":"A1"},{"id":64,"w":"become","p":"v.","lv":"A1"},{"id":65,"w":"bed","p":"n.","lv":"A1"},{"id":66,"w":"bedroom","p":"n.","lv":"A1"},{"id":67,"w":"beer","p":"n.","lv":"A1"},{"id":68,"w":"before","p":"prep.","lv":"A1"},{"id":69,"w":"begin","p":"v.","lv":"A1"},{"id":70,"w":"beginning","p":"n.","lv":"A1"},{"id":71,"w":"behind","p":"prep., adv.","lv":"A1"},{"id":72,"w":"believe","p":"v.","lv":"A1"},{"id":73,"w":"below","p":"adv., prep.","lv":"A1"},{"id":74,"w":"best","p":"adj.","lv":"A1"},{"id":75,"w":"better","p":"adj.","lv":"A1"},{"id":76,"w":"between","p":"prep.","lv":"A1"},{"id":77,"w":"bicycle","p":"n.","lv":"A1"},{"id":78,"w":"big","p":"adj.","lv":"A1"},{"id":79,"w":"bike","p":"n.","lv":"A1"},{"id":80,"w":"bill","p":"n.","lv":"A1"},{"id":81,"w":"bird","p":"n.","lv":"A1"},{"id":82,"w":"birthday","p":"n.","lv":"A1"},{"id":83,"w":"black","p":"adj., n.","lv":"A1"},{"id":84,"w":"blog","p":"n.","lv":"A1"},{"id":85,"w":"blonde","p":"adj.","lv":"A1"},{"id":86,"w":"blue","p":"adj., n.","lv":"A1"},{"id":87,"w":"boat","p":"n.","lv":"A1"},{"id":88,"w":"body","p":"n.","lv":"A1"},{"id":89,"w":"book","p":"n.","lv":"A1"},{"id":90,"w":"boot","p":"n.","lv":"A1"},{"id":91,"w":"bored","p":"adj.","lv":"A1"},{"id":92,"w":"boring","p":"adj.","lv":"A1"},{"id":93,"w":"born","p":"v.","lv":"A1"},{"id":94,"w":"both","p":"det./pron.","lv":"A1"},{"id":95,"w":"bottle","p":"n.","lv":"A1"},{"id":96,"w":"box","p":"n.","lv":"A1"},{"id":97,"w":"boy","p":"n.","lv":"A1"},{"id":98,"w":"boyfriend","p":"n.","lv":"A1"},{"id":99,"w":"bread","p":"n.","lv":"A1"},{"id":100,"w":"break","p":"v., n.","lv":"A1"},{"id":101,"w":"breakfast","p":"n.","lv":"A1"},{"id":102,"w":"bring","p":"v.","lv":"A1"},{"id":103,"w":"brother","p":"n.","lv":"A1"},{"id":104,"w":"brown","p":"adj., n.","lv":"A1"},{"id":105,"w":"build","p":"v.","lv":"A1"},{"id":106,"w":"building","p":"n.","lv":"A1"},{"id":107,"w":"bus","p":"n.","lv":"A1"},{"id":108,"w":"business","p":"n.","lv":"A1"},{"id":109,"w":"busy","p":"adj.","lv":"A1"},{"id":110,"w":"but","p":"conj.","lv":"A1"},{"id":111,"w":"butter","p":"n.","lv":"A1"},{"id":112,"w":"buy","p":"v.","lv":"A1"},{"id":113,"w":"by","p":"prep.","lv":"A1"},{"id":114,"w":"bye","p":"exclam.","lv":"A1"},{"id":115,"w":"cafe","p":"n.","lv":"A1"},{"id":116,"w":"cake","p":"n.","lv":"A1"},{"id":117,"w":"call","p":"v., n.","lv":"A1"},{"id":118,"w":"camera","p":"n.","lv":"A1"},{"id":119,"w":"can","p":"modal v.","lv":"A1"},{"id":120,"w":"cannot","p":"modal v.","lv":"A1"},{"id":121,"w":"capital","p":"n., adj.","lv":"A1"},{"id":122,"w":"car","p":"n.","lv":"A1"},{"id":123,"w":"card","p":"n.","lv":"A1"},{"id":124,"w":"career","p":"n.","lv":"A1"},{"id":125,"w":"carrot","p":"n.","lv":"A1"},{"id":126,"w":"carry","p":"v.","lv":"A1"},{"id":127,"w":"cat","p":"n.","lv":"A1"},{"id":128,"w":"CD","p":"n.","lv":"A1"},{"id":129,"w":"cent","p":"n.","lv":"A1"},{"id":130,"w":"centre","p":"n.","lv":"A1"},{"id":131,"w":"century","p":"n.","lv":"A1"},{"id":132,"w":"chair","p":"n.","lv":"A1"},{"id":133,"w":"change","p":"v., n.","lv":"A1"},{"id":134,"w":"chart","p":"n.","lv":"A1"},{"id":135,"w":"cheap","p":"adj.","lv":"A1"},{"id":136,"w":"check","p":"v.","lv":"A1"},{"id":137,"w":"cheese","p":"n.","lv":"A1"},{"id":138,"w":"chicken","p":"n.","lv":"A1"},{"id":139,"w":"child","p":"n.","lv":"A1"},{"id":140,"w":"chocolate","p":"n.","lv":"A1"},{"id":141,"w":"choose","p":"v.","lv":"A1"},{"id":142,"w":"cinema","p":"n.","lv":"A1"},{"id":143,"w":"city","p":"n.","lv":"A1"},{"id":144,"w":"class","p":"n.","lv":"A1"},{"id":145,"w":"classroom","p":"n.","lv":"A1"},{"id":146,"w":"clean","p":"adj., v.","lv":"A1"},{"id":147,"w":"climb","p":"v.","lv":"A1"},{"id":148,"w":"clock","p":"n.","lv":"A1"},{"id":149,"w":"close","p":"v.","lv":"A1"},{"id":150,"w":"clothes","p":"n.","lv":"A1"},{"id":151,"w":"club","p":"n.","lv":"A1"},{"id":152,"w":"coat","p":"n.","lv":"A1"},{"id":153,"w":"coffee","p":"n.","lv":"A1"},{"id":154,"w":"cold","p":"adj., n.","lv":"A1"},{"id":155,"w":"college","p":"n.","lv":"A1"},{"id":156,"w":"colour","p":"n.","lv":"A1"},{"id":157,"w":"come","p":"v.","lv":"A1"},{"id":158,"w":"common","p":"adj.","lv":"A1"},{"id":159,"w":"company","p":"n.","lv":"A1"},{"id":160,"w":"compare","p":"v.","lv":"A1"},{"id":161,"w":"complete","p":"adj., v.","lv":"A1"},{"id":162,"w":"computer","p":"n.","lv":"A1"},{"id":163,"w":"concert","p":"n.","lv":"A1"},{"id":164,"w":"conversation","p":"n.","lv":"A1"},{"id":165,"w":"cook","p":"v.","lv":"A1"},{"id":166,"w":"cooking","p":"n.","lv":"A1"},{"id":167,"w":"cool","p":"adj.","lv":"A1"},{"id":168,"w":"correct","p":"adj., v.","lv":"A1"},{"id":169,"w":"cost","p":"n., v.","lv":"A1"},{"id":170,"w":"could","p":"modal v.","lv":"A1"},{"id":171,"w":"country","p":"n.","lv":"A1"},{"id":172,"w":"course","p":"n.","lv":"A1"},{"id":173,"w":"cousin","p":"n.","lv":"A1"},{"id":174,"w":"cow","p":"n.","lv":"A1"},{"id":175,"w":"cream","p":"n.","lv":"A1"},{"id":176,"w":"create","p":"v.","lv":"A1"},{"id":177,"w":"culture","p":"n.","lv":"A1"},{"id":178,"w":"cup","p":"n.","lv":"A1"},{"id":179,"w":"customer","p":"n.","lv":"A1"},{"id":180,"w":"cut","p":"v.","lv":"A1"},{"id":181,"w":"dad","p":"n.","lv":"A1"},{"id":182,"w":"dance","p":"n., v.","lv":"A1"},{"id":183,"w":"dancer","p":"n.","lv":"A1"},{"id":184,"w":"dancing","p":"n.","lv":"A1"},{"id":185,"w":"dangerous","p":"adj.","lv":"A1"},{"id":186,"w":"dark","p":"adj.","lv":"A1"},{"id":187,"w":"date","p":"n.","lv":"A1"},{"id":188,"w":"daughter","p":"n.","lv":"A1"},{"id":189,"w":"day","p":"n.","lv":"A1"},{"id":190,"w":"dear","p":"adj.","lv":"A1"},{"id":191,"w":"December","p":"n.","lv":"A1"},{"id":192,"w":"decide","p":"v.","lv":"A1"},{"id":193,"w":"delicious","p":"adj.","lv":"A1"},{"id":194,"w":"describe","p":"v.","lv":"A1"},{"id":195,"w":"description","p":"n.","lv":"A1"},{"id":196,"w":"design","p":"n., v.","lv":"A1"},{"id":197,"w":"desk","p":"n.","lv":"A1"},{"id":198,"w":"detail","p":"n.","lv":"A1"},{"id":199,"w":"dialogue","p":"n.","lv":"A1"},{"id":200,"w":"dictionary","p":"n.","lv":"A1"},{"id":201,"w":"die","p":"v.","lv":"A1"},{"id":202,"w":"diet","p":"n.","lv":"A1"},{"id":203,"w":"difference","p":"n.","lv":"A1"},{"id":204,"w":"different","p":"adj.","lv":"A1"},{"id":205,"w":"difficult","p":"adj.","lv":"A1"},{"id":206,"w":"dinner","p":"n.","lv":"A1"},{"id":207,"w":"dirty","p":"adj.","lv":"A1"},{"id":208,"w":"discuss","p":"v.","lv":"A1"},{"id":209,"w":"dish","p":"n.","lv":"A1"},{"id":210,"w":"do","p":"v., auxiliary v.","lv":"A1"},{"id":211,"w":"doctor","p":"n.","lv":"A1"},{"id":212,"w":"dog","p":"n.","lv":"A1"},{"id":213,"w":"dollar","p":"n.","lv":"A1"},{"id":214,"w":"door","p":"n.","lv":"A1"},{"id":215,"w":"down","p":"adv., prep.","lv":"A1"},{"id":216,"w":"downstairs","p":"adv.","lv":"A1"},{"id":217,"w":"draw","p":"v.","lv":"A1"},{"id":218,"w":"dress","p":"n., v.","lv":"A1"},{"id":219,"w":"drink","p":"n., v.","lv":"A1"},{"id":220,"w":"drive","p":"v.","lv":"A1"},{"id":221,"w":"driver","p":"n.","lv":"A1"},{"id":222,"w":"during","p":"prep.","lv":"A1"},{"id":223,"w":"DVD","p":"n.","lv":"A1"},{"id":224,"w":"each","p":"det./pron./adv.","lv":"A1"},{"id":225,"w":"ear","p":"n.","lv":"A1"},{"id":226,"w":"early","p":"adj., adv.","lv":"A1"},{"id":227,"w":"east","p":"n., adj., adv.","lv":"A1"},{"id":228,"w":"easy","p":"adj.","lv":"A1"},{"id":229,"w":"eat","p":"v.","lv":"A1"},{"id":230,"w":"egg","p":"n.","lv":"A1"},{"id":231,"w":"eight","p":"number","lv":"A1"},{"id":232,"w":"eighteen","p":"number","lv":"A1"},{"id":233,"w":"eighty","p":"number","lv":"A1"},{"id":234,"w":"elephant","p":"n.","lv":"A1"},{"id":235,"w":"eleven","p":"number","lv":"A1"},{"id":236,"w":"else","p":"adv.","lv":"A1"},{"id":237,"w":"email","p":"n., v.","lv":"A1"},{"id":238,"w":"end","p":"n., v.","lv":"A1"},{"id":239,"w":"enjoy","p":"v.","lv":"A1"},{"id":240,"w":"enough","p":"det., pron., adv.","lv":"A1"},{"id":241,"w":"euro","p":"n.","lv":"A1"},{"id":242,"w":"even","p":"adv.","lv":"A1"},{"id":243,"w":"evening","p":"n.","lv":"A1"},{"id":244,"w":"event","p":"n.","lv":"A1"},{"id":245,"w":"ever","p":"adv.","lv":"A1"},{"id":246,"w":"every","p":"det.","lv":"A1"},{"id":247,"w":"everybody","p":"pron.","lv":"A1"},{"id":248,"w":"everyone","p":"pron.","lv":"A1"},{"id":249,"w":"everything","p":"pron.","lv":"A1"},{"id":250,"w":"exam","p":"n.","lv":"A1"},{"id":251,"w":"example","p":"n.","lv":"A1"},{"id":252,"w":"excited","p":"adj.","lv":"A1"},{"id":253,"w":"exciting","p":"adj.","lv":"A1"},{"id":254,"w":"exercise","p":"n., v.","lv":"A1"},{"id":255,"w":"expensive","p":"adj.","lv":"A1"},{"id":256,"w":"explain","p":"v.","lv":"A1"},{"id":257,"w":"extra","p":"adj.","lv":"A1"},{"id":258,"w":"eye","p":"n.","lv":"A1"},{"id":259,"w":"face","p":"n.","lv":"A1"},{"id":260,"w":"fact","p":"n.","lv":"A1"},{"id":261,"w":"fall","p":"v.","lv":"A1"},{"id":262,"w":"false","p":"adj.","lv":"A1"},{"id":263,"w":"family","p":"n., adj.","lv":"A1"},{"id":264,"w":"famous","p":"adj.","lv":"A1"},{"id":265,"w":"fantastic","p":"adj.","lv":"A1"},{"id":266,"w":"far","p":"adv.","lv":"A1"},{"id":267,"w":"farm","p":"n.","lv":"A1"},{"id":268,"w":"farmer","p":"n.","lv":"A1"},{"id":269,"w":"fast","p":"adj., adv.","lv":"A1"},{"id":270,"w":"fat","p":"adj.","lv":"A1"},{"id":271,"w":"father","p":"n.","lv":"A1"},{"id":272,"w":"favourite","p":"adj., n.","lv":"A1"},{"id":273,"w":"February","p":"n.","lv":"A1"},{"id":274,"w":"feel","p":"v.","lv":"A1"},{"id":275,"w":"feeling","p":"n.","lv":"A1"},{"id":276,"w":"festival","p":"n.","lv":"A1"},{"id":277,"w":"few","p":"det./adj., pron.","lv":"A1"},{"id":278,"w":"fifteen","p":"number","lv":"A1"},{"id":279,"w":"fifth","p":"number","lv":"A1"},{"id":280,"w":"fifty","p":"number","lv":"A1"},{"id":281,"w":"fill","p":"v.","lv":"A1"},{"id":282,"w":"film","p":"n.","lv":"A1"},{"id":283,"w":"final","p":"adj.","lv":"A1"},{"id":284,"w":"find","p":"v.","lv":"A1"},{"id":285,"w":"fine","p":"adj.","lv":"A1"},{"id":286,"w":"finish","p":"v.","lv":"A1"},{"id":287,"w":"fire","p":"n.","lv":"A1"},{"id":288,"w":"first","p":"det./number, adv.","lv":"A1"},{"id":289,"w":"fish","p":"n.","lv":"A1"},{"id":290,"w":"five","p":"number","lv":"A1"},{"id":291,"w":"flat","p":"n.","lv":"A1"},{"id":292,"w":"flight","p":"n.","lv":"A1"},{"id":293,"w":"floor","p":"n.","lv":"A1"},{"id":294,"w":"flower","p":"n.","lv":"A1"},{"id":295,"w":"fly","p":"v.","lv":"A1"},{"id":296,"w":"follow","p":"v.","lv":"A1"},{"id":297,"w":"food","p":"n.","lv":"A1"},{"id":298,"w":"foot","p":"n.","lv":"A1"},{"id":299,"w":"football","p":"n.","lv":"A1"},{"id":300,"w":"for","p":"prep.","lv":"A1"},{"id":301,"w":"forget","p":"v.","lv":"A1"},{"id":302,"w":"form","p":"n., v.","lv":"A1"},{"id":303,"w":"forty","p":"number","lv":"A1"},{"id":304,"w":"four","p":"number","lv":"A1"},{"id":305,"w":"fourteen","p":"number","lv":"A1"},{"id":306,"w":"fourth","p":"number","lv":"A1"},{"id":307,"w":"free","p":"adj.","lv":"A1"},{"id":308,"w":"Friday","p":"n.","lv":"A1"},{"id":309,"w":"friend","p":"n.","lv":"A1"},{"id":310,"w":"friendly","p":"adj.","lv":"A1"},{"id":311,"w":"from","p":"prep.","lv":"A1"},{"id":312,"w":"front","p":"n., adj.","lv":"A1"},{"id":313,"w":"fruit","p":"n.","lv":"A1"},{"id":314,"w":"full","p":"adj.","lv":"A1"},{"id":315,"w":"fun","p":"n.","lv":"A1"},{"id":316,"w":"funny","p":"adj.","lv":"A1"},{"id":317,"w":"future","p":"n.","lv":"A1"},{"id":318,"w":"game","p":"n.","lv":"A1"},{"id":319,"w":"garden","p":"n.","lv":"A1"},{"id":320,"w":"geography","p":"n.","lv":"A1"},{"id":321,"w":"get","p":"v.","lv":"A1"},{"id":322,"w":"girl","p":"n.","lv":"A1"},{"id":323,"w":"girlfriend","p":"n.","lv":"A1"},{"id":324,"w":"give","p":"v.","lv":"A1"},{"id":325,"w":"glass","p":"n.","lv":"A1"},{"id":326,"w":"go","p":"v.","lv":"A1"},{"id":327,"w":"good","p":"adj.","lv":"A1"},{"id":328,"w":"goodbye","p":"exclam./n.","lv":"A1"},{"id":329,"w":"grandfather","p":"n.","lv":"A1"},{"id":330,"w":"grandmother","p":"n.","lv":"A1"},{"id":331,"w":"grandparent","p":"n.","lv":"A1"},{"id":332,"w":"great","p":"adj.","lv":"A1"},{"id":333,"w":"green","p":"adj., n.","lv":"A1"},{"id":334,"w":"grey","p":"adj., n.","lv":"A1"},{"id":335,"w":"group","p":"n.","lv":"A1"},{"id":336,"w":"grow","p":"v.","lv":"A1"},{"id":337,"w":"guess","p":"v., n.","lv":"A1"},{"id":338,"w":"guitar","p":"n.","lv":"A1"},{"id":339,"w":"gym","p":"n.","lv":"A1"},{"id":340,"w":"hair","p":"n.","lv":"A1"},{"id":341,"w":"half","p":"n., det./pron.","lv":"A1"},{"id":342,"w":"hand","p":"n.","lv":"A1"},{"id":343,"w":"happen","p":"v.","lv":"A1"},{"id":344,"w":"happy","p":"adj.","lv":"A1"},{"id":345,"w":"hard","p":"adj., adv.","lv":"A1"},{"id":346,"w":"hat","p":"n.","lv":"A1"},{"id":347,"w":"hate","p":"v.","lv":"A1"},{"id":348,"w":"have","p":"v.","lv":"A1"},{"id":349,"w":"have to","p":"modal v.","lv":"A1"},{"id":350,"w":"he","p":"pron.","lv":"A1"},{"id":351,"w":"head","p":"n.","lv":"A1"},{"id":352,"w":"health","p":"n.","lv":"A1"},{"id":353,"w":"healthy","p":"adj.","lv":"A1"},{"id":354,"w":"hear","p":"v.","lv":"A1"},{"id":355,"w":"hello","p":"exclam./n.","lv":"A1"},{"id":356,"w":"help","p":"v., n.","lv":"A1"},{"id":357,"w":"her","p":"pron., det.","lv":"A1"},{"id":358,"w":"here","p":"adv.","lv":"A1"},{"id":359,"w":"hey","p":"exclam.","lv":"A1"},{"id":360,"w":"hi","p":"exclam.","lv":"A1"},{"id":361,"w":"high","p":"adj.","lv":"A1"},{"id":362,"w":"him","p":"pron.","lv":"A1"},{"id":363,"w":"his","p":"det.","lv":"A1"},{"id":364,"w":"history","p":"n.","lv":"A1"},{"id":365,"w":"hobby","p":"n.","lv":"A1"},{"id":366,"w":"holiday","p":"n.","lv":"A1"},{"id":367,"w":"home","p":"n., adv.","lv":"A1"},{"id":368,"w":"homework","p":"n.","lv":"A1"},{"id":369,"w":"hope","p":"v.","lv":"A1"},{"id":370,"w":"horse","p":"n.","lv":"A1"},{"id":371,"w":"hospital","p":"n.","lv":"A1"},{"id":372,"w":"hot","p":"adj.","lv":"A1"},{"id":373,"w":"hotel","p":"n.","lv":"A1"},{"id":374,"w":"hour","p":"n.","lv":"A1"},{"id":375,"w":"house","p":"n.","lv":"A1"},{"id":376,"w":"how","p":"adv.","lv":"A1"},{"id":377,"w":"however","p":"adv.","lv":"A1"},{"id":378,"w":"hundred","p":"number","lv":"A1"},{"id":379,"w":"hungry","p":"adj.","lv":"A1"},{"id":380,"w":"husband","p":"n.","lv":"A1"},{"id":381,"w":"I","p":"pron.","lv":"A1"},{"id":382,"w":"ice","p":"n.","lv":"A1"},{"id":383,"w":"ice cream","p":"n.","lv":"A1"},{"id":384,"w":"idea","p":"n.","lv":"A1"},{"id":385,"w":"if","p":"conj.","lv":"A1"},{"id":386,"w":"imagine","p":"v.","lv":"A1"},{"id":387,"w":"important","p":"adj.","lv":"A1"},{"id":388,"w":"improve","p":"v.","lv":"A1"},{"id":389,"w":"in","p":"prep., adv.","lv":"A1"},{"id":390,"w":"include","p":"v.","lv":"A1"},{"id":391,"w":"information","p":"n.","lv":"A1"},{"id":392,"w":"interest","p":"n., v.","lv":"A1"},{"id":393,"w":"interested","p":"adj.","lv":"A1"},{"id":394,"w":"interesting","p":"adj.","lv":"A1"},{"id":395,"w":"internet","p":"n.","lv":"A1"},{"id":396,"w":"interview","p":"n., v.","lv":"A1"},{"id":397,"w":"into","p":"prep.","lv":"A1"},{"id":398,"w":"introduce","p":"v.","lv":"A1"},{"id":399,"w":"island","p":"n.","lv":"A1"},{"id":400,"w":"it","p":"pron.","lv":"A1"},{"id":401,"w":"its","p":"det.","lv":"A1"},{"id":402,"w":"jacket","p":"n.","lv":"A1"},{"id":403,"w":"January","p":"n.","lv":"A1"},{"id":404,"w":"jeans","p":"n.","lv":"A1"},{"id":405,"w":"job","p":"n.","lv":"A1"},{"id":406,"w":"join","p":"v.","lv":"A1"},{"id":407,"w":"journey","p":"n.","lv":"A1"},{"id":408,"w":"juice","p":"n.","lv":"A1"},{"id":409,"w":"July","p":"n.","lv":"A1"},{"id":410,"w":"June","p":"n.","lv":"A1"},{"id":411,"w":"just","p":"adv.","lv":"A1"},{"id":412,"w":"keep","p":"v.","lv":"A1"},{"id":413,"w":"key","p":"n., adj.","lv":"A1"},{"id":414,"w":"kilometre","p":"n.","lv":"A1"},{"id":415,"w":"kind (type)","p":"n.","lv":"A1"},{"id":416,"w":"kitchen","p":"n.","lv":"A1"},{"id":417,"w":"know","p":"v.","lv":"A1"},{"id":418,"w":"land","p":"n.","lv":"A1"},{"id":419,"w":"language","p":"n.","lv":"A1"},{"id":420,"w":"large","p":"adj.","lv":"A1"},{"id":421,"w":"last (final)","p":"det.","lv":"A1"},{"id":422,"w":"late","p":"adj., adv.","lv":"A1"},{"id":423,"w":"later","p":"adv.","lv":"A1"},{"id":424,"w":"laugh","p":"v., n.","lv":"A1"},{"id":425,"w":"learn","p":"v.","lv":"A1"},{"id":426,"w":"leave","p":"v.","lv":"A1"},{"id":427,"w":"left","p":"adj., adv., n.","lv":"A1"},{"id":428,"w":"leg","p":"n.","lv":"A1"},{"id":429,"w":"lesson","p":"n.","lv":"A1"},{"id":430,"w":"let","p":"v.","lv":"A1"},{"id":431,"w":"letter","p":"n.","lv":"A1"},{"id":432,"w":"library","p":"n.","lv":"A1"},{"id":433,"w":"lie","p":"v.","lv":"A1"},{"id":434,"w":"life","p":"n.","lv":"A1"},{"id":435,"w":"light (from the sun/a lamp)","p":"n., adj.","lv":"A1"},{"id":436,"w":"like (similar)","p":"prep.","lv":"A1"},{"id":437,"w":"like (find sb/sth pleasant)","p":"v.","lv":"A1"},{"id":438,"w":"line","p":"n.","lv":"A1"},{"id":439,"w":"lion","p":"n.","lv":"A1"},{"id":440,"w":"list","p":"n., v.","lv":"A1"},{"id":441,"w":"listen","p":"v.","lv":"A1"},{"id":442,"w":"little","p":"adj., det./pron.","lv":"A1"},{"id":443,"w":"live","p":"v.","lv":"A1"},{"id":444,"w":"local","p":"adj.","lv":"A1"},{"id":445,"w":"long","p":"adj., adv.","lv":"A1"},{"id":446,"w":"look","p":"v.","lv":"A1"},{"id":447,"w":"lose","p":"v.","lv":"A1"},{"id":448,"w":"lot","p":"pron., det., adv.","lv":"A1"},{"id":449,"w":"love","p":"n., v.","lv":"A1"},{"id":450,"w":"lunch","p":"n.","lv":"A1"},{"id":451,"w":"machine","p":"n.","lv":"A1"},{"id":452,"w":"magazine","p":"n.","lv":"A1"},{"id":453,"w":"main","p":"adj.","lv":"A1"},{"id":454,"w":"make","p":"v.","lv":"A1"},{"id":455,"w":"man","p":"n.","lv":"A1"},{"id":456,"w":"many","p":"det./pron.","lv":"A1"},{"id":457,"w":"map","p":"n.","lv":"A1"},{"id":458,"w":"March","p":"n.","lv":"A1"},{"id":459,"w":"market","p":"n.","lv":"A1"},{"id":460,"w":"married","p":"adj.","lv":"A1"},{"id":461,"w":"match (contest/correspond)","p":"n., v.","lv":"A1"},{"id":462,"w":"May","p":"n.","lv":"A1"},{"id":463,"w":"maybe","p":"adv.","lv":"A1"},{"id":464,"w":"me","p":"pron.","lv":"A1"},{"id":465,"w":"meal","p":"n.","lv":"A1"},{"id":466,"w":"mean","p":"v.","lv":"A1"},{"id":467,"w":"meaning","p":"n.","lv":"A1"},{"id":468,"w":"meat","p":"n.","lv":"A1"},{"id":469,"w":"meet","p":"v.","lv":"A1"},{"id":470,"w":"meeting","p":"n.","lv":"A1"},{"id":471,"w":"member","p":"n.","lv":"A1"},{"id":472,"w":"menu","p":"n.","lv":"A1"},{"id":473,"w":"message","p":"n.","lv":"A1"},{"id":474,"w":"metre","p":"n.","lv":"A1"},{"id":475,"w":"midnight","p":"n.","lv":"A1"},{"id":476,"w":"mile","p":"n.","lv":"A1"},{"id":477,"w":"milk","p":"n.","lv":"A1"},{"id":478,"w":"million","p":"number","lv":"A1"},{"id":479,"w":"minute","p":"n.","lv":"A1"},{"id":480,"w":"miss","p":"v.","lv":"A1"},{"id":481,"w":"mistake","p":"n.","lv":"A1"},{"id":482,"w":"model","p":"n.","lv":"A1"},{"id":483,"w":"modern","p":"adj.","lv":"A1"},{"id":484,"w":"moment","p":"n.","lv":"A1"},{"id":485,"w":"Monday","p":"n.","lv":"A1"},{"id":486,"w":"money","p":"n.","lv":"A1"},{"id":487,"w":"month","p":"n.","lv":"A1"},{"id":488,"w":"more","p":"det./pron., adv.","lv":"A1"},{"id":489,"w":"morning","p":"n.","lv":"A1"},{"id":490,"w":"most","p":"det./pron., adv.","lv":"A1"},{"id":491,"w":"mother","p":"n.","lv":"A1"},{"id":492,"w":"mountain","p":"n.","lv":"A1"},{"id":493,"w":"mouse","p":"n.","lv":"A1"},{"id":494,"w":"mouth","p":"n.","lv":"A1"},{"id":495,"w":"move","p":"v.","lv":"A1"},{"id":496,"w":"movie","p":"n.","lv":"A1"},{"id":497,"w":"much","p":"det./pron., adv.","lv":"A1"},{"id":498,"w":"mum","p":"n.","lv":"A1"},{"id":499,"w":"museum","p":"n.","lv":"A1"},{"id":500,"w":"music","p":"n.","lv":"A1"},{"id":501,"w":"must","p":"modal v.","lv":"A1"},{"id":502,"w":"my","p":"det.","lv":"A1"},{"id":503,"w":"name","p":"n., v.","lv":"A1"},{"id":504,"w":"natural","p":"adj.","lv":"A1"},{"id":505,"w":"near","p":"prep., adj., adv.","lv":"A1"},{"id":506,"w":"need","p":"v.","lv":"A1"},{"id":507,"w":"negative","p":"adj.","lv":"A1"},{"id":508,"w":"neighbour","p":"n.","lv":"A1"},{"id":509,"w":"never","p":"adv.","lv":"A1"},{"id":510,"w":"new","p":"adj.","lv":"A1"},{"id":511,"w":"news","p":"n.","lv":"A1"},{"id":512,"w":"newspaper","p":"n.","lv":"A1"},{"id":513,"w":"next","p":"adj., adv.","lv":"A1"},{"id":514,"w":"next to","p":"prep.","lv":"A1"},{"id":515,"w":"nice","p":"adj.","lv":"A1"},{"id":516,"w":"night","p":"n.","lv":"A1"},{"id":517,"w":"nine","p":"number","lv":"A1"},{"id":518,"w":"nineteen","p":"number","lv":"A1"},{"id":519,"w":"ninety","p":"number","lv":"A1"},{"id":520,"w":"no","p":"exclam., det.","lv":"A1"},{"id":521,"w":"no one","p":"pron.","lv":"A1"},{"id":522,"w":"nobody","p":"pron.","lv":"A1"},{"id":523,"w":"north","p":"n., adj., adv.","lv":"A1"},{"id":524,"w":"nose","p":"n.","lv":"A1"},{"id":525,"w":"not","p":"adv.","lv":"A1"},{"id":526,"w":"note","p":"n.","lv":"A1"},{"id":527,"w":"nothing","p":"pron.","lv":"A1"},{"id":528,"w":"November","p":"n.","lv":"A1"},{"id":529,"w":"now","p":"adv.","lv":"A1"},{"id":530,"w":"","p":"number n.","lv":"A1"},{"id":531,"w":"nurse","p":"n.","lv":"A1"},{"id":532,"w":"object","p":"n.","lv":"A1"},{"id":533,"w":"o'clock","p":"adv.","lv":"A1"},{"id":534,"w":"October","p":"n.","lv":"A1"},{"id":535,"w":"of","p":"prep.","lv":"A1"},{"id":536,"w":"off","p":"adv., prep.","lv":"A1"},{"id":537,"w":"office","p":"n.","lv":"A1"},{"id":538,"w":"often","p":"adv.","lv":"A1"},{"id":539,"w":"oh","p":"exclam.","lv":"A1"},{"id":540,"w":"OK","p":"exclam., adj./adv.","lv":"A1"},{"id":541,"w":"old","p":"adj.","lv":"A1"},{"id":542,"w":"on","p":"prep., adv.","lv":"A1"},{"id":543,"w":"once","p":"adv.","lv":"A1"},{"id":544,"w":"one","p":"number/det., pron.","lv":"A1"},{"id":545,"w":"onion","p":"n.","lv":"A1"},{"id":546,"w":"online","p":"adj., adv.","lv":"A1"},{"id":547,"w":"only","p":"adj., adv.","lv":"A1"},{"id":548,"w":"open","p":"adj., v.","lv":"A1"},{"id":549,"w":"opinion","p":"n.","lv":"A1"},{"id":550,"w":"opposite","p":"adj., n., prep., adv.","lv":"A1"},{"id":551,"w":"or","p":"conj.","lv":"A1"},{"id":552,"w":"orange","p":"n., adj.","lv":"A1"},{"id":553,"w":"order","p":"n., v.","lv":"A1"},{"id":554,"w":"other","p":"adj./pron.","lv":"A1"},{"id":555,"w":"our","p":"det.","lv":"A1"},{"id":556,"w":"out","p":"adv./prep.","lv":"A1"},{"id":557,"w":"outside","p":"adv.","lv":"A1"},{"id":558,"w":"over","p":"prep., adv.","lv":"A1"},{"id":559,"w":"own","p":"adj./pron.","lv":"A1"},{"id":560,"w":"page","p":"n.","lv":"A1"},{"id":561,"w":"paint","p":"v., n.","lv":"A1"},{"id":562,"w":"painting","p":"n.","lv":"A1"},{"id":563,"w":"pair","p":"n.","lv":"A1"},{"id":564,"w":"paper","p":"n.","lv":"A1"},{"id":565,"w":"paragraph","p":"n.","lv":"A1"},{"id":566,"w":"parent","p":"n.","lv":"A1"},{"id":567,"w":"park","p":"n., v.","lv":"A1"},{"id":568,"w":"part","p":"n.","lv":"A1"},{"id":569,"w":"partner","p":"n.","lv":"A1"},{"id":570,"w":"party","p":"n.","lv":"A1"},{"id":571,"w":"passport","p":"n.","lv":"A1"},{"id":572,"w":"past","p":"adj., n., prep.","lv":"A1"},{"id":573,"w":"pay","p":"v.","lv":"A1"},{"id":574,"w":"pen","p":"n.","lv":"A1"},{"id":575,"w":"pencil","p":"n.","lv":"A1"},{"id":576,"w":"people","p":"n.","lv":"A1"},{"id":577,"w":"pepper","p":"n.","lv":"A1"},{"id":578,"w":"perfect","p":"adj.","lv":"A1"},{"id":579,"w":"period","p":"n.","lv":"A1"},{"id":580,"w":"person","p":"n.","lv":"A1"},{"id":581,"w":"personal","p":"adj.","lv":"A1"},{"id":582,"w":"phone","p":"n., v.","lv":"A1"},{"id":583,"w":"photo","p":"n.","lv":"A1"},{"id":584,"w":"photograph","p":"n.","lv":"A1"},{"id":585,"w":"phrase","p":"n.","lv":"A1"},{"id":586,"w":"piano","p":"n.","lv":"A1"},{"id":587,"w":"picture","p":"n.","lv":"A1"},{"id":588,"w":"piece","p":"n.","lv":"A1"},{"id":589,"w":"pig","p":"n.","lv":"A1"},{"id":590,"w":"pink","p":"adj., n.","lv":"A1"},{"id":591,"w":"place","p":"n.","lv":"A1"},{"id":592,"w":"plan","p":"n., v.","lv":"A1"},{"id":593,"w":"plane","p":"n.","lv":"A1"},{"id":594,"w":"plant","p":"n.","lv":"A1"},{"id":595,"w":"play","p":"v., n.","lv":"A1"},{"id":596,"w":"player","p":"n.","lv":"A1"},{"id":597,"w":"please","p":"exclam.","lv":"A1"},{"id":598,"w":"point","p":"n.","lv":"A1"},{"id":599,"w":"police","p":"n.","lv":"A1"},{"id":600,"w":"policeman","p":"n.","lv":"A1"},{"id":601,"w":"pool","p":"n.","lv":"A1"},{"id":602,"w":"poor","p":"adj.","lv":"A1"},{"id":603,"w":"popular","p":"adj.","lv":"A1"},{"id":604,"w":"positive","p":"adj.","lv":"A1"},{"id":605,"w":"possible","p":"adj.","lv":"A1"},{"id":606,"w":"post","p":"n., v.","lv":"A1"},{"id":607,"w":"potato","p":"n.","lv":"A1"},{"id":608,"w":"pound","p":"n.","lv":"A1"},{"id":609,"w":"practice","p":"n.","lv":"A1"},{"id":610,"w":"practise","p":"v.","lv":"A1"},{"id":611,"w":"prefer","p":"v.","lv":"A1"},{"id":612,"w":"prepare","p":"v.","lv":"A1"},{"id":613,"w":"present","p":"adj., n.","lv":"A1"},{"id":614,"w":"pretty","p":"adj., adv.","lv":"A1"},{"id":615,"w":"price","p":"n.","lv":"A1"},{"id":616,"w":"probably","p":"adv.","lv":"A1"},{"id":617,"w":"problem","p":"n.","lv":"A1"},{"id":618,"w":"product","p":"n.","lv":"A1"},{"id":619,"w":"programme","p":"n.","lv":"A1"},{"id":620,"w":"project","p":"n.","lv":"A1"},{"id":621,"w":"purple","p":"adj., n.","lv":"A1"},{"id":622,"w":"put","p":"v.","lv":"A1"},{"id":623,"w":"quarter","p":"n.","lv":"A1"},{"id":624,"w":"question","p":"n.","lv":"A1"},{"id":625,"w":"quick","p":"adj.","lv":"A1"},{"id":626,"w":"quickly","p":"adv.","lv":"A1"},{"id":627,"w":"quiet","p":"adj.","lv":"A1"},{"id":628,"w":"quite","p":"adv.","lv":"A1"},{"id":629,"w":"radio","p":"n.","lv":"A1"},{"id":630,"w":"rain","p":"n., v.","lv":"A1"},{"id":631,"w":"read","p":"v.","lv":"A1"},{"id":632,"w":"reader","p":"n.","lv":"A1"},{"id":633,"w":"reading","p":"n.","lv":"A1"},{"id":634,"w":"ready","p":"adj.","lv":"A1"},{"id":635,"w":"real","p":"adj.","lv":"A1"},{"id":636,"w":"really","p":"adv.","lv":"A1"},{"id":637,"w":"reason","p":"n.","lv":"A1"},{"id":638,"w":"red","p":"adj., n.","lv":"A1"},{"id":639,"w":"relax","p":"v.","lv":"A1"},{"id":640,"w":"remember","p":"v.","lv":"A1"},{"id":641,"w":"repeat","p":"v.","lv":"A1"},{"id":642,"w":"report","p":"n.","lv":"A1"},{"id":643,"w":"restaurant","p":"n.","lv":"A1"},{"id":644,"w":"result","p":"n.","lv":"A1"},{"id":645,"w":"return","p":"v., n.","lv":"A1"},{"id":646,"w":"rice","p":"n.","lv":"A1"},{"id":647,"w":"rich","p":"adj.","lv":"A1"},{"id":648,"w":"ride","p":"v.","lv":"A1"},{"id":649,"w":"right","p":"adj., adv., n.","lv":"A1"},{"id":650,"w":"river","p":"n.","lv":"A1"},{"id":651,"w":"road","p":"n.","lv":"A1"},{"id":652,"w":"room","p":"n.","lv":"A1"},{"id":653,"w":"routine","p":"n.","lv":"A1"},{"id":654,"w":"rule","p":"n.","lv":"A1"},{"id":655,"w":"run","p":"v.","lv":"A1"},{"id":656,"w":"sad","p":"adj.","lv":"A1"},{"id":657,"w":"salad","p":"n.","lv":"A1"},{"id":658,"w":"salt","p":"n.","lv":"A1"},{"id":659,"w":"same","p":"adj., pron., adv.","lv":"A1"},{"id":660,"w":"sandwich","p":"n.","lv":"A1"},{"id":661,"w":"Saturday","p":"n.","lv":"A1"},{"id":662,"w":"say","p":"v.","lv":"A1"},{"id":663,"w":"school","p":"n.","lv":"A1"},{"id":664,"w":"science","p":"n.","lv":"A1"},{"id":665,"w":"scientist","p":"n.","lv":"A1"},{"id":666,"w":"sea","p":"n.","lv":"A1"},{"id":667,"w":"second (next after the first)","p":"det./number","lv":"A1"},{"id":668,"w":"second (unit of time)","p":"n.","lv":"A1"},{"id":669,"w":"section","p":"n.","lv":"A1"},{"id":670,"w":"see","p":"v.","lv":"A1"},{"id":671,"w":"sell","p":"v.","lv":"A1"},{"id":672,"w":"send","p":"v.","lv":"A1"},{"id":673,"w":"sentence","p":"n.","lv":"A1"},{"id":674,"w":"September","p":"n.","lv":"A1"},{"id":675,"w":"seven","p":"number","lv":"A1"},{"id":676,"w":"seventeen","p":"number","lv":"A1"},{"id":677,"w":"seventy","p":"number","lv":"A1"},{"id":678,"w":"share","p":"v.","lv":"A1"},{"id":679,"w":"she","p":"pron.","lv":"A1"},{"id":680,"w":"sheep","p":"n.","lv":"A1"},{"id":681,"w":"shirt","p":"n.","lv":"A1"},{"id":682,"w":"shoe","p":"n.","lv":"A1"},{"id":683,"w":"shop","p":"n., v.","lv":"A1"},{"id":684,"w":"shopping","p":"n.","lv":"A1"},{"id":685,"w":"short","p":"adj.","lv":"A1"},{"id":686,"w":"should","p":"modal v.","lv":"A1"},{"id":687,"w":"show","p":"v., n.","lv":"A1"},{"id":688,"w":"shower","p":"n.","lv":"A1"},{"id":689,"w":"sick","p":"adj.","lv":"A1"},{"id":690,"w":"similar","p":"adj.","lv":"A1"},{"id":691,"w":"sing","p":"v.","lv":"A1"},{"id":692,"w":"singer","p":"n.","lv":"A1"},{"id":693,"w":"sister","p":"n.","lv":"A1"},{"id":694,"w":"sit","p":"v.","lv":"A1"},{"id":695,"w":"situation","p":"n.","lv":"A1"},{"id":696,"w":"six","p":"number","lv":"A1"},{"id":697,"w":"sixteen","p":"number","lv":"A1"},{"id":698,"w":"sixty","p":"number","lv":"A1"},{"id":699,"w":"skill","p":"n.","lv":"A1"},{"id":700,"w":"skirt","p":"n.","lv":"A1"},{"id":701,"w":"sleep","p":"v.","lv":"A1"},{"id":702,"w":"slow","p":"adj.","lv":"A1"},{"id":703,"w":"small","p":"adj.","lv":"A1"},{"id":704,"w":"snake","p":"n.","lv":"A1"},{"id":705,"w":"snow","p":"n., v.","lv":"A1"},{"id":706,"w":"so","p":"adv., conj.","lv":"A1"},{"id":707,"w":"some","p":"det., pron.","lv":"A1"},{"id":708,"w":"somebody","p":"pron.","lv":"A1"},{"id":709,"w":"someone","p":"pron.","lv":"A1"},{"id":710,"w":"something","p":"pron.","lv":"A1"},{"id":711,"w":"sometimes","p":"adv.","lv":"A1"},{"id":712,"w":"son","p":"n.","lv":"A1"},{"id":713,"w":"song","p":"n.","lv":"A1"},{"id":714,"w":"soon","p":"adv.","lv":"A1"},{"id":715,"w":"sorry","p":"adj., exclam.","lv":"A1"},{"id":716,"w":"sound","p":"n., v.","lv":"A1"},{"id":717,"w":"soup","p":"n.","lv":"A1"},{"id":718,"w":"south","p":"n., adj., adv.","lv":"A1"},{"id":719,"w":"space","p":"n.","lv":"A1"},{"id":720,"w":"speak","p":"v.","lv":"A1"},{"id":721,"w":"special","p":"adj.","lv":"A1"},{"id":722,"w":"spell","p":"v.","lv":"A1"},{"id":723,"w":"spelling","p":"n.","lv":"A1"},{"id":724,"w":"spend","p":"v.","lv":"A1"},{"id":725,"w":"sport","p":"n.","lv":"A1"},{"id":726,"w":"spring","p":"n.","lv":"A1"},{"id":727,"w":"stand","p":"v.","lv":"A1"},{"id":728,"w":"star","p":"n.","lv":"A1"},{"id":729,"w":"start","p":"v.","lv":"A1"},{"id":730,"w":"statement","p":"n.","lv":"A1"},{"id":731,"w":"station","p":"n.","lv":"A1"},{"id":732,"w":"stay","p":"v.","lv":"A1"},{"id":733,"w":"still","p":"adv.","lv":"A1"},{"id":734,"w":"stop","p":"v., n.","lv":"A1"},{"id":735,"w":"story","p":"n.","lv":"A1"},{"id":736,"w":"street","p":"n.","lv":"A1"},{"id":737,"w":"strong","p":"adj.","lv":"A1"},{"id":738,"w":"student","p":"n.","lv":"A1"},{"id":739,"w":"study","p":"n., v.","lv":"A1"},{"id":740,"w":"style","p":"n.","lv":"A1"},{"id":741,"w":"subject","p":"n.","lv":"A1"},{"id":742,"w":"success","p":"n.","lv":"A1"},{"id":743,"w":"sugar","p":"n.","lv":"A1"},{"id":744,"w":"summer","p":"n.","lv":"A1"},{"id":745,"w":"sun","p":"n.","lv":"A1"},{"id":746,"w":"Sunday","p":"n.","lv":"A1"},{"id":747,"w":"supermarket","p":"n.","lv":"A1"},{"id":748,"w":"sure","p":"adj.","lv":"A1"},{"id":749,"w":"sweater","p":"n.","lv":"A1"},{"id":750,"w":"swim","p":"v.","lv":"A1"},{"id":751,"w":"swimming","p":"n.","lv":"A1"},{"id":752,"w":"table","p":"n.","lv":"A1"},{"id":753,"w":"take","p":"v.","lv":"A1"},{"id":754,"w":"talk","p":"v.","lv":"A1"},{"id":755,"w":"tall","p":"adj.","lv":"A1"},{"id":756,"w":"taxi","p":"n.","lv":"A1"},{"id":757,"w":"tea","p":"n.","lv":"A1"},{"id":758,"w":"teach","p":"v.","lv":"A1"},{"id":759,"w":"teacher","p":"n.","lv":"A1"},{"id":760,"w":"team","p":"n.","lv":"A1"},{"id":761,"w":"teenager","p":"n.","lv":"A1"},{"id":762,"w":"telephone","p":"n., v.","lv":"A1"},{"id":763,"w":"television","p":"n.","lv":"A1"},{"id":764,"w":"tell","p":"v.","lv":"A1"},{"id":765,"w":"ten","p":"number","lv":"A1"},{"id":766,"w":"tennis","p":"n.","lv":"A1"},{"id":767,"w":"terrible","p":"adj.","lv":"A1"},{"id":768,"w":"test","p":"n., v.","lv":"A1"},{"id":769,"w":"text","p":"n.","lv":"A1"},{"id":770,"w":"than","p":"conj.","lv":"A1"},{"id":771,"w":"thank","p":"v.","lv":"A1"},{"id":772,"w":"thanks","p":"exclam., n.","lv":"A1"},{"id":773,"w":"that","p":"det., pron., conj.","lv":"A1"},{"id":774,"w":"the","p":"definite article","lv":"A1"},{"id":775,"w":"theatre","p":"n.","lv":"A1"},{"id":776,"w":"their","p":"det.","lv":"A1"},{"id":777,"w":"them","p":"pron.","lv":"A1"},{"id":778,"w":"then","p":"adv.","lv":"A1"},{"id":779,"w":"there","p":"adv.","lv":"A1"},{"id":780,"w":"they","p":"pron.","lv":"A1"},{"id":781,"w":"thing","p":"n.","lv":"A1"},{"id":782,"w":"think","p":"v.","lv":"A1"},{"id":783,"w":"third","p":"number","lv":"A1"},{"id":784,"w":"thirsty","p":"adj.","lv":"A1"},{"id":785,"w":"thirteen","p":"number","lv":"A1"},{"id":786,"w":"thirty","p":"number","lv":"A1"},{"id":787,"w":"this","p":"det./pron.","lv":"A1"},{"id":788,"w":"thousand","p":"number","lv":"A1"},{"id":789,"w":"three","p":"number","lv":"A1"},{"id":790,"w":"through","p":"prep., adv.","lv":"A1"},{"id":791,"w":"Thursday","p":"n.","lv":"A1"},{"id":792,"w":"ticket","p":"n.","lv":"A1"},{"id":793,"w":"time","p":"n.","lv":"A1"},{"id":794,"w":"tired","p":"adj.","lv":"A1"},{"id":795,"w":"title","p":"n.","lv":"A1"},{"id":796,"w":"to","p":"prep., infinitive marker","lv":"A1"},{"id":797,"w":"today","p":"adv., n.","lv":"A1"},{"id":798,"w":"together","p":"adv.","lv":"A1"},{"id":799,"w":"toilet","p":"n.","lv":"A1"},{"id":800,"w":"tomato","p":"n.","lv":"A1"},{"id":801,"w":"tomorrow","p":"adv., n.","lv":"A1"},{"id":802,"w":"tonight","p":"adv., n.","lv":"A1"},{"id":803,"w":"too","p":"adv.","lv":"A1"},{"id":804,"w":"tooth","p":"n.","lv":"A1"},{"id":805,"w":"topic","p":"n.","lv":"A1"},{"id":806,"w":"tourist","p":"n.","lv":"A1"},{"id":807,"w":"town","p":"n.","lv":"A1"},{"id":808,"w":"traffic","p":"n.","lv":"A1"},{"id":809,"w":"train","p":"n.","lv":"A1"},{"id":810,"w":"travel","p":"v., n.","lv":"A1"},{"id":811,"w":"tree","p":"n.","lv":"A1"},{"id":812,"w":"trip","p":"n.","lv":"A1"},{"id":813,"w":"trousers","p":"n.","lv":"A1"},{"id":814,"w":"true","p":"adj.","lv":"A1"},{"id":815,"w":"try","p":"v.","lv":"A1"},{"id":816,"w":"T-shirt","p":"n.","lv":"A1"},{"id":817,"w":"Tuesday","p":"n.","lv":"A1"},{"id":818,"w":"turn","p":"v., n.","lv":"A1"},{"id":819,"w":"TV","p":"n.","lv":"A1"},{"id":820,"w":"twelve","p":"number","lv":"A1"},{"id":821,"w":"twenty","p":"number","lv":"A1"},{"id":822,"w":"twice","p":"adv.","lv":"A1"},{"id":823,"w":"two","p":"number","lv":"A1"},{"id":824,"w":"type","p":"n.","lv":"A1"},{"id":825,"w":"umbrella","p":"n.","lv":"A1"},{"id":826,"w":"uncle","p":"n.","lv":"A1"},{"id":827,"w":"under","p":"prep., adv.","lv":"A1"},{"id":828,"w":"understand","p":"v.","lv":"A1"},{"id":829,"w":"university","p":"n.","lv":"A1"},{"id":830,"w":"until","p":"conj./prep.","lv":"A1"},{"id":831,"w":"up","p":"adv., prep.","lv":"A1"},{"id":832,"w":"upstairs","p":"adv.","lv":"A1"},{"id":833,"w":"us","p":"pron.","lv":"A1"},{"id":834,"w":"use","p":"v.","lv":"A1"},{"id":835,"w":"useful","p":"adj.","lv":"A1"},{"id":836,"w":"usually","p":"adv.","lv":"A1"},{"id":837,"w":"vacation","p":"n.","lv":"A1"},{"id":838,"w":"vegetable","p":"n.","lv":"A1"},{"id":839,"w":"very","p":"adv.","lv":"A1"},{"id":840,"w":"video","p":"n.","lv":"A1"},{"id":841,"w":"village","p":"n.","lv":"A1"},{"id":842,"w":"visit","p":"v., n.","lv":"A1"},{"id":843,"w":"visitor","p":"n.","lv":"A1"},{"id":844,"w":"wait","p":"v.","lv":"A1"},{"id":845,"w":"waiter","p":"n.","lv":"A1"},{"id":846,"w":"wake","p":"v.","lv":"A1"},{"id":847,"w":"walk","p":"v., n.","lv":"A1"},{"id":848,"w":"wall","p":"n.","lv":"A1"},{"id":849,"w":"want","p":"v.","lv":"A1"},{"id":850,"w":"warm","p":"adj.","lv":"A1"},{"id":851,"w":"wash","p":"v.","lv":"A1"},{"id":852,"w":"watch","p":"v., n.","lv":"A1"},{"id":853,"w":"water","p":"n.","lv":"A1"},{"id":854,"w":"way","p":"n.","lv":"A1"},{"id":855,"w":"we","p":"pron.","lv":"A1"},{"id":856,"w":"wear","p":"v.","lv":"A1"},{"id":857,"w":"weather","p":"n.","lv":"A1"},{"id":858,"w":"website","p":"n.","lv":"A1"},{"id":859,"w":"Wednesday","p":"n.","lv":"A1"},{"id":860,"w":"week","p":"n.","lv":"A1"},{"id":861,"w":"weekend","p":"n.","lv":"A1"},{"id":862,"w":"welcome","p":"exclam., v., adj.","lv":"A1"},{"id":863,"w":"well","p":"adv., adj., exclam.","lv":"A1"},{"id":864,"w":"west","p":"n., adj., adv.","lv":"A1"},{"id":865,"w":"what","p":"pron./det.","lv":"A1"},{"id":866,"w":"when","p":"adv., pron., conj.","lv":"A1"},{"id":867,"w":"where","p":"adv., conj.","lv":"A1"},{"id":868,"w":"which","p":"pron./det.","lv":"A1"},{"id":869,"w":"white","p":"adj., n.","lv":"A1"},{"id":870,"w":"who","p":"pron.","lv":"A1"},{"id":871,"w":"why","p":"adv.","lv":"A1"},{"id":872,"w":"wife","p":"n.","lv":"A1"},{"id":873,"w":"will","p":"modal v.","lv":"A1"},{"id":874,"w":"win","p":"v.","lv":"A1"},{"id":875,"w":"window","p":"n.","lv":"A1"},{"id":876,"w":"wine","p":"n.","lv":"A1"},{"id":877,"w":"winter","p":"n.","lv":"A1"},{"id":878,"w":"with","p":"prep.","lv":"A1"},{"id":879,"w":"without","p":"prep.","lv":"A1"},{"id":880,"w":"woman","p":"n.","lv":"A1"},{"id":881,"w":"wonderful","p":"adj.","lv":"A1"},{"id":882,"w":"word","p":"n.","lv":"A1"},{"id":883,"w":"work","p":"v., n.","lv":"A1"},{"id":884,"w":"worker","p":"n.","lv":"A1"},{"id":885,"w":"world","p":"n.","lv":"A1"},{"id":886,"w":"would","p":"modal v.","lv":"A1"},{"id":887,"w":"write","p":"v.","lv":"A1"},{"id":888,"w":"writer","p":"n.","lv":"A1"},{"id":889,"w":"writing","p":"n.","lv":"A1"},{"id":890,"w":"wrong","p":"adj.","lv":"A1"},{"id":891,"w":"yeah","p":"exclam.","lv":"A1"},{"id":892,"w":"year","p":"n.","lv":"A1"},{"id":893,"w":"yellow","p":"adj., n.","lv":"A1"},{"id":894,"w":"yes","p":"exclam.","lv":"A1"},{"id":895,"w":"yesterday","p":"adv., n.","lv":"A1"},{"id":896,"w":"you","p":"pron.","lv":"A1"},{"id":897,"w":"young","p":"adj.","lv":"A1"},{"id":898,"w":"your","p":"det.","lv":"A1"},{"id":899,"w":"yourself","p":"pron.","lv":"A1"},{"id":900,"w":"ability","p":"n.","lv":"A2"},{"id":901,"w":"able","p":"adj.","lv":"A2"},{"id":902,"w":"abroad","p":"adv.","lv":"A2"},{"id":903,"w":"accept","p":"v.","lv":"A2"},{"id":904,"w":"accident","p":"n.","lv":"A2"},{"id":905,"w":"according to","p":"prep.","lv":"A2"},{"id":906,"w":"achieve","p":"v.","lv":"A2"},{"id":907,"w":"act","p":"v.","lv":"A2"},{"id":908,"w":"active","p":"adj.","lv":"A2"},{"id":909,"w":"actually","p":"adv.","lv":"A2"},{"id":910,"w":"adult","p":"adj.","lv":"A2"},{"id":911,"w":"advantage","p":"n.","lv":"A2"},{"id":912,"w":"adventure","p":"n.","lv":"A2"},{"id":913,"w":"advertise","p":"v.","lv":"A2"},{"id":914,"w":"advertisement","p":"n.","lv":"A2"},{"id":915,"w":"advertising","p":"n.","lv":"A2"},{"id":916,"w":"affect","p":"v.","lv":"A2"},{"id":917,"w":"after","p":"conj., adv.","lv":"A2"},{"id":918,"w":"against","p":"prep.","lv":"A2"},{"id":919,"w":"ah","p":"exclam.","lv":"A2"},{"id":920,"w":"airline","p":"n.","lv":"A2"},{"id":921,"w":"alive","p":"adj.","lv":"A2"},{"id":922,"w":"all","p":"adv.","lv":"A2"},{"id":923,"w":"all right","p":"adj./adv., exclam.","lv":"A2"},{"id":924,"w":"allow","p":"v.","lv":"A2"},{"id":925,"w":"almost","p":"adv.","lv":"A2"},{"id":926,"w":"alone","p":"adj./adv.","lv":"A2"},{"id":927,"w":"along","p":"prep., adv.","lv":"A2"},{"id":928,"w":"already","p":"adv.","lv":"A2"},{"id":929,"w":"alternative","p":"n.","lv":"A2"},{"id":930,"w":"although","p":"conj.","lv":"A2"},{"id":931,"w":"among","p":"prep.","lv":"A2"},{"id":932,"w":"amount","p":"n.","lv":"A2"},{"id":933,"w":"ancient","p":"adj.","lv":"A2"},{"id":934,"w":"ankle","p":"n.","lv":"A2"},{"id":935,"w":"any","p":"adv.","lv":"A2"},{"id":936,"w":"anybody","p":"pron.","lv":"A2"},{"id":937,"w":"any more","p":"adv.","lv":"A2"},{"id":938,"w":"anyway","p":"adv.","lv":"A2"},{"id":939,"w":"anywhere","p":"adv., pron.","lv":"A2"},{"id":940,"w":"app","p":"n.","lv":"A2"},{"id":941,"w":"appear","p":"v.","lv":"A2"},{"id":942,"w":"appearance","p":"n.","lv":"A2"},{"id":943,"w":"apply","p":"v.","lv":"A2"},{"id":944,"w":"architect","p":"n.","lv":"A2"},{"id":945,"w":"architecture","p":"n.","lv":"A2"},{"id":946,"w":"argue","p":"v.","lv":"A2"},{"id":947,"w":"argument","p":"n.","lv":"A2"},{"id":948,"w":"army","p":"n.","lv":"A2"},{"id":949,"w":"arrange","p":"v.","lv":"A2"},{"id":950,"w":"arrangement","p":"n.","lv":"A2"},{"id":951,"w":"as","p":"adv., conj.","lv":"A2"},{"id":952,"w":"asleep","p":"adj.","lv":"A2"},{"id":953,"w":"assistant","p":"n., adj.","lv":"A2"},{"id":954,"w":"athlete","p":"n.","lv":"A2"},{"id":955,"w":"attack","p":"n., v.","lv":"A2"},{"id":956,"w":"attend","p":"v.","lv":"A2"},{"id":957,"w":"attention","p":"n., exclam.","lv":"A2"},{"id":958,"w":"attractive","p":"adj.","lv":"A2"},{"id":959,"w":"audience","p":"n.","lv":"A2"},{"id":960,"w":"author","p":"n.","lv":"A2"},{"id":961,"w":"available","p":"adj.","lv":"A2"},{"id":962,"w":"average","p":"adj., n.","lv":"A2"},{"id":963,"w":"avoid","p":"v.","lv":"A2"},{"id":964,"w":"award","p":"n.","lv":"A2"},{"id":965,"w":"awful","p":"adj.","lv":"A2"},{"id":966,"w":"back","p":"adj.","lv":"A2"},{"id":967,"w":"background","p":"n.","lv":"A2"},{"id":968,"w":"badly","p":"adv.","lv":"A2"},{"id":969,"w":"bar","p":"n.","lv":"A2"},{"id":970,"w":"baseball","p":"n.","lv":"A2"},{"id":971,"w":"based","p":"adj.","lv":"A2"},{"id":972,"w":"basketball","p":"n.","lv":"A2"},{"id":973,"w":"bean","p":"n.","lv":"A2"},{"id":974,"w":"bear (animal)","p":"n.","lv":"A2"},{"id":975,"w":"beat","p":"v.","lv":"A2"},{"id":976,"w":"beef","p":"n.","lv":"A2"},{"id":977,"w":"before","p":"conj., adv.","lv":"A2"},{"id":978,"w":"behave","p":"v.","lv":"A2"},{"id":979,"w":"behaviour","p":"n.","lv":"A2"},{"id":980,"w":"belong","p":"v.","lv":"A2"},{"id":981,"w":"belt","p":"n.","lv":"A2"},{"id":982,"w":"benefit","p":"n.","lv":"A2"},{"id":983,"w":"best","p":"adv., n.","lv":"A2"},{"id":984,"w":"better","p":"adv.","lv":"A2"},{"id":985,"w":"between","p":"adv.","lv":"A2"},{"id":986,"w":"billion","p":"number","lv":"A2"},{"id":987,"w":"bin","p":"n.","lv":"A2"},{"id":988,"w":"biology","p":"n.","lv":"A2"},{"id":989,"w":"birth","p":"n.","lv":"A2"},{"id":990,"w":"biscuit","p":"n.","lv":"A2"},{"id":991,"w":"bit","p":"n.","lv":"A2"},{"id":992,"w":"blank","p":"adj., n.","lv":"A2"},{"id":993,"w":"blood","p":"n.","lv":"A2"},{"id":994,"w":"blow","p":"v.","lv":"A2"},{"id":995,"w":"board","p":"n.","lv":"A2"},{"id":996,"w":"boil","p":"v.","lv":"A2"},{"id":997,"w":"bone","p":"n.","lv":"A2"},{"id":998,"w":"book","p":"v.","lv":"A2"},{"id":999,"w":"borrow","p":"v.","lv":"A2"},{"id":1000,"w":"boss","p":"n.","lv":"A2"},{"id":1001,"w":"bottom","p":"n., adj.","lv":"A2"},{"id":1002,"w":"bowl","p":"n.","lv":"A2"},{"id":1003,"w":"brain","p":"n.","lv":"A2"},{"id":1004,"w":"bridge","p":"n.","lv":"A2"},{"id":1005,"w":"bright","p":"adj.","lv":"A2"},{"id":1006,"w":"brilliant","p":"adj.","lv":"A2"},{"id":1007,"w":"broken","p":"adj.","lv":"A2"},{"id":1008,"w":"brush","p":"v., n.","lv":"A2"},{"id":1009,"w":"burn","p":"v.","lv":"A2"},{"id":1010,"w":"businessman","p":"n.","lv":"A2"},{"id":1011,"w":"button","p":"n.","lv":"A2"},{"id":1012,"w":"camp","p":"n., v.","lv":"A2"},{"id":1013,"w":"camping","p":"n.","lv":"A2"},{"id":1014,"w":"can","p":"n.","lv":"A2"},{"id":1015,"w":"care","p":"n., v.","lv":"A2"},{"id":1016,"w":"careful","p":"adj.","lv":"A2"},{"id":1017,"w":"carefully","p":"adv.","lv":"A2"},{"id":1018,"w":"carpet","p":"n.","lv":"A2"},{"id":1019,"w":"cartoon","p":"n.","lv":"A2"},{"id":1020,"w":"case","p":"n.","lv":"A2"},{"id":1021,"w":"cash","p":"n.","lv":"A2"},{"id":1022,"w":"castle","p":"n.","lv":"A2"},{"id":1023,"w":"catch","p":"v.","lv":"A2"},{"id":1024,"w":"cause","p":"n., v.","lv":"A2"},{"id":1025,"w":"celebrate","p":"v.","lv":"A2"},{"id":1026,"w":"celebrity","p":"n.","lv":"A2"},{"id":1027,"w":"certain","p":"adj.","lv":"A2"},{"id":1028,"w":"certainly","p":"adv.","lv":"A2"},{"id":1029,"w":"chance","p":"n.","lv":"A2"},{"id":1030,"w":"character","p":"n.","lv":"A2"},{"id":1031,"w":"charity","p":"n.","lv":"A2"},{"id":1032,"w":"chat","p":"v., n.","lv":"A2"},{"id":1033,"w":"check","p":"n.","lv":"A2"},{"id":1034,"w":"chef","p":"n.","lv":"A2"},{"id":1035,"w":"chemistry","p":"n.","lv":"A2"},{"id":1036,"w":"chip","p":"n.","lv":"A2"},{"id":1037,"w":"choice","p":"n.","lv":"A2"},{"id":1038,"w":"church","p":"n.","lv":"A2"},{"id":1039,"w":"cigarette","p":"n.","lv":"A2"},{"id":1040,"w":"circle","p":"n., v.","lv":"A2"},{"id":1041,"w":"classical","p":"adj.","lv":"A2"},{"id":1042,"w":"clear","p":"adj.","lv":"A2"},{"id":1043,"w":"clearly","p":"adv.","lv":"A2"},{"id":1044,"w":"clever","p":"adj.","lv":"A2"},{"id":1045,"w":"climate","p":"n.","lv":"A2"},{"id":1046,"w":"close","p":"adj.","lv":"A2"},{"id":1047,"w":"closed","p":"adj.","lv":"A2"},{"id":1048,"w":"clothing","p":"n.","lv":"A2"},{"id":1049,"w":"cloud","p":"n.","lv":"A2"},{"id":1050,"w":"coach","p":"n.","lv":"A2"},{"id":1051,"w":"coast","p":"n.","lv":"A2"},{"id":1052,"w":"code","p":"n.","lv":"A2"},{"id":1053,"w":"colleague","p":"n.","lv":"A2"},{"id":1054,"w":"collect","p":"v.","lv":"A2"},{"id":1055,"w":"column","p":"n.","lv":"A2"},{"id":1056,"w":"comedy","p":"n.","lv":"A2"},{"id":1057,"w":"comfortable","p":"adj.","lv":"A2"},{"id":1058,"w":"comment","p":"n.","lv":"A2"},{"id":1059,"w":"communicate","p":"v.","lv":"A2"},{"id":1060,"w":"community","p":"n.","lv":"A2"},{"id":1061,"w":"compete","p":"v.","lv":"A2"},{"id":1062,"w":"competition","p":"n.","lv":"A2"},{"id":1063,"w":"complain","p":"v.","lv":"A2"},{"id":1064,"w":"completely","p":"adv.","lv":"A2"},{"id":1065,"w":"condition","p":"n.","lv":"A2"},{"id":1066,"w":"conference","p":"n.","lv":"A2"},{"id":1067,"w":"connect","p":"v.","lv":"A2"},{"id":1068,"w":"connected","p":"adj.","lv":"A2"},{"id":1069,"w":"consider","p":"v.","lv":"A2"},{"id":1070,"w":"contain","p":"v.","lv":"A2"},{"id":1071,"w":"context","p":"n.","lv":"A2"},{"id":1072,"w":"continent","p":"n.","lv":"A2"},{"id":1073,"w":"continue","p":"v.","lv":"A2"},{"id":1074,"w":"control","p":"n., v.","lv":"A2"},{"id":1075,"w":"cook","p":"n.","lv":"A2"},{"id":1076,"w":"cooker","p":"n.","lv":"A2"},{"id":1077,"w":"copy","p":"n., v.","lv":"A2"},{"id":1078,"w":"corner","p":"n.","lv":"A2"},{"id":1079,"w":"correctly","p":"adv.","lv":"A2"},{"id":1080,"w":"count","p":"v.","lv":"A2"},{"id":1081,"w":"couple","p":"n.","lv":"A2"},{"id":1082,"w":"cover","p":"v.","lv":"A2"},{"id":1083,"w":"crazy","p":"adj.","lv":"A2"},{"id":1084,"w":"creative","p":"adj.","lv":"A2"},{"id":1085,"w":"credit","p":"n.","lv":"A2"},{"id":1086,"w":"crime","p":"n.","lv":"A2"},{"id":1087,"w":"criminal","p":"n.","lv":"A2"},{"id":1088,"w":"cross","p":"v., n.","lv":"A2"},{"id":1089,"w":"crowd","p":"n.","lv":"A2"},{"id":1090,"w":"crowded","p":"adj.","lv":"A2"},{"id":1091,"w":"cry","p":"v.","lv":"A2"},{"id":1092,"w":"cupboard","p":"n.","lv":"A2"},{"id":1093,"w":"curly","p":"adj.","lv":"A2"},{"id":1094,"w":"cycle","p":"n., v.","lv":"A2"},{"id":1095,"w":"daily","p":"adj.","lv":"A2"},{"id":1096,"w":"danger","p":"n.","lv":"A2"},{"id":1097,"w":"dark","p":"n.","lv":"A2"},{"id":1098,"w":"data","p":"n.","lv":"A2"},{"id":1099,"w":"dead","p":"adj.","lv":"A2"},{"id":1100,"w":"deal","p":"v.","lv":"A2"},{"id":1101,"w":"dear","p":"exclam.","lv":"A2"},{"id":1102,"w":"death","p":"n.","lv":"A2"},{"id":1103,"w":"decision","p":"n.","lv":"A2"},{"id":1104,"w":"deep","p":"adj.","lv":"A2"},{"id":1105,"w":"definitely","p":"adv.","lv":"A2"},{"id":1106,"w":"degree","p":"n.","lv":"A2"},{"id":1107,"w":"dentist","p":"n.","lv":"A2"},{"id":1108,"w":"department","p":"n.","lv":"A2"},{"id":1109,"w":"depend","p":"v.","lv":"A2"},{"id":1110,"w":"desert","p":"n.","lv":"A2"},{"id":1111,"w":"designer","p":"n.","lv":"A2"},{"id":1112,"w":"destroy","p":"v.","lv":"A2"},{"id":1113,"w":"detective","p":"n.","lv":"A2"},{"id":1114,"w":"develop","p":"v.","lv":"A2"},{"id":1115,"w":"device","p":"n.","lv":"A2"},{"id":1116,"w":"diary","p":"n.","lv":"A2"},{"id":1117,"w":"differently","p":"adv.","lv":"A2"},{"id":1118,"w":"digital","p":"adj.","lv":"A2"},{"id":1119,"w":"direct","p":"adj.","lv":"A2"},{"id":1120,"w":"direction","p":"n.","lv":"A2"},{"id":1121,"w":"director","p":"n.","lv":"A2"},{"id":1122,"w":"disagree","p":"v.","lv":"A2"},{"id":1123,"w":"disappear","p":"v.","lv":"A2"},{"id":1124,"w":"disaster","p":"n.","lv":"A2"},{"id":1125,"w":"discover","p":"v.","lv":"A2"},{"id":1126,"w":"discovery","p":"n.","lv":"A2"},{"id":1127,"w":"discussion","p":"n.","lv":"A2"},{"id":1128,"w":"disease","p":"n.","lv":"A2"},{"id":1129,"w":"distance","p":"n.","lv":"A2"},{"id":1130,"w":"divorced","p":"adj.","lv":"A2"},{"id":1131,"w":"document","p":"n.","lv":"A2"},{"id":1132,"w":"double","p":"adj., det., pron., v.","lv":"A2"},{"id":1133,"w":"download","p":"v., n.","lv":"A2"},{"id":1134,"w":"downstairs","p":"adj.","lv":"A2"},{"id":1135,"w":"drama","p":"n.","lv":"A2"},{"id":1136,"w":"drawing","p":"n.","lv":"A2"},{"id":1137,"w":"dream","p":"n., v.","lv":"A2"},{"id":1138,"w":"drive","p":"n.","lv":"A2"},{"id":1139,"w":"driving","p":"n.","lv":"A2"},{"id":1140,"w":"drop","p":"v.","lv":"A2"},{"id":1141,"w":"drug","p":"n.","lv":"A2"},{"id":1142,"w":"dry","p":"adj., v.","lv":"A2"},{"id":1143,"w":"earn","p":"v.","lv":"A2"},{"id":1144,"w":"earth","p":"n.","lv":"A2"},{"id":1145,"w":"easily","p":"adv.","lv":"A2"},{"id":1146,"w":"education","p":"n.","lv":"A2"},{"id":1147,"w":"effect","p":"n.","lv":"A2"},{"id":1148,"w":"either","p":"det./pron., adv.","lv":"A2"},{"id":1149,"w":"electric","p":"adj.","lv":"A2"},{"id":1150,"w":"electrical","p":"adj.","lv":"A2"},{"id":1151,"w":"electricity","p":"n.","lv":"A2"},{"id":1152,"w":"electronic","p":"adj.","lv":"A2"},{"id":1153,"w":"employ","p":"v.","lv":"A2"},{"id":1154,"w":"employee","p":"n.","lv":"A2"},{"id":1155,"w":"employer","p":"n.","lv":"A2"},{"id":1156,"w":"empty","p":"adj.","lv":"A2"},{"id":1157,"w":"ending","p":"n.","lv":"A2"},{"id":1158,"w":"energy","p":"n.","lv":"A2"},{"id":1159,"w":"engine","p":"n.","lv":"A2"},{"id":1160,"w":"engineer","p":"n.","lv":"A2"},{"id":1161,"w":"enormous","p":"adj.","lv":"A2"},{"id":1162,"w":"enter","p":"v.","lv":"A2"},{"id":1163,"w":"environment","p":"n.","lv":"A2"},{"id":1164,"w":"equipment","p":"n.","lv":"A2"},{"id":1165,"w":"error","p":"n.","lv":"A2"},{"id":1166,"w":"especially","p":"adv.","lv":"A2"},{"id":1167,"w":"essay","p":"n.","lv":"A2"},{"id":1168,"w":"everyday","p":"adj.","lv":"A2"},{"id":1169,"w":"everywhere","p":"adv.","lv":"A2"},{"id":1170,"w":"evidence","p":"n.","lv":"A2"},{"id":1171,"w":"exact","p":"adj.","lv":"A2"},{"id":1172,"w":"exactly","p":"adv.","lv":"A2"},{"id":1173,"w":"excellent","p":"adj.","lv":"A2"},{"id":1174,"w":"except","p":"prep.","lv":"A2"},{"id":1175,"w":"exist","p":"v.","lv":"A2"},{"id":1176,"w":"expect","p":"v.","lv":"A2"},{"id":1177,"w":"experience","p":"n.","lv":"A2"},{"id":1178,"w":"experiment","p":"n.","lv":"A2"},{"id":1179,"w":"expert","p":"n.,adj.","lv":"A2"},{"id":1180,"w":"explanation","p":"n.","lv":"A2"},{"id":1181,"w":"express","p":"v.","lv":"A2"},{"id":1182,"w":"expression","p":"n.","lv":"A2"},{"id":1183,"w":"extreme","p":"adj.","lv":"A2"},{"id":1184,"w":"extremely","p":"adv.","lv":"A2"},{"id":1185,"w":"factor","p":"n.","lv":"A2"},{"id":1186,"w":"factory","p":"n.","lv":"A2"},{"id":1187,"w":"fail","p":"v.","lv":"A2"},{"id":1188,"w":"fair","p":"adj.","lv":"A2"},{"id":1189,"w":"fall","p":"n.","lv":"A2"},{"id":1190,"w":"fan","p":"n.","lv":"A2"},{"id":1191,"w":"farm","p":"v.","lv":"A2"},{"id":1192,"w":"farming","p":"n.","lv":"A2"},{"id":1193,"w":"fashion","p":"n.","lv":"A2"},{"id":1194,"w":"fat","p":"n.","lv":"A2"},{"id":1195,"w":"fear","p":"n.","lv":"A2"},{"id":1196,"w":"feature","p":"n.","lv":"A2"},{"id":1197,"w":"feed","p":"v.","lv":"A2"},{"id":1198,"w":"female","p":"adj., n.","lv":"A2"},{"id":1199,"w":"fiction","p":"n.","lv":"A2"},{"id":1200,"w":"field","p":"n.","lv":"A2"},{"id":1201,"w":"fight","p":"v., n.","lv":"A2"},{"id":1202,"w":"figure","p":"n.","lv":"A2"},{"id":1203,"w":"film","p":"v.","lv":"A2"},{"id":1204,"w":"final","p":"n.","lv":"A2"},{"id":1205,"w":"finally","p":"adv.","lv":"A2"},{"id":1206,"w":"finger","p":"n.","lv":"A2"},{"id":1207,"w":"finish","p":"n.","lv":"A2"},{"id":1208,"w":"first","p":"n.","lv":"A2"},{"id":1209,"w":"firstly","p":"adv.","lv":"A2"},{"id":1210,"w":"fish","p":"v.","lv":"A2"},{"id":1211,"w":"fishing","p":"n.","lv":"A2"},{"id":1212,"w":"fit","p":"v., adj.","lv":"A2"},{"id":1213,"w":"fix","p":"v.","lv":"A2"},{"id":1214,"w":"flat","p":"adj.","lv":"A2"},{"id":1215,"w":"flu","p":"n.","lv":"A2"},{"id":1216,"w":"fly","p":"n.","lv":"A2"},{"id":1217,"w":"flying","p":"n., adj.","lv":"A2"},{"id":1218,"w":"focus","p":"v., n.","lv":"A2"},{"id":1219,"w":"following","p":"adj.","lv":"A2"},{"id":1220,"w":"foreign","p":"adj.","lv":"A2"},{"id":1221,"w":"forest","p":"n.","lv":"A2"},{"id":1222,"w":"fork","p":"n.","lv":"A2"},{"id":1223,"w":"formal","p":"adj.","lv":"A2"},{"id":1224,"w":"fortunately","p":"adv.","lv":"A2"},{"id":1225,"w":"forward","p":"adv.","lv":"A2"},{"id":1226,"w":"free","p":"adv.","lv":"A2"},{"id":1227,"w":"fresh","p":"adj.","lv":"A2"},{"id":1228,"w":"fridge","p":"n.","lv":"A2"},{"id":1229,"w":"frog","p":"n.","lv":"A2"},{"id":1230,"w":"fun","p":"adj.","lv":"A2"},{"id":1231,"w":"furniture","p":"n.","lv":"A2"},{"id":1232,"w":"further","p":"adj.","lv":"A2"},{"id":1233,"w":"future","p":"adj.","lv":"A2"},{"id":1234,"w":"gallery","p":"n.","lv":"A2"},{"id":1235,"w":"gap","p":"n.","lv":"A2"},{"id":1236,"w":"gas","p":"n.","lv":"A2"},{"id":1237,"w":"gate","p":"n.","lv":"A2"},{"id":1238,"w":"general","p":"adj.","lv":"A2"},{"id":1239,"w":"gift","p":"n.","lv":"A2"},{"id":1240,"w":"goal","p":"n.","lv":"A2"},{"id":1241,"w":"god","p":"n.","lv":"A2"},{"id":1242,"w":"gold","p":"n., adj.","lv":"A2"},{"id":1243,"w":"golf","p":"n.","lv":"A2"},{"id":1244,"w":"good","p":"n.","lv":"A2"},{"id":1245,"w":"government","p":"n.","lv":"A2"},{"id":1246,"w":"grass","p":"n.","lv":"A2"},{"id":1247,"w":"greet","p":"v.","lv":"A2"},{"id":1248,"w":"ground","p":"n.","lv":"A2"},{"id":1249,"w":"guest","p":"n.","lv":"A2"},{"id":1250,"w":"guide","p":"n., v.","lv":"A2"},{"id":1251,"w":"gun","p":"n.","lv":"A2"},{"id":1252,"w":"guy","p":"n.","lv":"A2"},{"id":1253,"w":"habit","p":"n.","lv":"A2"},{"id":1254,"w":"half","p":"adv.","lv":"A2"},{"id":1255,"w":"hall","p":"n.","lv":"A2"},{"id":1256,"w":"happily","p":"adv.","lv":"A2"},{"id":1257,"w":"have","p":"auxiliary v.","lv":"A2"},{"id":1258,"w":"headache","p":"n.","lv":"A2"},{"id":1259,"w":"heart","p":"n.","lv":"A2"},{"id":1260,"w":"heat","p":"n., v.","lv":"A2"},{"id":1261,"w":"heavy","p":"adj.","lv":"A2"},{"id":1262,"w":"height","p":"n.","lv":"A2"},{"id":1263,"w":"helpful","p":"adj.","lv":"A2"},{"id":1264,"w":"hero","p":"n.","lv":"A2"},{"id":1265,"w":"hers","p":"pron.","lv":"A2"},{"id":1266,"w":"herself","p":"pron.","lv":"A2"},{"id":1267,"w":"hide","p":"v.","lv":"A2"},{"id":1268,"w":"high","p":"adv.","lv":"A2"},{"id":1269,"w":"hill","p":"n.","lv":"A2"},{"id":1270,"w":"himself","p":"pron.","lv":"A2"},{"id":1271,"w":"his","p":"pron.","lv":"A2"},{"id":1272,"w":"hit","p":"v., n.","lv":"A2"},{"id":1273,"w":"hockey","p":"n.","lv":"A2"},{"id":1274,"w":"hold","p":"v.","lv":"A2"},{"id":1275,"w":"hole","p":"n.","lv":"A2"},{"id":1276,"w":"home","p":"adj.","lv":"A2"},{"id":1277,"w":"hope","p":"n.","lv":"A2"},{"id":1278,"w":"huge","p":"adj.","lv":"A2"},{"id":1279,"w":"human","p":"adj., n.","lv":"A2"},{"id":1280,"w":"hurt","p":"v., adj.","lv":"A2"},{"id":1281,"w":"ideal","p":"adj.","lv":"A2"},{"id":1282,"w":"identify","p":"v.","lv":"A2"},{"id":1283,"w":"ill","p":"adj.","lv":"A2"},{"id":1284,"w":"illness","p":"n.","lv":"A2"},{"id":1285,"w":"image","p":"n.","lv":"A2"},{"id":1286,"w":"immediately","p":"adv.","lv":"A2"},{"id":1287,"w":"impossible","p":"adj.","lv":"A2"},{"id":1288,"w":"included","p":"adj.","lv":"A2"},{"id":1289,"w":"including","p":"prep.","lv":"A2"},{"id":1290,"w":"increase","p":"v., n.","lv":"A2"},{"id":1291,"w":"incredible","p":"adj.","lv":"A2"},{"id":1292,"w":"independent","p":"adj.","lv":"A2"},{"id":1293,"w":"individual","p":"n., adj.","lv":"A2"},{"id":1294,"w":"industry","p":"n.","lv":"A2"},{"id":1295,"w":"informal","p":"adj.","lv":"A2"},{"id":1296,"w":"injury","p":"n.","lv":"A2"},{"id":1297,"w":"insect","p":"n.","lv":"A2"},{"id":1298,"w":"inside","p":"prep., adv., n., adj.","lv":"A2"},{"id":1299,"w":"instead","p":"adv.","lv":"A2"},{"id":1300,"w":"instruction","p":"n.","lv":"A2"},{"id":1301,"w":"instructor","p":"n.","lv":"A2"},{"id":1302,"w":"instrument","p":"n.","lv":"A2"},{"id":1303,"w":"intelligent","p":"adj.","lv":"A2"},{"id":1304,"w":"international","p":"adj.","lv":"A2"},{"id":1305,"w":"introduction","p":"n.","lv":"A2"},{"id":1306,"w":"invent","p":"v.","lv":"A2"},{"id":1307,"w":"invention","p":"n.","lv":"A2"},{"id":1308,"w":"invitation","p":"n.","lv":"A2"},{"id":1309,"w":"invite","p":"v.","lv":"A2"},{"id":1310,"w":"involve","p":"v.","lv":"A2"},{"id":1311,"w":"item","p":"n.","lv":"A2"},{"id":1312,"w":"itself","p":"pron.","lv":"A2"},{"id":1313,"w":"jam","p":"n.","lv":"A2"},{"id":1314,"w":"jazz","p":"n.","lv":"A2"},{"id":1315,"w":"jewellery","p":"n.","lv":"A2"},{"id":1316,"w":"joke","p":"n., v.","lv":"A2"},{"id":1317,"w":"journalist","p":"n.","lv":"A2"},{"id":1318,"w":"jump","p":"v., n.","lv":"A2"},{"id":1319,"w":"kid","p":"n.","lv":"A2"},{"id":1320,"w":"kill","p":"v.","lv":"A2"},{"id":1321,"w":"king","p":"n.","lv":"A2"},{"id":1322,"w":"knee","p":"n.","lv":"A2"},{"id":1323,"w":"knife","p":"n.","lv":"A2"},{"id":1324,"w":"knock","p":"v.","lv":"A2"},{"id":1325,"w":"knowledge","p":"n.","lv":"A2"},{"id":1326,"w":"lab","p":"n.","lv":"A2"},{"id":1327,"w":"lady","p":"n.","lv":"A2"},{"id":1328,"w":"lake","p":"n.","lv":"A2"},{"id":1329,"w":"lamp","p":"n.","lv":"A2"},{"id":1330,"w":"land","p":"v.","lv":"A2"},{"id":1331,"w":"laptop","p":"n.","lv":"A2"},{"id":1332,"w":"last (final)","p":"adv., n.","lv":"A2"},{"id":1333,"w":"last (taking time)","p":"v.","lv":"A2"},{"id":1334,"w":"later","p":"adj.","lv":"A2"},{"id":1335,"w":"laughter","p":"n.","lv":"A2"},{"id":1336,"w":"law","p":"n.","lv":"A2"},{"id":1337,"w":"lawyer","p":"n.","lv":"A2"},{"id":1338,"w":"lazy","p":"adj.","lv":"A2"},{"id":1339,"w":"lead","p":"v.","lv":"A2"},{"id":1340,"w":"leader","p":"n.","lv":"A2"},{"id":1341,"w":"learning","p":"n.","lv":"A2"},{"id":1342,"w":"least","p":"det./pron., adv.","lv":"A2"},{"id":1343,"w":"lecture","p":"n., v.","lv":"A2"},{"id":1344,"w":"lemon","p":"n.","lv":"A2"},{"id":1345,"w":"lend","p":"v.","lv":"A2"},{"id":1346,"w":"less","p":"det./pron., adv.","lv":"A2"},{"id":1347,"w":"level","p":"n.","lv":"A2"},{"id":1348,"w":"lifestyle","p":"n.","lv":"A2"},{"id":1349,"w":"lift","p":"v., n.","lv":"A2"},{"id":1350,"w":"light (from the sun/a lamp)","p":"v.","lv":"A2"},{"id":1351,"w":"light (not heavy)","p":"adj.","lv":"A2"},{"id":1352,"w":"likely","p":"adj.","lv":"A2"},{"id":1353,"w":"link","p":"n., v.","lv":"A2"},{"id":1354,"w":"listener","p":"n.","lv":"A2"},{"id":1355,"w":"little","p":"adv.","lv":"A2"},{"id":1356,"w":"lock","p":"v., n.","lv":"A2"},{"id":1357,"w":"look","p":"n.","lv":"A2"},{"id":1358,"w":"lorry","p":"n.","lv":"A2"},{"id":1359,"w":"lost","p":"adj.","lv":"A2"},{"id":1360,"w":"loud","p":"adj., adv.","lv":"A2"},{"id":1361,"w":"loudly","p":"adv.","lv":"A2"},{"id":1362,"w":"lovely","p":"adj.","lv":"A2"},{"id":1363,"w":"low","p":"adj., adv.","lv":"A2"},{"id":1364,"w":"luck","p":"n.","lv":"A2"},{"id":1365,"w":"lucky","p":"adj.","lv":"A2"},{"id":1366,"w":"mail","p":"n., v.","lv":"A2"},{"id":1367,"w":"major","p":"adj.","lv":"A2"},{"id":1368,"w":"male","p":"adj., n.","lv":"A2"},{"id":1369,"w":"manage","p":"v.","lv":"A2"},{"id":1370,"w":"manager","p":"n.","lv":"A2"},{"id":1371,"w":"manner","p":"n.","lv":"A2"},{"id":1372,"w":"mark","p":"v., n.","lv":"A2"},{"id":1373,"w":"marry","p":"v.","lv":"A2"},{"id":1374,"w":"material","p":"n.","lv":"A2"},{"id":1375,"w":"mathematics","p":"n.","lv":"A2"},{"id":1376,"w":"maths","p":"n.","lv":"A2"},{"id":1377,"w":"matter","p":"n., v.","lv":"A2"},{"id":1378,"w":"may","p":"modal v.","lv":"A2"},{"id":1379,"w":"media","p":"n.","lv":"A2"},{"id":1380,"w":"medical","p":"adj.","lv":"A2"},{"id":1381,"w":"medicine","p":"n.","lv":"A2"},{"id":1382,"w":"memory","p":"n.","lv":"A2"},{"id":1383,"w":"mention","p":"v.","lv":"A2"},{"id":1384,"w":"metal","p":"n.","lv":"A2"},{"id":1385,"w":"method","p":"n.","lv":"A2"},{"id":1386,"w":"middle","p":"n., adj.","lv":"A2"},{"id":1387,"w":"might","p":"modal v.","lv":"A2"},{"id":1388,"w":"mind","p":"n., v.","lv":"A2"},{"id":1389,"w":"mine (belongs to me)","p":"pron.","lv":"A2"},{"id":1390,"w":"mirror","p":"n.","lv":"A2"},{"id":1391,"w":"missing","p":"adj.","lv":"A2"},{"id":1392,"w":"mobile","p":"adj., n.","lv":"A2"},{"id":1393,"w":"monkey","p":"n.","lv":"A2"},{"id":1394,"w":"moon","p":"n.","lv":"A2"},{"id":1395,"w":"mostly","p":"adv.","lv":"A2"},{"id":1396,"w":"motorcycle","p":"n.","lv":"A2"},{"id":1397,"w":"movement","p":"n.","lv":"A2"},{"id":1398,"w":"musical","p":"adj.","lv":"A2"},{"id":1399,"w":"musician","p":"n.","lv":"A2"},{"id":1400,"w":"myself","p":"pron.","lv":"A2"},{"id":1401,"w":"narrow","p":"adj.","lv":"A2"},{"id":1402,"w":"national","p":"adj.","lv":"A2"},{"id":1403,"w":"nature","p":"n.","lv":"A2"},{"id":1404,"w":"nearly","p":"adv.","lv":"A2"},{"id":1405,"w":"necessary","p":"adj.","lv":"A2"},{"id":1406,"w":"neck","p":"n.","lv":"A2"},{"id":1407,"w":"need","p":"n.","lv":"A2"},{"id":1408,"w":"neither","p":"det./pron.","lv":"A2"},{"id":1409,"w":"nervous","p":"adj.","lv":"A2"},{"id":1410,"w":"network","p":"n.","lv":"A2"},{"id":1411,"w":"noise","p":"n.","lv":"A2"},{"id":1412,"w":"noisy","p":"adj.","lv":"A2"},{"id":1413,"w":"none","p":"pron.","lv":"A2"},{"id":1414,"w":"normal","p":"adj.","lv":"A2"},{"id":1415,"w":"normally","p":"adv.","lv":"A2"},{"id":1416,"w":"notice","p":"v., n.","lv":"A2"},{"id":1417,"w":"novel","p":"n.","lv":"A2"},{"id":1418,"w":"nowhere","p":"adv.","lv":"A2"},{"id":1419,"w":"","p":"number v.","lv":"A2"},{"id":1420,"w":"nut","p":"n.","lv":"A2"},{"id":1421,"w":"ocean","p":"n.","lv":"A2"},{"id":1422,"w":"offer","p":"v., n.","lv":"A2"},{"id":1423,"w":"officer","p":"n.","lv":"A2"},{"id":1424,"w":"oil","p":"n.","lv":"A2"},{"id":1425,"w":"onto","p":"prep.","lv":"A2"},{"id":1426,"w":"opportunity","p":"n.","lv":"A2"},{"id":1427,"w":"option","p":"n.","lv":"A2"},{"id":1428,"w":"ordinary","p":"adj.","lv":"A2"},{"id":1429,"w":"organization","p":"n.","lv":"A2"},{"id":1430,"w":"organize","p":"v.","lv":"A2"},{"id":1431,"w":"original","p":"adj.","lv":"A2"},{"id":1432,"w":"ourselves","p":"pron.","lv":"A2"},{"id":1433,"w":"outside","p":"prep., n., adj.","lv":"A2"},{"id":1434,"w":"oven","p":"n.","lv":"A2"},{"id":1435,"w":"own","p":"v.","lv":"A2"},{"id":1436,"w":"owner","p":"n.","lv":"A2"},{"id":1437,"w":"pack","p":"v.","lv":"A2"},{"id":1438,"w":"pain","p":"n.","lv":"A2"},{"id":1439,"w":"painter","p":"n.","lv":"A2"},{"id":1440,"w":"palace","p":"n.","lv":"A2"},{"id":1441,"w":"pants","p":"n.","lv":"A2"},{"id":1442,"w":"parking","p":"n.","lv":"A2"},{"id":1443,"w":"particular","p":"adj.","lv":"A2"},{"id":1444,"w":"pass","p":"v.","lv":"A2"},{"id":1445,"w":"passenger","p":"n.","lv":"A2"},{"id":1446,"w":"past","p":"adv.","lv":"A2"},{"id":1447,"w":"patient","p":"n.","lv":"A2"},{"id":1448,"w":"pattern","p":"n.","lv":"A2"},{"id":1449,"w":"pay","p":"n.","lv":"A2"},{"id":1450,"w":"peace","p":"n.","lv":"A2"},{"id":1451,"w":"penny","p":"n.","lv":"A2"},{"id":1452,"w":"per","p":"prep.","lv":"A2"},{"id":1453,"w":"per cent","p":"n., adj./adv.","lv":"A2"},{"id":1454,"w":"perform","p":"v.","lv":"A2"},{"id":1455,"w":"perhaps","p":"adv.","lv":"A2"},{"id":1456,"w":"permission","p":"n.","lv":"A2"},{"id":1457,"w":"personality","p":"n.","lv":"A2"},{"id":1458,"w":"pet","p":"n.","lv":"A2"},{"id":1459,"w":"petrol","p":"n.","lv":"A2"},{"id":1460,"w":"photograph","p":"v.","lv":"A2"},{"id":1461,"w":"physical","p":"adj.","lv":"A2"},{"id":1462,"w":"physics","p":"n.","lv":"A2"},{"id":1463,"w":"pick","p":"v.","lv":"A2"},{"id":1464,"w":"pilot","p":"n.","lv":"A2"},{"id":1465,"w":"planet","p":"n.","lv":"A2"},{"id":1466,"w":"plant","p":"v.","lv":"A2"},{"id":1467,"w":"plastic","p":"n., adj.","lv":"A2"},{"id":1468,"w":"plate","p":"n.","lv":"A2"},{"id":1469,"w":"platform","p":"n.","lv":"A2"},{"id":1470,"w":"please","p":"v.","lv":"A2"},{"id":1471,"w":"pleased","p":"adj.","lv":"A2"},{"id":1472,"w":"pocket","p":"n.","lv":"A2"},{"id":1473,"w":"polite","p":"adj.","lv":"A2"},{"id":1474,"w":"pollution","p":"n.","lv":"A2"},{"id":1475,"w":"pop","p":"n., adj.","lv":"A2"},{"id":1476,"w":"population","p":"n.","lv":"A2"},{"id":1477,"w":"position","p":"n.","lv":"A2"},{"id":1478,"w":"possession","p":"n.","lv":"A2"},{"id":1479,"w":"possibility","p":"n.","lv":"A2"},{"id":1480,"w":"poster","p":"n.","lv":"A2"},{"id":1481,"w":"power","p":"n.","lv":"A2"},{"id":1482,"w":"predict","p":"v.","lv":"A2"},{"id":1483,"w":"present","p":"v.","lv":"A2"},{"id":1484,"w":"president","p":"n.","lv":"A2"},{"id":1485,"w":"prevent","p":"v.","lv":"A2"},{"id":1486,"w":"print","p":"v.","lv":"A2"},{"id":1487,"w":"printer","p":"n.","lv":"A2"},{"id":1488,"w":"prison","p":"n.","lv":"A2"},{"id":1489,"w":"prize","p":"n.","lv":"A2"},{"id":1490,"w":"process","p":"n.","lv":"A2"},{"id":1491,"w":"produce","p":"v.","lv":"A2"},{"id":1492,"w":"professional","p":"adj.","lv":"A2"},{"id":1493,"w":"professor","p":"n.","lv":"A2"},{"id":1494,"w":"profile","p":"n.","lv":"A2"},{"id":1495,"w":"program","p":"n.","lv":"A2"},{"id":1496,"w":"progress","p":"n.","lv":"A2"},{"id":1497,"w":"promise","p":"v., n.","lv":"A2"},{"id":1498,"w":"pronounce","p":"v.","lv":"A2"},{"id":1499,"w":"protect","p":"v.","lv":"A2"},{"id":1500,"w":"provide","p":"v.","lv":"A2"},{"id":1501,"w":"pub","p":"n.","lv":"A2"},{"id":1502,"w":"public","p":"adj., n.","lv":"A2"},{"id":1503,"w":"publish","p":"v.","lv":"A2"},{"id":1504,"w":"pull","p":"v.","lv":"A2"},{"id":1505,"w":"purpose","p":"n.","lv":"A2"},{"id":1506,"w":"push","p":"v.","lv":"A2"},{"id":1507,"w":"quality","p":"n.","lv":"A2"},{"id":1508,"w":"quantity","p":"n.","lv":"A2"},{"id":1509,"w":"queen","p":"n.","lv":"A2"},{"id":1510,"w":"question","p":"v.","lv":"A2"},{"id":1511,"w":"quietly","p":"adv.","lv":"A2"},{"id":1512,"w":"race (competition)","p":"n., v.","lv":"A2"},{"id":1513,"w":"railway","p":"n.","lv":"A2"},{"id":1514,"w":"raise","p":"v.","lv":"A2"},{"id":1515,"w":"rate","p":"n.","lv":"A2"},{"id":1516,"w":"rather","p":"adv.","lv":"A2"},{"id":1517,"w":"reach","p":"v.","lv":"A2"},{"id":1518,"w":"react","p":"v.","lv":"A2"},{"id":1519,"w":"realize","p":"v.","lv":"A2"},{"id":1520,"w":"receive","p":"v.","lv":"A2"},{"id":1521,"w":"recent","p":"adj.","lv":"A2"},{"id":1522,"w":"recently","p":"adv.","lv":"A2"},{"id":1523,"w":"reception","p":"n.","lv":"A2"},{"id":1524,"w":"recipe","p":"n.","lv":"A2"},{"id":1525,"w":"recognize","p":"v.","lv":"A2"},{"id":1526,"w":"recommend","p":"v.","lv":"A2"},{"id":1527,"w":"record","p":"n., v.","lv":"A2"},{"id":1528,"w":"recording","p":"n.","lv":"A2"},{"id":1529,"w":"recycle","p":"v.","lv":"A2"},{"id":1530,"w":"reduce","p":"v.","lv":"A2"},{"id":1531,"w":"refer","p":"v.","lv":"A2"},{"id":1532,"w":"refuse","p":"v.","lv":"A2"},{"id":1533,"w":"region","p":"n.","lv":"A2"},{"id":1534,"w":"regular","p":"adj.","lv":"A2"},{"id":1535,"w":"relationship","p":"n.","lv":"A2"},{"id":1536,"w":"remove","p":"v.","lv":"A2"},{"id":1537,"w":"repair","p":"v.","lv":"A2"},{"id":1538,"w":"replace","p":"v.","lv":"A2"},{"id":1539,"w":"reply","p":"v., n.","lv":"A2"},{"id":1540,"w":"report","p":"v.","lv":"A2"},{"id":1541,"w":"reporter","p":"n.","lv":"A2"},{"id":1542,"w":"request","p":"n.","lv":"A2"},{"id":1543,"w":"research","p":"n., v.","lv":"A2"},{"id":1544,"w":"researcher","p":"n.","lv":"A2"},{"id":1545,"w":"respond","p":"v.","lv":"A2"},{"id":1546,"w":"response","p":"n.","lv":"A2"},{"id":1547,"w":"rest (remaining part)","p":"n.","lv":"A2"},{"id":1548,"w":"rest (sleep/relax)","p":"n., v.","lv":"A2"},{"id":1549,"w":"review","p":"n., v.","lv":"A2"},{"id":1550,"w":"ride","p":"n.","lv":"A2"},{"id":1551,"w":"ring","p":"n.","lv":"A2"},{"id":1552,"w":"ring","p":"v.","lv":"A2"},{"id":1553,"w":"rise","p":"v.","lv":"A2"},{"id":1554,"w":"rock (stone)","p":"n.","lv":"A2"},{"id":1555,"w":"rock (music)","p":"n.","lv":"A2"},{"id":1556,"w":"role","p":"n.","lv":"A2"},{"id":1557,"w":"roof","p":"n.","lv":"A2"},{"id":1558,"w":"round","p":"adj., adv., prep.","lv":"A2"},{"id":1559,"w":"route","p":"n.","lv":"A2"},{"id":1560,"w":"rubbish","p":"n.","lv":"A2"},{"id":1561,"w":"rude","p":"adj.","lv":"A2"},{"id":1562,"w":"run","p":"n.","lv":"A2"},{"id":1563,"w":"runner","p":"n.","lv":"A2"},{"id":1564,"w":"running","p":"n.","lv":"A2"},{"id":1565,"w":"sadly","p":"adv.","lv":"A2"},{"id":1566,"w":"safe","p":"adj.","lv":"A2"},{"id":1567,"w":"sail","p":"v.","lv":"A2"},{"id":1568,"w":"sailing","p":"n.","lv":"A2"},{"id":1569,"w":"salary","p":"n.","lv":"A2"},{"id":1570,"w":"sale","p":"n.","lv":"A2"},{"id":1571,"w":"sauce","p":"n.","lv":"A2"},{"id":1572,"w":"save","p":"v.","lv":"A2"},{"id":1573,"w":"scared","p":"adj.","lv":"A2"},{"id":1574,"w":"scary","p":"adj.","lv":"A2"},{"id":1575,"w":"scene","p":"n.","lv":"A2"},{"id":1576,"w":"schedule","p":"n.","lv":"A2"},{"id":1577,"w":"score","p":"v., n.","lv":"A2"},{"id":1578,"w":"screen","p":"n.","lv":"A2"},{"id":1579,"w":"search","p":"n., v.","lv":"A2"},{"id":1580,"w":"season","p":"n.","lv":"A2"},{"id":1581,"w":"seat","p":"n.","lv":"A2"},{"id":1582,"w":"second (next after the first)","p":"adv.","lv":"A2"},{"id":1583,"w":"secondly","p":"adv.","lv":"A2"},{"id":1584,"w":"secret","p":"adj., n.","lv":"A2"},{"id":1585,"w":"secretary","p":"n.","lv":"A2"},{"id":1586,"w":"seem","p":"v.","lv":"A2"},{"id":1587,"w":"sense","p":"n.","lv":"A2"},{"id":1588,"w":"separate","p":"adj.","lv":"A2"},{"id":1589,"w":"series","p":"n.","lv":"A2"},{"id":1590,"w":"serious","p":"adj.","lv":"A2"},{"id":1591,"w":"serve","p":"v.","lv":"A2"},{"id":1592,"w":"service","p":"n.","lv":"A2"},{"id":1593,"w":"several","p":"det./pron.","lv":"A2"},{"id":1594,"w":"shake","p":"v.","lv":"A2"},{"id":1595,"w":"shall","p":"modal v.","lv":"A2"},{"id":1596,"w":"shape","p":"n.","lv":"A2"},{"id":1597,"w":"sheet","p":"n.","lv":"A2"},{"id":1598,"w":"ship","p":"n.","lv":"A2"},{"id":1599,"w":"shoulder","p":"n.","lv":"A2"},{"id":1600,"w":"shout","p":"v., n.","lv":"A2"},{"id":1601,"w":"shut","p":"v., adj.","lv":"A2"},{"id":1602,"w":"side","p":"n.","lv":"A2"},{"id":1603,"w":"sign","p":"n., v.","lv":"A2"},{"id":1604,"w":"silver","p":"n., adj.","lv":"A2"},{"id":1605,"w":"simple","p":"adj.","lv":"A2"},{"id":1606,"w":"since","p":"prep., conj.","lv":"A2"},{"id":1607,"w":"singing","p":"n.","lv":"A2"},{"id":1608,"w":"single","p":"adj., n.","lv":"A2"},{"id":1609,"w":"sir","p":"n.","lv":"A2"},{"id":1610,"w":"site","p":"n.","lv":"A2"},{"id":1611,"w":"size","p":"n.","lv":"A2"},{"id":1612,"w":"ski","p":"v., adj., n.","lv":"A2"},{"id":1613,"w":"skiing","p":"n.","lv":"A2"},{"id":1614,"w":"skin","p":"n.","lv":"A2"},{"id":1615,"w":"sky","p":"n.","lv":"A2"},{"id":1616,"w":"sleep","p":"n.","lv":"A2"},{"id":1617,"w":"slowly","p":"adv.","lv":"A2"},{"id":1618,"w":"smartphone","p":"n.","lv":"A2"},{"id":1619,"w":"smell","p":"v., n.","lv":"A2"},{"id":1620,"w":"smile","p":"v., n.","lv":"A2"},{"id":1621,"w":"smoke","p":"n., v.","lv":"A2"},{"id":1622,"w":"smoking","p":"n.","lv":"A2"},{"id":1623,"w":"soap","p":"n.","lv":"A2"},{"id":1624,"w":"soccer","p":"n.","lv":"A2"},{"id":1625,"w":"social","p":"adj.","lv":"A2"},{"id":1626,"w":"society","p":"n.","lv":"A2"},{"id":1627,"w":"sock","p":"n.","lv":"A2"},{"id":1628,"w":"soft","p":"adj.","lv":"A2"},{"id":1629,"w":"soldier","p":"n.","lv":"A2"},{"id":1630,"w":"solution","p":"n.","lv":"A2"},{"id":1631,"w":"solve","p":"v.","lv":"A2"},{"id":1632,"w":"somewhere","p":"adv., pron.","lv":"A2"},{"id":1633,"w":"sort","p":"n.","lv":"A2"},{"id":1634,"w":"source","p":"n.","lv":"A2"},{"id":1635,"w":"speaker","p":"n.","lv":"A2"},{"id":1636,"w":"specific","p":"adj.","lv":"A2"},{"id":1637,"w":"speech","p":"n.","lv":"A2"},{"id":1638,"w":"speed","p":"n.","lv":"A2"},{"id":1639,"w":"spider","p":"n.","lv":"A2"},{"id":1640,"w":"spoon","p":"n.","lv":"A2"},{"id":1641,"w":"square","p":"adj., n.","lv":"A2"},{"id":1642,"w":"stage","p":"n.","lv":"A2"},{"id":1643,"w":"stair","p":"n.","lv":"A2"},{"id":1644,"w":"stamp","p":"n.","lv":"A2"},{"id":1645,"w":"star","p":"v.","lv":"A2"},{"id":1646,"w":"start","p":"n.","lv":"A2"},{"id":1647,"w":"state","p":"n.","lv":"A2"},{"id":1648,"w":"stay","p":"n.","lv":"A2"},{"id":1649,"w":"steal","p":"v.","lv":"A2"},{"id":1650,"w":"step","p":"n.","lv":"A2"},{"id":1651,"w":"stomach","p":"n.","lv":"A2"},{"id":1652,"w":"stone","p":"n.","lv":"A2"},{"id":1653,"w":"store","p":"n.","lv":"A2"},{"id":1654,"w":"storm","p":"n.","lv":"A2"},{"id":1655,"w":"straight","p":"adv., adj.","lv":"A2"},{"id":1656,"w":"strange","p":"adj.","lv":"A2"},{"id":1657,"w":"strategy","p":"n.","lv":"A2"},{"id":1658,"w":"stress","p":"n., v.","lv":"A2"},{"id":1659,"w":"structure","p":"n.","lv":"A2"},{"id":1660,"w":"stupid","p":"adj.","lv":"A2"},{"id":1661,"w":"succeed","p":"v.","lv":"A2"},{"id":1662,"w":"successful","p":"adj.","lv":"A2"},{"id":1663,"w":"such","p":"det./pron.","lv":"A2"},{"id":1664,"w":"suddenly","p":"adv.","lv":"A2"},{"id":1665,"w":"suggest","p":"v.","lv":"A2"},{"id":1666,"w":"suggestion","p":"n.","lv":"A2"},{"id":1667,"w":"suit","p":"n.","lv":"A2"},{"id":1668,"w":"support","p":"v., n.","lv":"A2"},{"id":1669,"w":"suppose","p":"v.","lv":"A2"},{"id":1670,"w":"sure","p":"adv.","lv":"A2"},{"id":1671,"w":"surprise","p":"n., v.","lv":"A2"},{"id":1672,"w":"surprised","p":"adj.","lv":"A2"},{"id":1673,"w":"surprising","p":"adj.","lv":"A2"},{"id":1674,"w":"survey","p":"n.","lv":"A2"},{"id":1675,"w":"sweet","p":"adj., n.","lv":"A2"},{"id":1676,"w":"symbol","p":"n.","lv":"A2"},{"id":1677,"w":"system","p":"n.","lv":"A2"},{"id":1678,"w":"tablet","p":"n.","lv":"A2"},{"id":1679,"w":"talk","p":"n.","lv":"A2"},{"id":1680,"w":"target","p":"n.","lv":"A2"},{"id":1681,"w":"task","p":"n.","lv":"A2"},{"id":1682,"w":"taste","p":"n., v.","lv":"A2"},{"id":1683,"w":"teaching","p":"n.","lv":"A2"},{"id":1684,"w":"technology","p":"n.","lv":"A2"},{"id":1685,"w":"teenage","p":"adj.","lv":"A2"},{"id":1686,"w":"temperature","p":"n.","lv":"A2"},{"id":1687,"w":"term","p":"n.","lv":"A2"},{"id":1688,"w":"text","p":"v.","lv":"A2"},{"id":1689,"w":"themselves","p":"pron.","lv":"A2"},{"id":1690,"w":"thick","p":"adj.","lv":"A2"},{"id":1691,"w":"thief","p":"n.","lv":"A2"},{"id":1692,"w":"thin","p":"adj.","lv":"A2"},{"id":1693,"w":"thinking","p":"n.","lv":"A2"},{"id":1694,"w":"third","p":"n.","lv":"A2"},{"id":1695,"w":"thought","p":"n.","lv":"A2"},{"id":1696,"w":"throw","p":"v.","lv":"A2"},{"id":1697,"w":"tidy","p":"adj., v.","lv":"A2"},{"id":1698,"w":"tie","p":"v., n.","lv":"A2"},{"id":1699,"w":"tip","p":"n.","lv":"A2"},{"id":1700,"w":"tool","p":"n.","lv":"A2"},{"id":1701,"w":"top","p":"n., adj.","lv":"A2"},{"id":1702,"w":"touch","p":"v.","lv":"A2"},{"id":1703,"w":"tour","p":"n.","lv":"A2"},{"id":1704,"w":"tourism","p":"n.","lv":"A2"},{"id":1705,"w":"towards","p":"prep.","lv":"A2"},{"id":1706,"w":"towel","p":"n.","lv":"A2"},{"id":1707,"w":"tower","p":"n.","lv":"A2"},{"id":1708,"w":"toy","p":"n., adj.","lv":"A2"},{"id":1709,"w":"track","p":"n.","lv":"A2"},{"id":1710,"w":"tradition","p":"n.","lv":"A2"},{"id":1711,"w":"traditional","p":"adj.","lv":"A2"},{"id":1712,"w":"train","p":"v.","lv":"A2"},{"id":1713,"w":"trainer","p":"n.","lv":"A2"},{"id":1714,"w":"training","p":"n.","lv":"A2"},{"id":1715,"w":"transport","p":"n.","lv":"A2"},{"id":1716,"w":"traveller","p":"n.","lv":"A2"},{"id":1717,"w":"trouble","p":"n.","lv":"A2"},{"id":1718,"w":"truck","p":"n.","lv":"A2"},{"id":1719,"w":"twin","p":"n., adj.","lv":"A2"},{"id":1720,"w":"typical","p":"adj.","lv":"A2"},{"id":1721,"w":"underground","p":"adj., adv.","lv":"A2"},{"id":1722,"w":"understanding","p":"n.","lv":"A2"},{"id":1723,"w":"unfortunately","p":"adv.","lv":"A2"},{"id":1724,"w":"unhappy","p":"adj.","lv":"A2"},{"id":1725,"w":"uniform","p":"n.","lv":"A2"},{"id":1726,"w":"unit","p":"n.","lv":"A2"},{"id":1727,"w":"united","p":"adj.","lv":"A2"},{"id":1728,"w":"unusual","p":"adj.","lv":"A2"},{"id":1729,"w":"upstairs","p":"adj.","lv":"A2"},{"id":1730,"w":"use","p":"n.","lv":"A2"},{"id":1731,"w":"used to","p":"modal v.","lv":"A2"},{"id":1732,"w":"user","p":"n.","lv":"A2"},{"id":1733,"w":"usual","p":"adj.","lv":"A2"},{"id":1734,"w":"valley","p":"n.","lv":"A2"},{"id":1735,"w":"van","p":"n.","lv":"A2"},{"id":1736,"w":"variety","p":"n.","lv":"A2"},{"id":1737,"w":"vehicle","p":"n.","lv":"A2"},{"id":1738,"w":"view","p":"n.","lv":"A2"},{"id":1739,"w":"virus","p":"n.","lv":"A2"},{"id":1740,"w":"voice","p":"n.","lv":"A2"},{"id":1741,"w":"wait","p":"n.","lv":"A2"},{"id":1742,"w":"war","p":"n.","lv":"A2"},{"id":1743,"w":"wash","p":"n.","lv":"A2"},{"id":1744,"w":"washing","p":"n.","lv":"A2"},{"id":1745,"w":"wave","p":"n.","lv":"A2"},{"id":1746,"w":"weak","p":"adj.","lv":"A2"},{"id":1747,"w":"web","p":"n.","lv":"A2"},{"id":1748,"w":"wedding","p":"n.","lv":"A2"},{"id":1749,"w":"weight","p":"n.","lv":"A2"},{"id":1750,"w":"welcome","p":"n.","lv":"A2"},{"id":1751,"w":"wet","p":"adj.","lv":"A2"},{"id":1752,"w":"wheel","p":"n.","lv":"A2"},{"id":1753,"w":"while","p":"conj.","lv":"A2"},{"id":1754,"w":"whole","p":"adj.","lv":"A2"},{"id":1755,"w":"whose","p":"det./pron.","lv":"A2"},{"id":1756,"w":"wide","p":"adj.","lv":"A2"},{"id":1757,"w":"wild","p":"adj.","lv":"A2"},{"id":1758,"w":"wind","p":"n.","lv":"A2"},{"id":1759,"w":"winner","p":"n.","lv":"A2"},{"id":1760,"w":"wish","p":"v., n.","lv":"A2"},{"id":1761,"w":"wood","p":"n.","lv":"A2"},{"id":1762,"w":"wooden","p":"adj.","lv":"A2"},{"id":1763,"w":"working","p":"adj.","lv":"A2"},{"id":1764,"w":"worried","p":"adj.","lv":"A2"},{"id":1765,"w":"worry","p":"v.","lv":"A2"},{"id":1766,"w":"worse","p":"adj.","lv":"A2"},{"id":1767,"w":"worst","p":"adj.","lv":"A2"},{"id":1768,"w":"wow","p":"exclam.","lv":"A2"},{"id":1769,"w":"yet","p":"adv.","lv":"A2"},{"id":1770,"w":"yours","p":"pron.","lv":"A2"},{"id":1771,"w":"zero","p":"number","lv":"A2"},{"id":1772,"w":"absolutely","p":"adv.","lv":"B1"},{"id":1773,"w":"academic","p":"adj.","lv":"B1"},{"id":1774,"w":"access","p":"n., v.","lv":"B1"},{"id":1775,"w":"accommodation","p":"n.","lv":"B1"},{"id":1776,"w":"account","p":"n.","lv":"B1"},{"id":1777,"w":"achievement","p":"n.","lv":"B1"},{"id":1778,"w":"act","p":"n.","lv":"B1"},{"id":1779,"w":"ad","p":"n.","lv":"B1"},{"id":1780,"w":"addition","p":"n.","lv":"B1"},{"id":1781,"w":"admire","p":"v.","lv":"B1"},{"id":1782,"w":"admit","p":"v.","lv":"B1"},{"id":1783,"w":"advanced","p":"adj.","lv":"B1"},{"id":1784,"w":"advise","p":"v.","lv":"B1"},{"id":1785,"w":"afford","p":"v.","lv":"B1"},{"id":1786,"w":"age","p":"v.","lv":"B1"},{"id":1787,"w":"aged","p":"adj.","lv":"B1"},{"id":1788,"w":"agent","p":"n.","lv":"B1"},{"id":1789,"w":"agreement","p":"n.","lv":"B1"},{"id":1790,"w":"ahead","p":"adv.","lv":"B1"},{"id":1791,"w":"aim","p":"v., n.","lv":"B1"},{"id":1792,"w":"alarm","p":"n.","lv":"B1"},{"id":1793,"w":"album","p":"n.","lv":"B1"},{"id":1794,"w":"alcohol","p":"n.","lv":"B1"},{"id":1795,"w":"alcoholic","p":"adj.","lv":"B1"},{"id":1796,"w":"alternative","p":"adj.","lv":"B1"},{"id":1797,"w":"amazed","p":"adj.","lv":"B1"},{"id":1798,"w":"ambition","p":"n.","lv":"B1"},{"id":1799,"w":"ambitious","p":"adj.","lv":"B1"},{"id":1800,"w":"analyse","p":"v.","lv":"B1"},{"id":1801,"w":"analysis","p":"n.","lv":"B1"},{"id":1802,"w":"announce","p":"v.","lv":"B1"},{"id":1803,"w":"announcement","p":"n.","lv":"B1"},{"id":1804,"w":"annoy","p":"v.","lv":"B1"},{"id":1805,"w":"annoyed","p":"adj.","lv":"B1"},{"id":1806,"w":"annoying","p":"adj.","lv":"B1"},{"id":1807,"w":"apart","p":"adv.","lv":"B1"},{"id":1808,"w":"apologize","p":"v.","lv":"B1"},{"id":1809,"w":"application","p":"n.","lv":"B1"},{"id":1810,"w":"appointment","p":"n.","lv":"B1"},{"id":1811,"w":"appreciate","p":"v.","lv":"B1"},{"id":1812,"w":"approximately","p":"adv.","lv":"B1"},{"id":1813,"w":"arrest","p":"v., n.","lv":"B1"},{"id":1814,"w":"arrival","p":"n.","lv":"B1"},{"id":1815,"w":"assignment","p":"n.","lv":"B1"},{"id":1816,"w":"assist","p":"v.","lv":"B1"},{"id":1817,"w":"atmosphere","p":"n.","lv":"B1"},{"id":1818,"w":"attach","p":"v.","lv":"B1"},{"id":1819,"w":"attitude","p":"n.","lv":"B1"},{"id":1820,"w":"attract","p":"v.","lv":"B1"},{"id":1821,"w":"attraction","p":"n.","lv":"B1"},{"id":1822,"w":"authority","p":"n.","lv":"B1"},{"id":1823,"w":"average","p":"v.","lv":"B1"},{"id":1824,"w":"award","p":"v.","lv":"B1"},{"id":1825,"w":"aware","p":"adj.","lv":"B1"},{"id":1826,"w":"backwards","p":"adv.","lv":"B1"},{"id":1827,"w":"bake","p":"v.","lv":"B1"},{"id":1828,"w":"balance","p":"n., v.","lv":"B1"},{"id":1829,"w":"ban","p":"v., n.","lv":"B1"},{"id":1830,"w":"bank (river)","p":"n.","lv":"B1"},{"id":1831,"w":"base","p":"n., v.","lv":"B1"},{"id":1832,"w":"basic","p":"adj.","lv":"B1"},{"id":1833,"w":"basis","p":"n.","lv":"B1"},{"id":1834,"w":"battery","p":"n.","lv":"B1"},{"id":1835,"w":"battle","p":"n.","lv":"B1"},{"id":1836,"w":"beauty","p":"n.","lv":"B1"},{"id":1837,"w":"bee","p":"n.","lv":"B1"},{"id":1838,"w":"belief","p":"n.","lv":"B1"},{"id":1839,"w":"bell","p":"n.","lv":"B1"},{"id":1840,"w":"bend","p":"v., n.","lv":"B1"},{"id":1841,"w":"benefit","p":"v.","lv":"B1"},{"id":1842,"w":"better","p":"n.","lv":"B1"},{"id":1843,"w":"bite","p":"v., n.","lv":"B1"},{"id":1844,"w":"block","p":"n., v.","lv":"B1"},{"id":1845,"w":"board","p":"v.","lv":"B1"},{"id":1846,"w":"bomb","p":"n., v.","lv":"B1"},{"id":1847,"w":"border","p":"n.","lv":"B1"},{"id":1848,"w":"bother","p":"v.","lv":"B1"},{"id":1849,"w":"branch","p":"n.","lv":"B1"},{"id":1850,"w":"brand","p":"n., v.","lv":"B1"},{"id":1851,"w":"brave","p":"adj.","lv":"B1"},{"id":1852,"w":"breath","p":"n.","lv":"B1"},{"id":1853,"w":"breathe","p":"v.","lv":"B1"},{"id":1854,"w":"breathing","p":"n.","lv":"B1"},{"id":1855,"w":"bride","p":"n.","lv":"B1"},{"id":1856,"w":"bubble","p":"n.","lv":"B1"},{"id":1857,"w":"bury","p":"v.","lv":"B1"},{"id":1858,"w":"by","p":"adv.","lv":"B1"},{"id":1859,"w":"calm","p":"adj., v., n.","lv":"B1"},{"id":1860,"w":"campaign","p":"n., v.","lv":"B1"},{"id":1861,"w":"campus","p":"n.","lv":"B1"},{"id":1862,"w":"candidate","p":"n.","lv":"B1"},{"id":1863,"w":"cap","p":"n.","lv":"B1"},{"id":1864,"w":"captain","p":"n.","lv":"B1"},{"id":1865,"w":"careless","p":"adj.","lv":"B1"},{"id":1866,"w":"category","p":"n.","lv":"B1"},{"id":1867,"w":"ceiling","p":"n.","lv":"B1"},{"id":1868,"w":"celebration","p":"n.","lv":"B1"},{"id":1869,"w":"central","p":"adj.","lv":"B1"},{"id":1870,"w":"centre","p":"v.","lv":"B1"},{"id":1871,"w":"ceremony","p":"n.","lv":"B1"},{"id":1872,"w":"chain","p":"n.","lv":"B1"},{"id":1873,"w":"challenge","p":"n.","lv":"B1"},{"id":1874,"w":"champion","p":"n.","lv":"B1"},{"id":1875,"w":"channel","p":"n.","lv":"B1"},{"id":1876,"w":"chapter","p":"n.","lv":"B1"},{"id":1877,"w":"charge","p":"n., v.","lv":"B1"},{"id":1878,"w":"cheap","p":"adv.","lv":"B1"},{"id":1879,"w":"cheat","p":"v., n.","lv":"B1"},{"id":1880,"w":"cheerful","p":"adj.","lv":"B1"},{"id":1881,"w":"chemical","p":"adj., n.","lv":"B1"},{"id":1882,"w":"chest","p":"n.","lv":"B1"},{"id":1883,"w":"childhood","p":"n.","lv":"B1"},{"id":1884,"w":"claim","p":"v., n.","lv":"B1"},{"id":1885,"w":"clause","p":"n.","lv":"B1"},{"id":1886,"w":"clear","p":"v.","lv":"B1"},{"id":1887,"w":"click","p":"v., n.","lv":"B1"},{"id":1888,"w":"client","p":"n.","lv":"B1"},{"id":1889,"w":"climb","p":"n.","lv":"B1"},{"id":1890,"w":"close","p":"adv.","lv":"B1"},{"id":1891,"w":"cloth","p":"n.","lv":"B1"},{"id":1892,"w":"clue","p":"n.","lv":"B1"},{"id":1893,"w":"coach","p":"v.","lv":"B1"},{"id":1894,"w":"coal","p":"n.","lv":"B1"},{"id":1895,"w":"coin","p":"n.","lv":"B1"},{"id":1896,"w":"collection","p":"n.","lv":"B1"},{"id":1897,"w":"coloured","p":"adj.","lv":"B1"},{"id":1898,"w":"combine","p":"v.","lv":"B1"},{"id":1899,"w":"comment","p":"v.","lv":"B1"},{"id":1900,"w":"commercial","p":"adj., n.","lv":"B1"},{"id":1901,"w":"commit","p":"v.","lv":"B1"},{"id":1902,"w":"communication","p":"n.","lv":"B1"},{"id":1903,"w":"comparison","p":"n.","lv":"B1"},{"id":1904,"w":"competitor","p":"n.","lv":"B1"},{"id":1905,"w":"competitive","p":"adj.","lv":"B1"},{"id":1906,"w":"complaint","p":"n.","lv":"B1"},{"id":1907,"w":"complex","p":"adj.","lv":"B1"},{"id":1908,"w":"concentrate","p":"v.","lv":"B1"},{"id":1909,"w":"conclude","p":"v.","lv":"B1"},{"id":1910,"w":"conclusion","p":"n.","lv":"B1"},{"id":1911,"w":"confident","p":"adj.","lv":"B1"},{"id":1912,"w":"confirm","p":"v.","lv":"B1"},{"id":1913,"w":"confuse","p":"v.","lv":"B1"},{"id":1914,"w":"confused","p":"adj.","lv":"B1"},{"id":1915,"w":"connection","p":"n.","lv":"B1"},{"id":1916,"w":"consequence","p":"n.","lv":"B1"},{"id":1917,"w":"consist","p":"v.","lv":"B1"},{"id":1918,"w":"consume","p":"v.","lv":"B1"},{"id":1919,"w":"consumer","p":"n.","lv":"B1"},{"id":1920,"w":"contact","p":"n., v.","lv":"B1"},{"id":1921,"w":"container","p":"n.","lv":"B1"},{"id":1922,"w":"content","p":"n.","lv":"B1"},{"id":1923,"w":"continuous","p":"adj.","lv":"B1"},{"id":1924,"w":"contrast","p":"n., v.","lv":"B1"},{"id":1925,"w":"convenient","p":"adj.","lv":"B1"},{"id":1926,"w":"convince","p":"v.","lv":"B1"},{"id":1927,"w":"cool","p":"v.","lv":"B1"},{"id":1928,"w":"costume","p":"n.","lv":"B1"},{"id":1929,"w":"cottage","p":"n.","lv":"B1"},{"id":1930,"w":"cotton","p":"n.","lv":"B1"},{"id":1931,"w":"count","p":"n.","lv":"B1"},{"id":1932,"w":"countryside","p":"n.","lv":"B1"},{"id":1933,"w":"court","p":"n.","lv":"B1"},{"id":1934,"w":"cover","p":"n.","lv":"B1"},{"id":1935,"w":"covered","p":"adj.","lv":"B1"},{"id":1936,"w":"cream","p":"adj.","lv":"B1"},{"id":1937,"w":"criminal","p":"adj.","lv":"B1"},{"id":1938,"w":"cruel","p":"adj.","lv":"B1"},{"id":1939,"w":"cultural","p":"adj.","lv":"B1"},{"id":1940,"w":"currency","p":"n.","lv":"B1"},{"id":1941,"w":"current","p":"adj.","lv":"B1"},{"id":1942,"w":"currently","p":"adv.","lv":"B1"},{"id":1943,"w":"curtain","p":"n.","lv":"B1"},{"id":1944,"w":"custom","p":"n.","lv":"B1"},{"id":1945,"w":"cut","p":"n.","lv":"B1"},{"id":1946,"w":"daily","p":"adv.","lv":"B1"},{"id":1947,"w":"damage","p":"n., v.","lv":"B1"},{"id":1948,"w":"deal","p":"n.","lv":"B1"},{"id":1949,"w":"decade","p":"n.","lv":"B1"},{"id":1950,"w":"decorate","p":"v.","lv":"B1"},{"id":1951,"w":"deep","p":"adv.","lv":"B1"},{"id":1952,"w":"define","p":"v.","lv":"B1"},{"id":1953,"w":"definite","p":"adj.","lv":"B1"},{"id":1954,"w":"definition","p":"n.","lv":"B1"},{"id":1955,"w":"deliver","p":"v.","lv":"B1"},{"id":1956,"w":"departure","p":"n.","lv":"B1"},{"id":1957,"w":"despite","p":"prep.","lv":"B1"},{"id":1958,"w":"destination","p":"n.","lv":"B1"},{"id":1959,"w":"determine","p":"v.","lv":"B1"},{"id":1960,"w":"determined","p":"adj.","lv":"B1"},{"id":1961,"w":"development","p":"n.","lv":"B1"},{"id":1962,"w":"diagram","p":"n.","lv":"B1"},{"id":1963,"w":"diamond","p":"n.","lv":"B1"},{"id":1964,"w":"difficulty","p":"n.","lv":"B1"},{"id":1965,"w":"direct","p":"v., adv.","lv":"B1"},{"id":1966,"w":"directly","p":"adv.","lv":"B1"},{"id":1967,"w":"dirt","p":"n.","lv":"B1"},{"id":1968,"w":"disadvantage","p":"n.","lv":"B1"},{"id":1969,"w":"disappointed","p":"adj.","lv":"B1"},{"id":1970,"w":"disappointing","p":"adj.","lv":"B1"},{"id":1971,"w":"discount","p":"n.","lv":"B1"},{"id":1972,"w":"dislike","p":"v., n.","lv":"B1"},{"id":1973,"w":"divide","p":"v.","lv":"B1"},{"id":1974,"w":"documentary","p":"n.","lv":"B1"},{"id":1975,"w":"donate","p":"v.","lv":"B1"},{"id":1976,"w":"double","p":"adv.","lv":"B1"},{"id":1977,"w":"doubt","p":"n., v.","lv":"B1"},{"id":1978,"w":"dressed","p":"adj.","lv":"B1"},{"id":1979,"w":"drop","p":"n.","lv":"B1"},{"id":1980,"w":"drum","p":"n.","lv":"B1"},{"id":1981,"w":"drunk","p":"adj.","lv":"B1"},{"id":1982,"w":"due","p":"adj.","lv":"B1"},{"id":1983,"w":"dust","p":"n.","lv":"B1"},{"id":1984,"w":"duty","p":"n.","lv":"B1"},{"id":1985,"w":"earthquake","p":"n.","lv":"B1"},{"id":1986,"w":"eastern","p":"adj.","lv":"B1"},{"id":1987,"w":"economic","p":"adj.","lv":"B1"},{"id":1988,"w":"economy","p":"n.","lv":"B1"},{"id":1989,"w":"edge","p":"n.","lv":"B1"},{"id":1990,"w":"editor","p":"n.","lv":"B1"},{"id":1991,"w":"educate","p":"v.","lv":"B1"},{"id":1992,"w":"educated","p":"adj.","lv":"B1"},{"id":1993,"w":"educational","p":"adj.","lv":"B1"},{"id":1994,"w":"effective","p":"adj.","lv":"B1"},{"id":1995,"w":"effectively","p":"adv.","lv":"B1"},{"id":1996,"w":"effort","p":"n.","lv":"B1"},{"id":1997,"w":"election","p":"n.","lv":"B1"},{"id":1998,"w":"element","p":"n.","lv":"B1"},{"id":1999,"w":"embarrassed","p":"adj.","lv":"B1"},{"id":2000,"w":"embarrassing","p":"adj.","lv":"B1"},{"id":2001,"w":"emergency","p":"n.","lv":"B1"},{"id":2002,"w":"emotion","p":"n.","lv":"B1"},{"id":2003,"w":"employment","p":"n.","lv":"B1"},{"id":2004,"w":"empty","p":"v.","lv":"B1"},{"id":2005,"w":"encourage","p":"v.","lv":"B1"},{"id":2006,"w":"enemy","p":"n.","lv":"B1"},{"id":2007,"w":"engaged","p":"adj.","lv":"B1"},{"id":2008,"w":"engineering","p":"n.","lv":"B1"},{"id":2009,"w":"entertain","p":"v.","lv":"B1"},{"id":2010,"w":"entertainment","p":"n.","lv":"B1"},{"id":2011,"w":"entrance","p":"n.","lv":"B1"},{"id":2012,"w":"entry","p":"n.","lv":"B1"},{"id":2013,"w":"environmental","p":"adj.","lv":"B1"},{"id":2014,"w":"episode","p":"n.","lv":"B1"},{"id":2015,"w":"equal","p":"adj., v.","lv":"B1"},{"id":2016,"w":"equally","p":"adv.","lv":"B1"},{"id":2017,"w":"escape","p":"v., n.","lv":"B1"},{"id":2018,"w":"essential","p":"adj.","lv":"B1"},{"id":2019,"w":"eventually","p":"adv.","lv":"B1"},{"id":2020,"w":"examine","p":"v.","lv":"B1"},{"id":2021,"w":"except","p":"conj.","lv":"B1"},{"id":2022,"w":"exchange","p":"n., v.","lv":"B1"},{"id":2023,"w":"excitement","p":"n.","lv":"B1"},{"id":2024,"w":"exhibition","p":"n.","lv":"B1"},{"id":2025,"w":"expand","p":"v.","lv":"B1"},{"id":2026,"w":"expected","p":"adj.","lv":"B1"},{"id":2027,"w":"expedition","p":"n.","lv":"B1"},{"id":2028,"w":"experience","p":"v.","lv":"B1"},{"id":2029,"w":"experienced","p":"adj.","lv":"B1"},{"id":2030,"w":"experiment","p":"v.","lv":"B1"},{"id":2031,"w":"explode","p":"v.","lv":"B1"},{"id":2032,"w":"explore","p":"v.","lv":"B1"},{"id":2033,"w":"explosion","p":"n.","lv":"B1"},{"id":2034,"w":"export","p":"n., v.","lv":"B1"},{"id":2035,"w":"extra","p":"n., adv.","lv":"B1"},{"id":2036,"w":"face","p":"v.","lv":"B1"},{"id":2037,"w":"fairly","p":"adv.","lv":"B1"},{"id":2038,"w":"familiar","p":"adj.","lv":"B1"},{"id":2039,"w":"fancy","p":"v., adj.","lv":"B1"},{"id":2040,"w":"far","p":"adj.","lv":"B1"},{"id":2041,"w":"fascinating","p":"adj.","lv":"B1"},{"id":2042,"w":"fashionable","p":"adj.","lv":"B1"},{"id":2043,"w":"fasten","p":"v.","lv":"B1"},{"id":2044,"w":"favour","p":"n.","lv":"B1"},{"id":2045,"w":"fear","p":"v.","lv":"B1"},{"id":2046,"w":"feature","p":"v.","lv":"B1"},{"id":2047,"w":"fence","p":"n.","lv":"B1"},{"id":2048,"w":"fighting","p":"n.","lv":"B1"},{"id":2049,"w":"file","p":"n.","lv":"B1"},{"id":2050,"w":"financial","p":"adj.","lv":"B1"},{"id":2051,"w":"fire","p":"v.","lv":"B1"},{"id":2052,"w":"fitness","p":"n.","lv":"B1"},{"id":2053,"w":"fixed","p":"adj.","lv":"B1"},{"id":2054,"w":"flag","p":"n.","lv":"B1"},{"id":2055,"w":"flood","p":"n., v.","lv":"B1"},{"id":2056,"w":"flour","p":"n.","lv":"B1"},{"id":2057,"w":"flow","p":"v., n.","lv":"B1"},{"id":2058,"w":"fold","p":"v.","lv":"B1"},{"id":2059,"w":"folk","p":"n., adj.","lv":"B1"},{"id":2060,"w":"following","p":"n.","lv":"B1"},{"id":2061,"w":"force","p":"n., v.","lv":"B1"},{"id":2062,"w":"forever","p":"adv.","lv":"B1"},{"id":2063,"w":"frame","p":"n., v.","lv":"B1"},{"id":2064,"w":"freeze","p":"v.","lv":"B1"},{"id":2065,"w":"frequently","p":"adv.","lv":"B1"},{"id":2066,"w":"friendship","p":"n.","lv":"B1"},{"id":2067,"w":"frighten","p":"v.","lv":"B1"},{"id":2068,"w":"frightened","p":"adj.","lv":"B1"},{"id":2069,"w":"frightening","p":"adj.","lv":"B1"},{"id":2070,"w":"frozen","p":"adj.","lv":"B1"},{"id":2071,"w":"fry","p":"v.","lv":"B1"},{"id":2072,"w":"fuel","p":"n.","lv":"B1"},{"id":2073,"w":"function","p":"n.","lv":"B1"},{"id":2074,"w":"fur","p":"n.","lv":"B1"},{"id":2075,"w":"further","p":"adv.","lv":"B1"},{"id":2076,"w":"garage","p":"n.","lv":"B1"},{"id":2077,"w":"gather","p":"v.","lv":"B1"},{"id":2078,"w":"generally","p":"adv.","lv":"B1"},{"id":2079,"w":"generation","p":"n.","lv":"B1"},{"id":2080,"w":"generous","p":"adj.","lv":"B1"},{"id":2081,"w":"gentle","p":"adj.","lv":"B1"},{"id":2082,"w":"gentleman","p":"n.","lv":"B1"},{"id":2083,"w":"ghost","p":"n.","lv":"B1"},{"id":2084,"w":"giant","p":"adj., n.","lv":"B1"},{"id":2085,"w":"glad","p":"adj.","lv":"B1"},{"id":2086,"w":"global","p":"adj.","lv":"B1"},{"id":2087,"w":"glove","p":"n.","lv":"B1"},{"id":2088,"w":"go","p":"n.","lv":"B1"},{"id":2089,"w":"goods","p":"n.","lv":"B1"},{"id":2090,"w":"grade","p":"n.","lv":"B1"},{"id":2091,"w":"graduate","p":"n., v.","lv":"B1"},{"id":2092,"w":"grain","p":"n.","lv":"B1"},{"id":2093,"w":"grateful","p":"adj.","lv":"B1"},{"id":2094,"w":"growth","p":"n.","lv":"B1"},{"id":2095,"w":"guard","p":"n., v.","lv":"B1"},{"id":2096,"w":"guilty","p":"adj.","lv":"B1"},{"id":2097,"w":"hand","p":"v.","lv":"B1"},{"id":2098,"w":"hang","p":"v.","lv":"B1"},{"id":2099,"w":"happiness","p":"n.","lv":"B1"},{"id":2100,"w":"hardly","p":"adv.","lv":"B1"},{"id":2101,"w":"hate","p":"n.","lv":"B1"},{"id":2102,"w":"head","p":"v.","lv":"B1"},{"id":2103,"w":"headline","p":"n.","lv":"B1"},{"id":2104,"w":"heating","p":"n.","lv":"B1"},{"id":2105,"w":"heavily","p":"adv.","lv":"B1"},{"id":2106,"w":"helicopter","p":"n.","lv":"B1"},{"id":2107,"w":"highlight","p":"v., n.","lv":"B1"},{"id":2108,"w":"highly","p":"adv.","lv":"B1"},{"id":2109,"w":"hire","p":"v.","lv":"B1"},{"id":2110,"w":"historic","p":"adj.","lv":"B1"},{"id":2111,"w":"historical","p":"adj.","lv":"B1"},{"id":2112,"w":"honest","p":"adj.","lv":"B1"},{"id":2113,"w":"horrible","p":"adj.","lv":"B1"},{"id":2114,"w":"horror","p":"n.","lv":"B1"},{"id":2115,"w":"host","p":"n.","lv":"B1"},{"id":2116,"w":"hunt","p":"v.","lv":"B1"},{"id":2117,"w":"hurricane","p":"n.","lv":"B1"},{"id":2118,"w":"hurry","p":"n., v.","lv":"B1"},{"id":2119,"w":"identity","p":"n.","lv":"B1"},{"id":2120,"w":"ignore","p":"v.","lv":"B1"},{"id":2121,"w":"illegal","p":"adj.","lv":"B1"},{"id":2122,"w":"imaginary","p":"adj.","lv":"B1"},{"id":2123,"w":"immediate","p":"adj.","lv":"B1"},{"id":2124,"w":"immigrant","p":"n.","lv":"B1"},{"id":2125,"w":"impact","p":"n., v.","lv":"B1"},{"id":2126,"w":"import","p":"n., v.","lv":"B1"},{"id":2127,"w":"importance","p":"n.","lv":"B1"},{"id":2128,"w":"impression","p":"n.","lv":"B1"},{"id":2129,"w":"impressive","p":"adj.","lv":"B1"},{"id":2130,"w":"improvement","p":"n.","lv":"B1"},{"id":2131,"w":"incredibly","p":"adv.","lv":"B1"},{"id":2132,"w":"indeed","p":"adv.","lv":"B1"},{"id":2133,"w":"indicate","p":"v.","lv":"B1"},{"id":2134,"w":"indirect","p":"adj.","lv":"B1"},{"id":2135,"w":"indoor","p":"adj.","lv":"B1"},{"id":2136,"w":"indoors","p":"adv.","lv":"B1"},{"id":2137,"w":"influence","p":"n., v.","lv":"B1"},{"id":2138,"w":"ingredient","p":"n.","lv":"B1"},{"id":2139,"w":"injure","p":"v.","lv":"B1"},{"id":2140,"w":"injured","p":"adj.","lv":"B1"},{"id":2141,"w":"innocent","p":"adj.","lv":"B1"},{"id":2142,"w":"intelligence","p":"n.","lv":"B1"},{"id":2143,"w":"intend","p":"v.","lv":"B1"},{"id":2144,"w":"intention","p":"n.","lv":"B1"},{"id":2145,"w":"invest","p":"v.","lv":"B1"},{"id":2146,"w":"investigate","p":"v.","lv":"B1"},{"id":2147,"w":"involved","p":"adj.","lv":"B1"},{"id":2148,"w":"iron","p":"n., v.","lv":"B1"},{"id":2149,"w":"issue","p":"n.","lv":"B1"},{"id":2150,"w":"IT","p":"n.","lv":"B1"},{"id":2151,"w":"journal","p":"n.","lv":"B1"},{"id":2152,"w":"judge","p":"n., v.","lv":"B1"},{"id":2153,"w":"keen","p":"adj.","lv":"B1"},{"id":2154,"w":"key","p":"v.","lv":"B1"},{"id":2155,"w":"keyboard","p":"n.","lv":"B1"},{"id":2156,"w":"kick","p":"v., n.","lv":"B1"},{"id":2157,"w":"killing","p":"n.","lv":"B1"},{"id":2158,"w":"kind (caring)","p":"adj.","lv":"B1"},{"id":2159,"w":"kiss","p":"v., n.","lv":"B1"},{"id":2160,"w":"knock","p":"n.","lv":"B1"},{"id":2161,"w":"label","p":"n., v.","lv":"B1"},{"id":2162,"w":"laboratory","p":"n.","lv":"B1"},{"id":2163,"w":"lack","p":"n., v.","lv":"B1"},{"id":2164,"w":"latest","p":"adj.","lv":"B1"},{"id":2165,"w":"lay","p":"v.","lv":"B1"},{"id":2166,"w":"layer","p":"n.","lv":"B1"},{"id":2167,"w":"lead","p":"n.","lv":"B1"},{"id":2168,"w":"leading","p":"adj.","lv":"B1"},{"id":2169,"w":"leaf","p":"n.","lv":"B1"},{"id":2170,"w":"leather","p":"n.","lv":"B1"},{"id":2171,"w":"legal","p":"adj.","lv":"B1"},{"id":2172,"w":"leisure","p":"n.","lv":"B1"},{"id":2173,"w":"length","p":"n.","lv":"B1"},{"id":2174,"w":"level","p":"adj.","lv":"B1"},{"id":2175,"w":"lie (tell a lie)","p":"v., n.","lv":"B1"},{"id":2176,"w":"like (find sb/sth pleasant)","p":"n.","lv":"B1"},{"id":2177,"w":"limit","p":"n., v.","lv":"B1"},{"id":2178,"w":"lip","p":"n.","lv":"B1"},{"id":2179,"w":"liquid","p":"n., adj.","lv":"B1"},{"id":2180,"w":"literature","p":"n.","lv":"B1"},{"id":2181,"w":"live","p":"adj., adv.","lv":"B1"},{"id":2182,"w":"living","p":"adj., n.","lv":"B1"},{"id":2183,"w":"local","p":"n.","lv":"B1"},{"id":2184,"w":"locate","p":"v.","lv":"B1"},{"id":2185,"w":"located","p":"adj.","lv":"B1"},{"id":2186,"w":"location","p":"n.","lv":"B1"},{"id":2187,"w":"lonely","p":"adj.","lv":"B1"},{"id":2188,"w":"loss","p":"n.","lv":"B1"},{"id":2189,"w":"luxury","p":"n.","lv":"B1"},{"id":2190,"w":"mad","p":"adj.","lv":"B1"},{"id":2191,"w":"magic","p":"n., adj.","lv":"B1"},{"id":2192,"w":"mainly","p":"adv.","lv":"B1"},{"id":2193,"w":"mall","p":"n.","lv":"B1"},{"id":2194,"w":"management","p":"n.","lv":"B1"},{"id":2195,"w":"market","p":"v.","lv":"B1"},{"id":2196,"w":"marketing","p":"n.","lv":"B1"},{"id":2197,"w":"marriage","p":"n.","lv":"B1"},{"id":2198,"w":"meanwhile","p":"adv.","lv":"B1"},{"id":2199,"w":"measure","p":"v., n.","lv":"B1"},{"id":2200,"w":"medium","p":"adj.","lv":"B1"},{"id":2201,"w":"mental","p":"adj.","lv":"B1"},{"id":2202,"w":"mention","p":"n.","lv":"B1"},{"id":2203,"w":"mess","p":"n.","lv":"B1"},{"id":2204,"w":"mild","p":"adj.","lv":"B1"},{"id":2205,"w":"mine (hole in the ground)","p":"n.","lv":"B1"},{"id":2206,"w":"mix","p":"v., n.","lv":"B1"},{"id":2207,"w":"mixture","p":"n.","lv":"B1"},{"id":2208,"w":"mood","p":"n.","lv":"B1"},{"id":2209,"w":"move","p":"n.","lv":"B1"},{"id":2210,"w":"mud","p":"n.","lv":"B1"},{"id":2211,"w":"murder","p":"n., v.","lv":"B1"},{"id":2212,"w":"muscle","p":"n.","lv":"B1"},{"id":2213,"w":"musical","p":"n.","lv":"B1"},{"id":2214,"w":"mystery","p":"n.","lv":"B1"},{"id":2215,"w":"nail","p":"n.","lv":"B1"},{"id":2216,"w":"narrative","p":"n., adj.","lv":"B1"},{"id":2217,"w":"nation","p":"n.","lv":"B1"},{"id":2218,"w":"native","p":"adj., n.","lv":"B1"},{"id":2219,"w":"naturally","p":"adv.","lv":"B1"},{"id":2220,"w":"necessarily","p":"adv.","lv":"B1"},{"id":2221,"w":"need","p":"modal v.","lv":"B1"},{"id":2222,"w":"needle","p":"n.","lv":"B1"},{"id":2223,"w":"neighbourhood","p":"n.","lv":"B1"},{"id":2224,"w":"neither","p":"adv.","lv":"B1"},{"id":2225,"w":"net","p":"n.","lv":"B1"},{"id":2226,"w":"next","p":"n.","lv":"B1"},{"id":2227,"w":"nor","p":"conj./adv.","lv":"B1"},{"id":2228,"w":"normal","p":"n.","lv":"B1"},{"id":2229,"w":"northern","p":"adj.","lv":"B1"},{"id":2230,"w":"note","p":"v.","lv":"B1"},{"id":2231,"w":"now","p":"conj.","lv":"B1"},{"id":2232,"w":"nuclear","p":"adj.","lv":"B1"},{"id":2233,"w":"obvious","p":"adj.","lv":"B1"},{"id":2234,"w":"obviously","p":"adv.","lv":"B1"},{"id":2235,"w":"occasion","p":"n.","lv":"B1"},{"id":2236,"w":"occur","p":"v.","lv":"B1"},{"id":2237,"w":"odd","p":"adj.","lv":"B1"},{"id":2238,"w":"official","p":"adj.","lv":"B1"},{"id":2239,"w":"old-fashioned","p":"adj.","lv":"B1"},{"id":2240,"w":"once","p":"conj.","lv":"B1"},{"id":2241,"w":"operation","p":"n.","lv":"B1"},{"id":2242,"w":"organized","p":"adj.","lv":"B1"},{"id":2243,"w":"organizer","p":"n.","lv":"B1"},{"id":2244,"w":"original","p":"n.","lv":"B1"},{"id":2245,"w":"originally","p":"adv.","lv":"B1"},{"id":2246,"w":"ought","p":"modal v.","lv":"B1"},{"id":2247,"w":"ours","p":"pron.","lv":"B1"},{"id":2248,"w":"outdoor","p":"adj.","lv":"B1"},{"id":2249,"w":"outdoors","p":"adv.","lv":"B1"},{"id":2250,"w":"pack","p":"n.","lv":"B1"},{"id":2251,"w":"package","p":"n.","lv":"B1"},{"id":2252,"w":"painful","p":"adj.","lv":"B1"},{"id":2253,"w":"pale","p":"adj.","lv":"B1"},{"id":2254,"w":"pan","p":"n.","lv":"B1"},{"id":2255,"w":"participate","p":"v.","lv":"B1"},{"id":2256,"w":"particularly","p":"adv.","lv":"B1"},{"id":2257,"w":"pass","p":"n.","lv":"B1"},{"id":2258,"w":"passion","p":"n.","lv":"B1"},{"id":2259,"w":"path","p":"n.","lv":"B1"},{"id":2260,"w":"payment","p":"n.","lv":"B1"},{"id":2261,"w":"peaceful","p":"adj.","lv":"B1"},{"id":2262,"w":"percentage","p":"n.","lv":"B1"},{"id":2263,"w":"perfectly","p":"adv.","lv":"B1"},{"id":2264,"w":"performance","p":"n.","lv":"B1"},{"id":2265,"w":"personally","p":"adv.","lv":"B1"},{"id":2266,"w":"persuade","p":"v.","lv":"B1"},{"id":2267,"w":"photographer","p":"n.","lv":"B1"},{"id":2268,"w":"photography","p":"n.","lv":"B1"},{"id":2269,"w":"pin","p":"n., v.","lv":"B1"},{"id":2270,"w":"pipe","p":"n.","lv":"B1"},{"id":2271,"w":"place","p":"v.","lv":"B1"},{"id":2272,"w":"planning","p":"n.","lv":"B1"},{"id":2273,"w":"pleasant","p":"adj.","lv":"B1"},{"id":2274,"w":"pleasure","p":"n.","lv":"B1"},{"id":2275,"w":"plenty","p":"pron.","lv":"B1"},{"id":2276,"w":"plot","p":"n.","lv":"B1"},{"id":2277,"w":"plus","p":"prep.","lv":"B1"},{"id":2278,"w":"poem","p":"n.","lv":"B1"},{"id":2279,"w":"poet","p":"n.","lv":"B1"},{"id":2280,"w":"poetry","p":"n.","lv":"B1"},{"id":2281,"w":"point","p":"v.","lv":"B1"},{"id":2282,"w":"poison","p":"n., v.","lv":"B1"},{"id":2283,"w":"poisonous","p":"adj.","lv":"B1"},{"id":2284,"w":"policy","p":"n.","lv":"B1"},{"id":2285,"w":"political","p":"adj.","lv":"B1"},{"id":2286,"w":"politician","p":"n.","lv":"B1"},{"id":2287,"w":"politics","p":"n.","lv":"B1"},{"id":2288,"w":"port","p":"n.","lv":"B1"},{"id":2289,"w":"portrait","p":"n.","lv":"B1"},{"id":2290,"w":"possibly","p":"adv.","lv":"B1"},{"id":2291,"w":"pot","p":"n.","lv":"B1"},{"id":2292,"w":"pour","p":"v.","lv":"B1"},{"id":2293,"w":"poverty","p":"n.","lv":"B1"},{"id":2294,"w":"powder","p":"n.","lv":"B1"},{"id":2295,"w":"powerful","p":"adj.","lv":"B1"},{"id":2296,"w":"practical","p":"adj.","lv":"B1"},{"id":2297,"w":"pray","p":"v.","lv":"B1"},{"id":2298,"w":"prayer","p":"n.","lv":"B1"},{"id":2299,"w":"prediction","p":"n.","lv":"B1"},{"id":2300,"w":"prepared","p":"adj.","lv":"B1"},{"id":2301,"w":"presentation","p":"n.","lv":"B1"},{"id":2302,"w":"press","p":"n., v.","lv":"B1"},{"id":2303,"w":"pressure","p":"n.","lv":"B1"},{"id":2304,"w":"pretend","p":"v.","lv":"B1"},{"id":2305,"w":"previous","p":"adj.","lv":"B1"},{"id":2306,"w":"previously","p":"adv.","lv":"B1"},{"id":2307,"w":"priest","p":"n.","lv":"B1"},{"id":2308,"w":"primary","p":"adj.","lv":"B1"},{"id":2309,"w":"prince","p":"n.","lv":"B1"},{"id":2310,"w":"princess","p":"n.","lv":"B1"},{"id":2311,"w":"printing","p":"n.","lv":"B1"},{"id":2312,"w":"prisoner","p":"n.","lv":"B1"},{"id":2313,"w":"private","p":"adj.","lv":"B1"},{"id":2314,"w":"producer","p":"n.","lv":"B1"},{"id":2315,"w":"production","p":"n.","lv":"B1"},{"id":2316,"w":"profession","p":"n.","lv":"B1"},{"id":2317,"w":"profit","p":"n.","lv":"B1"},{"id":2318,"w":"program","p":"v.","lv":"B1"},{"id":2319,"w":"promote","p":"v.","lv":"B1"},{"id":2320,"w":"proper","p":"adj.","lv":"B1"},{"id":2321,"w":"properly","p":"adv.","lv":"B1"},{"id":2322,"w":"property","p":"n.","lv":"B1"},{"id":2323,"w":"protest","p":"n., v.","lv":"B1"},{"id":2324,"w":"proud","p":"adj.","lv":"B1"},{"id":2325,"w":"prove","p":"v.","lv":"B1"},{"id":2326,"w":"pull","p":"n.","lv":"B1"},{"id":2327,"w":"punish","p":"v.","lv":"B1"},{"id":2328,"w":"punishment","p":"n.","lv":"B1"},{"id":2329,"w":"push","p":"n.","lv":"B1"},{"id":2330,"w":"qualification","p":"n.","lv":"B1"},{"id":2331,"w":"qualified","p":"adj.","lv":"B1"},{"id":2332,"w":"qualify","p":"v.","lv":"B1"},{"id":2333,"w":"queue","p":"n., v.","lv":"B1"},{"id":2334,"w":"quit","p":"v.","lv":"B1"},{"id":2335,"w":"quotation","p":"n.","lv":"B1"},{"id":2336,"w":"quote","p":"v., n.","lv":"B1"},{"id":2337,"w":"race (people)","p":"n.","lv":"B1"},{"id":2338,"w":"racing","p":"n.","lv":"B1"},{"id":2339,"w":"range","p":"n.","lv":"B1"},{"id":2340,"w":"rare","p":"adj.","lv":"B1"},{"id":2341,"w":"rarely","p":"adv.","lv":"B1"},{"id":2342,"w":"reaction","p":"n.","lv":"B1"},{"id":2343,"w":"reality","p":"n.","lv":"B1"},{"id":2344,"w":"receipt","p":"n.","lv":"B1"},{"id":2345,"w":"recommendation","p":"n.","lv":"B1"},{"id":2346,"w":"reference","p":"n.","lv":"B1"},{"id":2347,"w":"reflect","p":"v.","lv":"B1"},{"id":2348,"w":"regularly","p":"adv.","lv":"B1"},{"id":2349,"w":"reject","p":"v.","lv":"B1"},{"id":2350,"w":"relate","p":"v.","lv":"B1"},{"id":2351,"w":"related","p":"adj.","lv":"B1"},{"id":2352,"w":"relation","p":"n.","lv":"B1"},{"id":2353,"w":"relative","p":"adj., n.","lv":"B1"},{"id":2354,"w":"relaxed","p":"adj.","lv":"B1"},{"id":2355,"w":"relaxing","p":"adj.","lv":"B1"},{"id":2356,"w":"release","p":"v., n.","lv":"B1"},{"id":2357,"w":"reliable","p":"adj.","lv":"B1"},{"id":2358,"w":"religion","p":"n.","lv":"B1"},{"id":2359,"w":"religious","p":"adj.","lv":"B1"},{"id":2360,"w":"remain","p":"v.","lv":"B1"},{"id":2361,"w":"remind","p":"v.","lv":"B1"},{"id":2362,"w":"remote","p":"adj.","lv":"B1"},{"id":2363,"w":"rent","p":"n., v.","lv":"B1"},{"id":2364,"w":"repair","p":"n.","lv":"B1"},{"id":2365,"w":"repeat","p":"n.","lv":"B1"},{"id":2366,"w":"repeated","p":"adj.","lv":"B1"},{"id":2367,"w":"represent","p":"v.","lv":"B1"},{"id":2368,"w":"request","p":"v.","lv":"B1"},{"id":2369,"w":"require","p":"v.","lv":"B1"},{"id":2370,"w":"reservation","p":"n.","lv":"B1"},{"id":2371,"w":"resource","p":"n.","lv":"B1"},{"id":2372,"w":"respect","p":"n., v.","lv":"B1"},{"id":2373,"w":"responsibility","p":"n.","lv":"B1"},{"id":2374,"w":"responsible","p":"adj.","lv":"B1"},{"id":2375,"w":"result","p":"v.","lv":"B1"},{"id":2376,"w":"retire","p":"v.","lv":"B1"},{"id":2377,"w":"retired","p":"adj.","lv":"B1"},{"id":2378,"w":"revise","p":"v.","lv":"B1"},{"id":2379,"w":"ring","p":"n.","lv":"B1"},{"id":2380,"w":"rise","p":"n.","lv":"B1"},{"id":2381,"w":"risk","p":"n., v.","lv":"B1"},{"id":2382,"w":"robot","p":"n.","lv":"B1"},{"id":2383,"w":"roll","p":"v., n.","lv":"B1"},{"id":2384,"w":"romantic","p":"adj.","lv":"B1"},{"id":2385,"w":"rope","p":"n.","lv":"B1"},{"id":2386,"w":"rough","p":"adj.","lv":"B1"},{"id":2387,"w":"row","p":"n.","lv":"B1"},{"id":2388,"w":"royal","p":"adj.","lv":"B1"},{"id":2389,"w":"rugby","p":"n.","lv":"B1"},{"id":2390,"w":"rule","p":"v.","lv":"B1"},{"id":2391,"w":"safety","p":"n.","lv":"B1"},{"id":2392,"w":"sail","p":"n.","lv":"B1"},{"id":2393,"w":"sailor","p":"n.","lv":"B1"},{"id":2394,"w":"sample","p":"n.","lv":"B1"},{"id":2395,"w":"sand","p":"n.","lv":"B1"},{"id":2396,"w":"scan","p":"v.","lv":"B1"},{"id":2397,"w":"scientific","p":"adj.","lv":"B1"},{"id":2398,"w":"script","p":"n.","lv":"B1"},{"id":2399,"w":"sculpture","p":"n.","lv":"B1"},{"id":2400,"w":"secondary","p":"adj.","lv":"B1"},{"id":2401,"w":"security","p":"n.","lv":"B1"},{"id":2402,"w":"seed","p":"n.","lv":"B1"},{"id":2403,"w":"sensible","p":"adj.","lv":"B1"},{"id":2404,"w":"separate","p":"v.","lv":"B1"},{"id":2405,"w":"seriously","p":"adv.","lv":"B1"},{"id":2406,"w":"servant","p":"n.","lv":"B1"},{"id":2407,"w":"set (put)","p":"v.","lv":"B1"},{"id":2408,"w":"set (group)","p":"n.","lv":"B1"},{"id":2409,"w":"setting","p":"n.","lv":"B1"},{"id":2410,"w":"sex","p":"n.","lv":"B1"},{"id":2411,"w":"sexual","p":"adj.","lv":"B1"},{"id":2412,"w":"shake","p":"n.","lv":"B1"},{"id":2413,"w":"share","p":"n.","lv":"B1"},{"id":2414,"w":"sharp","p":"adj.","lv":"B1"},{"id":2415,"w":"shelf","p":"n.","lv":"B1"},{"id":2416,"w":"shell","p":"n.","lv":"B1"},{"id":2417,"w":"shift","p":"n.","lv":"B1"},{"id":2418,"w":"shine","p":"v.","lv":"B1"},{"id":2419,"w":"shiny","p":"adj.","lv":"B1"},{"id":2420,"w":"shoot","p":"v.","lv":"B1"},{"id":2421,"w":"shy","p":"adj.","lv":"B1"},{"id":2422,"w":"sight","p":"n.","lv":"B1"},{"id":2423,"w":"signal","p":"n., v.","lv":"B1"},{"id":2424,"w":"silent","p":"adj.","lv":"B1"},{"id":2425,"w":"silly","p":"adj.","lv":"B1"},{"id":2426,"w":"similarity","p":"n.","lv":"B1"},{"id":2427,"w":"similarly","p":"adv.","lv":"B1"},{"id":2428,"w":"simply","p":"adv.","lv":"B1"},{"id":2429,"w":"since","p":"adv.","lv":"B1"},{"id":2430,"w":"sink","p":"v.","lv":"B1"},{"id":2431,"w":"slice","p":"n., v.","lv":"B1"},{"id":2432,"w":"slightly","p":"adv.","lv":"B1"},{"id":2433,"w":"slow","p":"v.","lv":"B1"},{"id":2434,"w":"smart","p":"adj.","lv":"B1"},{"id":2435,"w":"smooth","p":"adj.","lv":"B1"},{"id":2436,"w":"software","p":"n.","lv":"B1"},{"id":2437,"w":"soil","p":"n.","lv":"B1"},{"id":2438,"w":"solid","p":"adj., n.","lv":"B1"},{"id":2439,"w":"sort","p":"v.","lv":"B1"},{"id":2440,"w":"southern","p":"adj.","lv":"B1"},{"id":2441,"w":"specifically","p":"adv.","lv":"B1"},{"id":2442,"w":"spending","p":"n.","lv":"B1"},{"id":2443,"w":"spicy","p":"adj.","lv":"B1"},{"id":2444,"w":"spirit","p":"n.","lv":"B1"},{"id":2445,"w":"spoken","p":"adj.","lv":"B1"},{"id":2446,"w":"spot","p":"n.","lv":"B1"},{"id":2447,"w":"spread","p":"v.","lv":"B1"},{"id":2448,"w":"spring","p":"v.","lv":"B1"},{"id":2449,"w":"stadium","p":"n.","lv":"B1"},{"id":2450,"w":"staff","p":"n.","lv":"B1"},{"id":2451,"w":"standard","p":"n., adj.","lv":"B1"},{"id":2452,"w":"state","p":"adj., v.","lv":"B1"},{"id":2453,"w":"statistic","p":"n.","lv":"B1"},{"id":2454,"w":"statue","p":"n.","lv":"B1"},{"id":2455,"w":"stick (push into/attach)","p":"v.","lv":"B1"},{"id":2456,"w":"stick (piece of wood)","p":"n.","lv":"B1"},{"id":2457,"w":"still","p":"adj.","lv":"B1"},{"id":2458,"w":"store","p":"v.","lv":"B1"},{"id":2459,"w":"stranger","p":"n.","lv":"B1"},{"id":2460,"w":"strength","p":"n.","lv":"B1"},{"id":2461,"w":"string","p":"n.","lv":"B1"},{"id":2462,"w":"strongly","p":"adv.","lv":"B1"},{"id":2463,"w":"studio","p":"n.","lv":"B1"},{"id":2464,"w":"stuff","p":"n.","lv":"B1"},{"id":2465,"w":"substance","p":"n.","lv":"B1"},{"id":2466,"w":"successfully","p":"adv.","lv":"B1"},{"id":2467,"w":"sudden","p":"adj.","lv":"B1"},{"id":2468,"w":"suffer","p":"v.","lv":"B1"},{"id":2469,"w":"suit","p":"v.","lv":"B1"},{"id":2470,"w":"suitable","p":"adj.","lv":"B1"},{"id":2471,"w":"summarize","p":"v.","lv":"B1"},{"id":2472,"w":"summary","p":"n.","lv":"B1"},{"id":2473,"w":"supply","p":"n., v.","lv":"B1"},{"id":2474,"w":"supporter","p":"n.","lv":"B1"},{"id":2475,"w":"surely","p":"adv.","lv":"B1"},{"id":2476,"w":"surface","p":"n.","lv":"B1"},{"id":2477,"w":"survive","p":"v.","lv":"B1"},{"id":2478,"w":"swim","p":"n.","lv":"B1"},{"id":2479,"w":"switch","p":"v.","lv":"B1"},{"id":2480,"w":"symptom","p":"n.","lv":"B1"},{"id":2481,"w":"tail","p":"n.","lv":"B1"},{"id":2482,"w":"talent","p":"n.","lv":"B1"},{"id":2483,"w":"talented","p":"adj.","lv":"B1"},{"id":2484,"w":"tape","p":"n.","lv":"B1"},{"id":2485,"w":"tax","p":"n., v.","lv":"B1"},{"id":2486,"w":"technical","p":"adj.","lv":"B1"},{"id":2487,"w":"technique","p":"n.","lv":"B1"},{"id":2488,"w":"tend","p":"v.","lv":"B1"},{"id":2489,"w":"tent","p":"n.","lv":"B1"},{"id":2490,"w":"that","p":"adv.","lv":"B1"},{"id":2491,"w":"theirs","p":"pron.","lv":"B1"},{"id":2492,"w":"theme","p":"n.","lv":"B1"},{"id":2493,"w":"theory","p":"n.","lv":"B1"},{"id":2494,"w":"therefore","p":"adv.","lv":"B1"},{"id":2495,"w":"this","p":"adv.","lv":"B1"},{"id":2496,"w":"though","p":"conj., adv.","lv":"B1"},{"id":2497,"w":"throat","p":"n.","lv":"B1"},{"id":2498,"w":"throughout","p":"prep./adv.","lv":"B1"},{"id":2499,"w":"tight","p":"adj.","lv":"B1"},{"id":2500,"w":"till","p":"conj./prep.","lv":"B1"},{"id":2501,"w":"tin","p":"n.","lv":"B1"},{"id":2502,"w":"tiny","p":"adj.","lv":"B1"},{"id":2503,"w":"tip","p":"v.","lv":"B1"},{"id":2504,"w":"toe","p":"n.","lv":"B1"},{"id":2505,"w":"tongue","p":"n.","lv":"B1"},{"id":2506,"w":"total","p":"adj., n.","lv":"B1"},{"id":2507,"w":"totally","p":"adv.","lv":"B1"},{"id":2508,"w":"touch","p":"n.","lv":"B1"},{"id":2509,"w":"tour","p":"v.","lv":"B1"},{"id":2510,"w":"trade","p":"n., v.","lv":"B1"},{"id":2511,"w":"translate","p":"v.","lv":"B1"},{"id":2512,"w":"translation","p":"n.","lv":"B1"},{"id":2513,"w":"transport","p":"v.","lv":"B1"},{"id":2514,"w":"treat","p":"v.","lv":"B1"},{"id":2515,"w":"treatment","p":"n.","lv":"B1"},{"id":2516,"w":"trend","p":"n.","lv":"B1"},{"id":2517,"w":"trick","p":"n., v.","lv":"B1"},{"id":2518,"w":"truth","p":"n.","lv":"B1"},{"id":2519,"w":"tube","p":"n.","lv":"B1"},{"id":2520,"w":"type","p":"v.","lv":"B1"},{"id":2521,"w":"typically","p":"adv.","lv":"B1"},{"id":2522,"w":"tyre","p":"n.","lv":"B1"},{"id":2523,"w":"ugly","p":"adj.","lv":"B1"},{"id":2524,"w":"unable","p":"adj.","lv":"B1"},{"id":2525,"w":"uncomfortable","p":"adj.","lv":"B1"},{"id":2526,"w":"underwear","p":"n.","lv":"B1"},{"id":2527,"w":"unemployed","p":"adj.","lv":"B1"},{"id":2528,"w":"unemployment","p":"n.","lv":"B1"},{"id":2529,"w":"unfair","p":"adj.","lv":"B1"},{"id":2530,"w":"union","p":"n.","lv":"B1"},{"id":2531,"w":"unless","p":"conj.","lv":"B1"},{"id":2532,"w":"unlike","p":"prep.","lv":"B1"},{"id":2533,"w":"unlikely","p":"adj.","lv":"B1"},{"id":2534,"w":"unnecessary","p":"adj.","lv":"B1"},{"id":2535,"w":"unpleasant","p":"adj.","lv":"B1"},{"id":2536,"w":"update","p":"v., n.","lv":"B1"},{"id":2537,"w":"upon","p":"prep.","lv":"B1"},{"id":2538,"w":"upset","p":"adj., v.","lv":"B1"},{"id":2539,"w":"used","p":"adj.","lv":"B1"},{"id":2540,"w":"used","p":"adj.","lv":"B1"},{"id":2541,"w":"valuable","p":"adj.","lv":"B1"},{"id":2542,"w":"value","p":"n.","lv":"B1"},{"id":2543,"w":"various","p":"adj.","lv":"B1"},{"id":2544,"w":"version","p":"n.","lv":"B1"},{"id":2545,"w":"victim","p":"n.","lv":"B1"},{"id":2546,"w":"view","p":"v.","lv":"B1"},{"id":2547,"w":"viewer","p":"n.","lv":"B1"},{"id":2548,"w":"violent","p":"adj.","lv":"B1"},{"id":2549,"w":"volunteer","p":"n., v.","lv":"B1"},{"id":2550,"w":"vote","p":"n., v.","lv":"B1"},{"id":2551,"w":"warm","p":"v.","lv":"B1"},{"id":2552,"w":"warn","p":"v.","lv":"B1"},{"id":2553,"w":"warning","p":"n.","lv":"B1"},{"id":2554,"w":"waste","p":"n., v., adj.","lv":"B1"},{"id":2555,"w":"water","p":"v.","lv":"B1"},{"id":2556,"w":"wave","p":"v.","lv":"B1"},{"id":2557,"w":"weapon","p":"n.","lv":"B1"},{"id":2558,"w":"weigh","p":"v.","lv":"B1"},{"id":2559,"w":"western","p":"adj.","lv":"B1"},{"id":2560,"w":"whatever","p":"det./pron.","lv":"B1"},{"id":2561,"w":"whenever","p":"conj.","lv":"B1"},{"id":2562,"w":"whether","p":"conj.","lv":"B1"},{"id":2563,"w":"while","p":"n.","lv":"B1"},{"id":2564,"w":"whole","p":"n.","lv":"B1"},{"id":2565,"w":"will","p":"n.","lv":"B1"},{"id":2566,"w":"win","p":"n.","lv":"B1"},{"id":2567,"w":"wing","p":"n.","lv":"B1"},{"id":2568,"w":"within","p":"prep.","lv":"B1"},{"id":2569,"w":"wonder","p":"v., n.","lv":"B1"},{"id":2570,"w":"wool","p":"n.","lv":"B1"},{"id":2571,"w":"worldwide","p":"adj., adv.","lv":"B1"},{"id":2572,"w":"worry","p":"n.","lv":"B1"},{"id":2573,"w":"worse","p":"adv.","lv":"B1"},{"id":2574,"w":"worst","p":"adv.","lv":"B1"},{"id":2575,"w":"worth","p":"adj.","lv":"B1"},{"id":2576,"w":"written","p":"adj.","lv":"B1"},{"id":2577,"w":"wrong","p":"adv.","lv":"B1"},{"id":2578,"w":"yard","p":"n.","lv":"B1"},{"id":2579,"w":"young","p":"n.","lv":"B1"},{"id":2580,"w":"youth","p":"n.","lv":"B1"},{"id":2581,"w":"abandon","p":"v.","lv":"B2"},{"id":2582,"w":"absolute","p":"adj.","lv":"B2"},{"id":2583,"w":"academic","p":"n.","lv":"B2"},{"id":2584,"w":"acceptable","p":"adj.","lv":"B2"},{"id":2585,"w":"accompany","p":"v.","lv":"B2"},{"id":2586,"w":"account","p":"v.","lv":"B2"},{"id":2587,"w":"accurate","p":"adj.","lv":"B2"},{"id":2588,"w":"accuse","p":"v.","lv":"B2"},{"id":2589,"w":"acknowledge","p":"v.","lv":"B2"},{"id":2590,"w":"acquire","p":"v.","lv":"B2"},{"id":2591,"w":"actual","p":"adj.","lv":"B2"},{"id":2592,"w":"adapt","p":"v.","lv":"B2"},{"id":2593,"w":"additional","p":"adj.","lv":"B2"},{"id":2594,"w":"address","p":"v.","lv":"B2"},{"id":2595,"w":"administration","p":"n.","lv":"B2"},{"id":2596,"w":"adopt","p":"v.","lv":"B2"},{"id":2597,"w":"advance","p":"n., v., adj.","lv":"B2"},{"id":2598,"w":"affair","p":"n.","lv":"B2"},{"id":2599,"w":"afterwards","p":"adv.","lv":"B2"},{"id":2600,"w":"agency","p":"n.","lv":"B2"},{"id":2601,"w":"agenda","p":"n.","lv":"B2"},{"id":2602,"w":"aggressive","p":"adj.","lv":"B2"},{"id":2603,"w":"aid","p":"n., v.","lv":"B2"},{"id":2604,"w":"aircraft","p":"n.","lv":"B2"},{"id":2605,"w":"alarm","p":"v.","lv":"B2"},{"id":2606,"w":"alter","p":"v.","lv":"B2"},{"id":2607,"w":"amount","p":"v.","lv":"B2"},{"id":2608,"w":"anger","p":"n.","lv":"B2"},{"id":2609,"w":"angle","p":"n.","lv":"B2"},{"id":2610,"w":"anniversary","p":"n.","lv":"B2"},{"id":2611,"w":"annual","p":"adj.","lv":"B2"},{"id":2612,"w":"anxious","p":"adj.","lv":"B2"},{"id":2613,"w":"apparent","p":"adj.","lv":"B2"},{"id":2614,"w":"apparently","p":"adv.","lv":"B2"},{"id":2615,"w":"appeal","p":"n., v.","lv":"B2"},{"id":2616,"w":"approach","p":"n., v.","lv":"B2"},{"id":2617,"w":"appropriate","p":"adj.","lv":"B2"},{"id":2618,"w":"approval","p":"n.","lv":"B2"},{"id":2619,"w":"approve","p":"v.","lv":"B2"},{"id":2620,"w":"arise","p":"v.","lv":"B2"},{"id":2621,"w":"armed","p":"adj.","lv":"B2"},{"id":2622,"w":"arms","p":"n.","lv":"B2"},{"id":2623,"w":"artificial","p":"adj.","lv":"B2"},{"id":2624,"w":"artistic","p":"adj.","lv":"B2"},{"id":2625,"w":"ashamed","p":"adj.","lv":"B2"},{"id":2626,"w":"aspect","p":"n.","lv":"B2"},{"id":2627,"w":"assess","p":"v.","lv":"B2"},{"id":2628,"w":"assessment","p":"n.","lv":"B2"},{"id":2629,"w":"associate","p":"v.","lv":"B2"},{"id":2630,"w":"associated","p":"adj.","lv":"B2"},{"id":2631,"w":"association","p":"n.","lv":"B2"},{"id":2632,"w":"assume","p":"v.","lv":"B2"},{"id":2633,"w":"attempt","p":"n., v.","lv":"B2"},{"id":2634,"w":"back","p":"v.","lv":"B2"},{"id":2635,"w":"bacteria","p":"n.","lv":"B2"},{"id":2636,"w":"bar","p":"v.","lv":"B2"},{"id":2637,"w":"barrier","p":"n.","lv":"B2"},{"id":2638,"w":"basically","p":"adv.","lv":"B2"},{"id":2639,"w":"battle","p":"v.","lv":"B2"},{"id":2640,"w":"bear (deal with)","p":"v.","lv":"B2"},{"id":2641,"w":"beat","p":"n.","lv":"B2"},{"id":2642,"w":"beg","p":"v.","lv":"B2"},{"id":2643,"w":"being","p":"n.","lv":"B2"},{"id":2644,"w":"bent","p":"adj.","lv":"B2"},{"id":2645,"w":"bet","p":"v., n.","lv":"B2"},{"id":2646,"w":"beyond","p":"prep., adv.","lv":"B2"},{"id":2647,"w":"bill","p":"v.","lv":"B2"},{"id":2648,"w":"bitter","p":"adj.","lv":"B2"},{"id":2649,"w":"blame","p":"v., n.","lv":"B2"},{"id":2650,"w":"blind","p":"adj.","lv":"B2"},{"id":2651,"w":"bond","p":"n.","lv":"B2"},{"id":2652,"w":"border","p":"v.","lv":"B2"},{"id":2653,"w":"breast","p":"n.","lv":"B2"},{"id":2654,"w":"brief","p":"adj.","lv":"B2"},{"id":2655,"w":"broad","p":"adj.","lv":"B2"},{"id":2656,"w":"broadcast","p":"v., n.","lv":"B2"},{"id":2657,"w":"budget","p":"n.","lv":"B2"},{"id":2658,"w":"bullet","p":"n.","lv":"B2"},{"id":2659,"w":"bunch","p":"n.","lv":"B2"},{"id":2660,"w":"burn","p":"n.","lv":"B2"},{"id":2661,"w":"bush","p":"n.","lv":"B2"},{"id":2662,"w":"but","p":"prep.","lv":"B2"},{"id":2663,"w":"cable","p":"n.","lv":"B2"},{"id":2664,"w":"calculate","p":"v.","lv":"B2"},{"id":2665,"w":"cancel","p":"v.","lv":"B2"},{"id":2666,"w":"cancer","p":"n.","lv":"B2"},{"id":2667,"w":"capable","p":"adj.","lv":"B2"},{"id":2668,"w":"capacity","p":"n.","lv":"B2"},{"id":2669,"w":"capture","p":"v., n.","lv":"B2"},{"id":2670,"w":"cast","p":"n., v.","lv":"B2"},{"id":2671,"w":"catch","p":"n.","lv":"B2"},{"id":2672,"w":"cell","p":"n.","lv":"B2"},{"id":2673,"w":"chain","p":"v.","lv":"B2"},{"id":2674,"w":"chair","p":"v.","lv":"B2"},{"id":2675,"w":"chairman","p":"n.","lv":"B2"},{"id":2676,"w":"challenge","p":"v.","lv":"B2"},{"id":2677,"w":"characteristic","p":"n., adj.","lv":"B2"},{"id":2678,"w":"chart","p":"v.","lv":"B2"},{"id":2679,"w":"chief","p":"adj., n.","lv":"B2"},{"id":2680,"w":"circumstance","p":"n.","lv":"B2"},{"id":2681,"w":"cite","p":"v.","lv":"B2"},{"id":2682,"w":"citizen","p":"n.","lv":"B2"},{"id":2683,"w":"civil","p":"adj.","lv":"B2"},{"id":2684,"w":"classic","p":"adj., n.","lv":"B2"},{"id":2685,"w":"close","p":"n.","lv":"B2"},{"id":2686,"w":"closely","p":"adv.","lv":"B2"},{"id":2687,"w":"collapse","p":"v., n.","lv":"B2"},{"id":2688,"w":"combination","p":"n.","lv":"B2"},{"id":2689,"w":"comfort","p":"n., v.","lv":"B2"},{"id":2690,"w":"command","p":"n., v.","lv":"B2"},{"id":2691,"w":"commission","p":"n., v.","lv":"B2"},{"id":2692,"w":"commitment","p":"n.","lv":"B2"},{"id":2693,"w":"committee","p":"n.","lv":"B2"},{"id":2694,"w":"commonly","p":"adv.","lv":"B2"},{"id":2695,"w":"complex","p":"n.","lv":"B2"},{"id":2696,"w":"complicated","p":"adj.","lv":"B2"},{"id":2697,"w":"component","p":"n.","lv":"B2"},{"id":2698,"w":"concentration","p":"n.","lv":"B2"},{"id":2699,"w":"concept","p":"n.","lv":"B2"},{"id":2700,"w":"concern","p":"n., v.","lv":"B2"},{"id":2701,"w":"concerned","p":"adj.","lv":"B2"},{"id":2702,"w":"conduct","p":"v., n.","lv":"B2"},{"id":2703,"w":"confidence","p":"n.","lv":"B2"},{"id":2704,"w":"conflict","p":"n., v.","lv":"B2"},{"id":2705,"w":"confusing","p":"adj.","lv":"B2"},{"id":2706,"w":"conscious","p":"adj.","lv":"B2"},{"id":2707,"w":"conservative","p":"adj., n.","lv":"B2"},{"id":2708,"w":"consideration","p":"n.","lv":"B2"},{"id":2709,"w":"consistent","p":"adj.","lv":"B2"},{"id":2710,"w":"constant","p":"adj.","lv":"B2"},{"id":2711,"w":"constantly","p":"adv.","lv":"B2"},{"id":2712,"w":"construct","p":"v.","lv":"B2"},{"id":2713,"w":"construction","p":"n.","lv":"B2"},{"id":2714,"w":"contemporary","p":"adj.","lv":"B2"},{"id":2715,"w":"contest","p":"n., v.","lv":"B2"},{"id":2716,"w":"contract","p":"n., v.","lv":"B2"},{"id":2717,"w":"contribute","p":"v.","lv":"B2"},{"id":2718,"w":"contribution","p":"n.","lv":"B2"},{"id":2719,"w":"convert","p":"v.","lv":"B2"},{"id":2720,"w":"convinced","p":"adj.","lv":"B2"},{"id":2721,"w":"core","p":"n., adj.","lv":"B2"},{"id":2722,"w":"corporate","p":"adj.","lv":"B2"},{"id":2723,"w":"council","p":"n.","lv":"B2"},{"id":2724,"w":"county","p":"n.","lv":"B2"},{"id":2725,"w":"courage","p":"n.","lv":"B2"},{"id":2726,"w":"crash","p":"n., v.","lv":"B2"},{"id":2727,"w":"creation","p":"n.","lv":"B2"},{"id":2728,"w":"creature","p":"n.","lv":"B2"},{"id":2729,"w":"credit","p":"v.","lv":"B2"},{"id":2730,"w":"crew","p":"n.","lv":"B2"},{"id":2731,"w":"crisis","p":"n.","lv":"B2"},{"id":2732,"w":"criterion","p":"n.","lv":"B2"},{"id":2733,"w":"critic","p":"n.","lv":"B2"},{"id":2734,"w":"critical","p":"adj.","lv":"B2"},{"id":2735,"w":"criticism","p":"n.","lv":"B2"},{"id":2736,"w":"criticize","p":"v.","lv":"B2"},{"id":2737,"w":"crop","p":"n.","lv":"B2"},{"id":2738,"w":"crucial","p":"adj.","lv":"B2"},{"id":2739,"w":"cry","p":"n.","lv":"B2"},{"id":2740,"w":"cure","p":"v., n.","lv":"B2"},{"id":2741,"w":"current","p":"n.","lv":"B2"},{"id":2742,"w":"curve","p":"n., v.","lv":"B2"},{"id":2743,"w":"curved","p":"adj.","lv":"B2"},{"id":2744,"w":"date","p":"v.","lv":"B2"},{"id":2745,"w":"debate","p":"n., v.","lv":"B2"},{"id":2746,"w":"debt","p":"n.","lv":"B2"},{"id":2747,"w":"decent","p":"adj.","lv":"B2"},{"id":2748,"w":"declare","p":"v.","lv":"B2"},{"id":2749,"w":"decline","p":"v., n.","lv":"B2"},{"id":2750,"w":"decoration","p":"n.","lv":"B2"},{"id":2751,"w":"decrease","p":"v., n.","lv":"B2"},{"id":2752,"w":"deeply","p":"adv.","lv":"B2"},{"id":2753,"w":"defeat","p":"v., n.","lv":"B2"},{"id":2754,"w":"defence","p":"n.","lv":"B2"},{"id":2755,"w":"defend","p":"v.","lv":"B2"},{"id":2756,"w":"delay","p":"v., n.","lv":"B2"},{"id":2757,"w":"deliberate","p":"adj.","lv":"B2"},{"id":2758,"w":"deliberately","p":"adv.","lv":"B2"},{"id":2759,"w":"delight","p":"v., n.","lv":"B2"},{"id":2760,"w":"delighted","p":"adj.","lv":"B2"},{"id":2761,"w":"delivery","p":"n.","lv":"B2"},{"id":2762,"w":"demand","p":"n., v.","lv":"B2"},{"id":2763,"w":"demonstrate","p":"v.","lv":"B2"},{"id":2764,"w":"deny","p":"v.","lv":"B2"},{"id":2765,"w":"depressed","p":"adj.","lv":"B2"},{"id":2766,"w":"depressing","p":"adj.","lv":"B2"},{"id":2767,"w":"depth","p":"n.","lv":"B2"},{"id":2768,"w":"desert","p":"v.","lv":"B2"},{"id":2769,"w":"deserve","p":"v.","lv":"B2"},{"id":2770,"w":"desire","p":"n., v.","lv":"B2"},{"id":2771,"w":"desperate","p":"adj.","lv":"B2"},{"id":2772,"w":"detail","p":"v.","lv":"B2"},{"id":2773,"w":"detailed","p":"adj.","lv":"B2"},{"id":2774,"w":"detect","p":"v.","lv":"B2"},{"id":2775,"w":"dig","p":"v.","lv":"B2"},{"id":2776,"w":"disc","p":"n.","lv":"B2"},{"id":2777,"w":"discipline","p":"n.","lv":"B2"},{"id":2778,"w":"discount","p":"v.","lv":"B2"},{"id":2779,"w":"dishonest","p":"adj.","lv":"B2"},{"id":2780,"w":"dismiss","p":"v.","lv":"B2"},{"id":2781,"w":"display","p":"v., n.","lv":"B2"},{"id":2782,"w":"distribute","p":"v.","lv":"B2"},{"id":2783,"w":"distribution","p":"n.","lv":"B2"},{"id":2784,"w":"district","p":"n.","lv":"B2"},{"id":2785,"w":"divide","p":"n.","lv":"B2"},{"id":2786,"w":"division","p":"n.","lv":"B2"},{"id":2787,"w":"document","p":"v.","lv":"B2"},{"id":2788,"w":"domestic","p":"adj.","lv":"B2"},{"id":2789,"w":"dominate","p":"v.","lv":"B2"},{"id":2790,"w":"downwards","p":"adv.","lv":"B2"},{"id":2791,"w":"dozen","p":"n., det.","lv":"B2"},{"id":2792,"w":"draft","p":"n., v.","lv":"B2"},{"id":2793,"w":"drag","p":"v.","lv":"B2"},{"id":2794,"w":"dramatic","p":"adj.","lv":"B2"},{"id":2795,"w":"edit","p":"v.","lv":"B2"},{"id":2796,"w":"edition","p":"n.","lv":"B2"},{"id":2797,"w":"efficient","p":"adj.","lv":"B2"},{"id":2798,"w":"elderly","p":"adj.","lv":"B2"},{"id":2799,"w":"elect","p":"v.","lv":"B2"},{"id":2800,"w":"elsewhere","p":"adv.","lv":"B2"},{"id":2801,"w":"emerge","p":"v.","lv":"B2"},{"id":2802,"w":"emotional","p":"adj.","lv":"B2"},{"id":2803,"w":"emphasis","p":"n.","lv":"B2"},{"id":2804,"w":"emphasize","p":"v.","lv":"B2"},{"id":2805,"w":"enable","p":"v.","lv":"B2"},{"id":2806,"w":"encounter","p":"v., n.","lv":"B2"},{"id":2807,"w":"engage","p":"v.","lv":"B2"},{"id":2808,"w":"enhance","p":"v.","lv":"B2"},{"id":2809,"w":"enquiry","p":"n.","lv":"B2"},{"id":2810,"w":"ensure","p":"v.","lv":"B2"},{"id":2811,"w":"enthusiasm","p":"n.","lv":"B2"},{"id":2812,"w":"enthusiastic","p":"adj.","lv":"B2"},{"id":2813,"w":"entire","p":"adj.","lv":"B2"},{"id":2814,"w":"entirely","p":"adv.","lv":"B2"},{"id":2815,"w":"equal","p":"n.","lv":"B2"},{"id":2816,"w":"establish","p":"v.","lv":"B2"},{"id":2817,"w":"estate","p":"n.","lv":"B2"},{"id":2818,"w":"estimate","p":"v., n.","lv":"B2"},{"id":2819,"w":"ethical","p":"adj.","lv":"B2"},{"id":2820,"w":"evaluate","p":"v.","lv":"B2"},{"id":2821,"w":"even","p":"adj.","lv":"B2"},{"id":2822,"w":"evil","p":"adj., n.","lv":"B2"},{"id":2823,"w":"examination","p":"n.","lv":"B2"},{"id":2824,"w":"excuse","p":"n., v.","lv":"B2"},{"id":2825,"w":"executive","p":"n., adj.","lv":"B2"},{"id":2826,"w":"existence","p":"n.","lv":"B2"},{"id":2827,"w":"expectation","p":"n.","lv":"B2"},{"id":2828,"w":"expense","p":"n.","lv":"B2"},{"id":2829,"w":"exploration","p":"n.","lv":"B2"},{"id":2830,"w":"expose","p":"v.","lv":"B2"},{"id":2831,"w":"extend","p":"v.","lv":"B2"},{"id":2832,"w":"extent","p":"n.","lv":"B2"},{"id":2833,"w":"external","p":"adj.","lv":"B2"},{"id":2834,"w":"extraordinary","p":"adj.","lv":"B2"},{"id":2835,"w":"extreme","p":"n.","lv":"B2"},{"id":2836,"w":"facility","p":"n.","lv":"B2"},{"id":2837,"w":"failure","p":"n.","lv":"B2"},{"id":2838,"w":"faith","p":"n.","lv":"B2"},{"id":2839,"w":"fault","p":"n.","lv":"B2"},{"id":2840,"w":"favour","p":"v.","lv":"B2"},{"id":2841,"w":"feather","p":"n.","lv":"B2"},{"id":2842,"w":"fee","p":"n.","lv":"B2"},{"id":2843,"w":"feed","p":"n.","lv":"B2"},{"id":2844,"w":"feedback","p":"n.","lv":"B2"},{"id":2845,"w":"feel","p":"n.","lv":"B2"},{"id":2846,"w":"fellow","p":"adj.","lv":"B2"},{"id":2847,"w":"figure","p":"v.","lv":"B2"},{"id":2848,"w":"file","p":"v.","lv":"B2"},{"id":2849,"w":"finance","p":"n., v.","lv":"B2"},{"id":2850,"w":"finding","p":"n.","lv":"B2"},{"id":2851,"w":"firm","p":"n.","lv":"B2"},{"id":2852,"w":"fix","p":"n.","lv":"B2"},{"id":2853,"w":"flame","p":"n.","lv":"B2"},{"id":2854,"w":"flash","p":"n., v.","lv":"B2"},{"id":2855,"w":"flexible","p":"adj.","lv":"B2"},{"id":2856,"w":"float","p":"v.","lv":"B2"},{"id":2857,"w":"fold","p":"n.","lv":"B2"},{"id":2858,"w":"folding","p":"adj.","lv":"B2"},{"id":2859,"w":"following","p":"prep.","lv":"B2"},{"id":2860,"w":"forgive","p":"v.","lv":"B2"},{"id":2861,"w":"former","p":"adj.","lv":"B2"},{"id":2862,"w":"fortune","p":"n.","lv":"B2"},{"id":2863,"w":"forward","p":"adj.","lv":"B2"},{"id":2864,"w":"found","p":"v.","lv":"B2"},{"id":2865,"w":"free","p":"v.","lv":"B2"},{"id":2866,"w":"freedom","p":"n.","lv":"B2"},{"id":2867,"w":"frequency","p":"n.","lv":"B2"},{"id":2868,"w":"fuel","p":"v.","lv":"B2"},{"id":2869,"w":"fully","p":"adv.","lv":"B2"},{"id":2870,"w":"function","p":"v.","lv":"B2"},{"id":2871,"w":"fund","p":"n., v.","lv":"B2"},{"id":2872,"w":"fundamental","p":"adj.","lv":"B2"},{"id":2873,"w":"funding","p":"n.","lv":"B2"},{"id":2874,"w":"furthermore","p":"adv.","lv":"B2"},{"id":2875,"w":"gain","p":"v., n.","lv":"B2"},{"id":2876,"w":"gang","p":"n.","lv":"B2"},{"id":2877,"w":"generate","p":"v.","lv":"B2"},{"id":2878,"w":"genre","p":"n.","lv":"B2"},{"id":2879,"w":"govern","p":"v.","lv":"B2"},{"id":2880,"w":"grab","p":"v.","lv":"B2"},{"id":2881,"w":"grade","p":"v.","lv":"B2"},{"id":2882,"w":"gradually","p":"adv.","lv":"B2"},{"id":2883,"w":"grand","p":"adj.","lv":"B2"},{"id":2884,"w":"grant","p":"v., n.","lv":"B2"},{"id":2885,"w":"guarantee","p":"v., n.","lv":"B2"},{"id":2886,"w":"handle","p":"v., n.","lv":"B2"},{"id":2887,"w":"harm","p":"n., v.","lv":"B2"},{"id":2888,"w":"harmful","p":"adj.","lv":"B2"},{"id":2889,"w":"hearing","p":"n.","lv":"B2"},{"id":2890,"w":"heaven","p":"n.","lv":"B2"},{"id":2891,"w":"heel","p":"n.","lv":"B2"},{"id":2892,"w":"hell","p":"n.","lv":"B2"},{"id":2893,"w":"hesitate","p":"v.","lv":"B2"},{"id":2894,"w":"high","p":"n.","lv":"B2"},{"id":2895,"w":"hire","p":"n.","lv":"B2"},{"id":2896,"w":"hold","p":"n.","lv":"B2"},{"id":2897,"w":"hollow","p":"adj.","lv":"B2"},{"id":2898,"w":"holy","p":"adj.","lv":"B2"},{"id":2899,"w":"honour","p":"n., v.","lv":"B2"},{"id":2900,"w":"host","p":"v.","lv":"B2"},{"id":2901,"w":"house","p":"v.","lv":"B2"},{"id":2902,"w":"household","p":"n.","lv":"B2"},{"id":2903,"w":"housing","p":"n.","lv":"B2"},{"id":2904,"w":"humorous","p":"adj.","lv":"B2"},{"id":2905,"w":"humour","p":"n.","lv":"B2"},{"id":2906,"w":"hunt","p":"n.","lv":"B2"},{"id":2907,"w":"hunting","p":"n.","lv":"B2"},{"id":2908,"w":"hurt","p":"n.","lv":"B2"},{"id":2909,"w":"ideal","p":"n.","lv":"B2"},{"id":2910,"w":"illustrate","p":"v.","lv":"B2"},{"id":2911,"w":"illustration","p":"n.","lv":"B2"},{"id":2912,"w":"imagination","p":"n.","lv":"B2"},{"id":2913,"w":"impatient","p":"adj.","lv":"B2"},{"id":2914,"w":"imply","p":"v.","lv":"B2"},{"id":2915,"w":"impose","p":"v.","lv":"B2"},{"id":2916,"w":"impress","p":"v.","lv":"B2"},{"id":2917,"w":"impressed","p":"adj.","lv":"B2"},{"id":2918,"w":"inch","p":"n.","lv":"B2"},{"id":2919,"w":"incident","p":"n.","lv":"B2"},{"id":2920,"w":"income","p":"n.","lv":"B2"},{"id":2921,"w":"increasingly","p":"adv.","lv":"B2"},{"id":2922,"w":"industrial","p":"adj.","lv":"B2"},{"id":2923,"w":"infection","p":"n.","lv":"B2"},{"id":2924,"w":"inform","p":"v.","lv":"B2"},{"id":2925,"w":"initial","p":"adj.","lv":"B2"},{"id":2926,"w":"initially","p":"adv.","lv":"B2"},{"id":2927,"w":"initiative","p":"n.","lv":"B2"},{"id":2928,"w":"inner","p":"adj.","lv":"B2"},{"id":2929,"w":"insight","p":"n.","lv":"B2"},{"id":2930,"w":"insist","p":"v.","lv":"B2"},{"id":2931,"w":"inspire","p":"v.","lv":"B2"},{"id":2932,"w":"install","p":"v.","lv":"B2"},{"id":2933,"w":"instance","p":"n.","lv":"B2"},{"id":2934,"w":"institute","p":"n.","lv":"B2"},{"id":2935,"w":"institution","p":"n.","lv":"B2"},{"id":2936,"w":"insurance","p":"n.","lv":"B2"},{"id":2937,"w":"intended","p":"adj.","lv":"B2"},{"id":2938,"w":"intense","p":"adj.","lv":"B2"},{"id":2939,"w":"internal","p":"adj.","lv":"B2"},{"id":2940,"w":"interpret","p":"v.","lv":"B2"},{"id":2941,"w":"interrupt","p":"v.","lv":"B2"},{"id":2942,"w":"investigation","p":"n.","lv":"B2"},{"id":2943,"w":"investment","p":"n.","lv":"B2"},{"id":2944,"w":"issue","p":"v.","lv":"B2"},{"id":2945,"w":"joy","p":"n.","lv":"B2"},{"id":2946,"w":"judgement","p":"n.","lv":"B2"},{"id":2947,"w":"junior","p":"adj.","lv":"B2"},{"id":2948,"w":"justice","p":"n.","lv":"B2"},{"id":2949,"w":"justify","p":"v.","lv":"B2"},{"id":2950,"w":"labour","p":"n.","lv":"B2"},{"id":2951,"w":"landscape","p":"n.","lv":"B2"},{"id":2952,"w":"largely","p":"adv.","lv":"B2"},{"id":2953,"w":"latest","p":"n.","lv":"B2"},{"id":2954,"w":"launch","p":"v., n.","lv":"B2"},{"id":2955,"w":"leadership","p":"n.","lv":"B2"},{"id":2956,"w":"league","p":"n.","lv":"B2"},{"id":2957,"w":"lean","p":"v.","lv":"B2"},{"id":2958,"w":"leave","p":"n.","lv":"B2"},{"id":2959,"w":"level","p":"v.","lv":"B2"},{"id":2960,"w":"licence","p":"n.","lv":"B2"},{"id":2961,"w":"limited","p":"adj.","lv":"B2"},{"id":2962,"w":"line","p":"v.","lv":"B2"},{"id":2963,"w":"lively","p":"adj.","lv":"B2"},{"id":2964,"w":"load","p":"n., v.","lv":"B2"},{"id":2965,"w":"loan","p":"n.","lv":"B2"},{"id":2966,"w":"logical","p":"adj.","lv":"B2"},{"id":2967,"w":"long-term","p":"adj., adv.","lv":"B2"},{"id":2968,"w":"loose","p":"adj.","lv":"B2"},{"id":2969,"w":"lord","p":"n.","lv":"B2"},{"id":2970,"w":"low","p":"n.","lv":"B2"},{"id":2971,"w":"lower","p":"v.","lv":"B2"},{"id":2972,"w":"lung","p":"n.","lv":"B2"},{"id":2973,"w":"maintain","p":"v.","lv":"B2"},{"id":2974,"w":"majority","p":"n.","lv":"B2"},{"id":2975,"w":"make","p":"n.","lv":"B2"},{"id":2976,"w":"map","p":"v.","lv":"B2"},{"id":2977,"w":"mass","p":"n., adj.","lv":"B2"},{"id":2978,"w":"massive","p":"adj.","lv":"B2"},{"id":2979,"w":"master","p":"n., v.","lv":"B2"},{"id":2980,"w":"matching","p":"adj.","lv":"B2"},{"id":2981,"w":"material","p":"adj.","lv":"B2"},{"id":2982,"w":"maximum","p":"adj., n.","lv":"B2"},{"id":2983,"w":"means","p":"n.","lv":"B2"},{"id":2984,"w":"measurement","p":"n.","lv":"B2"},{"id":2985,"w":"medium","p":"n.","lv":"B2"},{"id":2986,"w":"melt","p":"v.","lv":"B2"},{"id":2987,"w":"military","p":"adj., n.","lv":"B2"},{"id":2988,"w":"mineral","p":"n.","lv":"B2"},{"id":2989,"w":"minimum","p":"adj., n.","lv":"B2"},{"id":2990,"w":"minister","p":"n.","lv":"B2"},{"id":2991,"w":"minor","p":"adj.","lv":"B2"},{"id":2992,"w":"minority","p":"n.","lv":"B2"},{"id":2993,"w":"mission","p":"n.","lv":"B2"},{"id":2994,"w":"mistake","p":"v.","lv":"B2"},{"id":2995,"w":"mixed","p":"adj.","lv":"B2"},{"id":2996,"w":"model","p":"v.","lv":"B2"},{"id":2997,"w":"modify","p":"v.","lv":"B2"},{"id":2998,"w":"monitor","p":"n., v.","lv":"B2"},{"id":2999,"w":"moral","p":"adj., n.","lv":"B2"},{"id":3000,"w":"motor","p":"n., adj.","lv":"B2"},{"id":3001,"w":"mount","p":"v.","lv":"B2"},{"id":3002,"w":"multiple","p":"adj.","lv":"B2"},{"id":3003,"w":"multiply","p":"v.","lv":"B2"},{"id":3004,"w":"mysterious","p":"adj.","lv":"B2"},{"id":3005,"w":"narrow","p":"v.","lv":"B2"},{"id":3006,"w":"national","p":"n.","lv":"B2"},{"id":3007,"w":"neat","p":"adj.","lv":"B2"},{"id":3008,"w":"negative","p":"n.","lv":"B2"},{"id":3009,"w":"nerve","p":"n.","lv":"B2"},{"id":3010,"w":"nevertheless","p":"adv.","lv":"B2"},{"id":3011,"w":"nightmare","p":"n.","lv":"B2"},{"id":3012,"w":"notion","p":"n.","lv":"B2"},{"id":3013,"w":"numerous","p":"adj.","lv":"B2"},{"id":3014,"w":"obey","p":"v.","lv":"B2"},{"id":3015,"w":"object","p":"v.","lv":"B2"},{"id":3016,"w":"objective","p":"n., adj.","lv":"B2"},{"id":3017,"w":"obligation","p":"n.","lv":"B2"},{"id":3018,"w":"observation","p":"n.","lv":"B2"},{"id":3019,"w":"observe","p":"v.","lv":"B2"},{"id":3020,"w":"obtain","p":"v.","lv":"B2"},{"id":3021,"w":"occasionally","p":"adv.","lv":"B2"},{"id":3022,"w":"offence","p":"n.","lv":"B2"},{"id":3023,"w":"offend","p":"v.","lv":"B2"},{"id":3024,"w":"offensive","p":"adj.","lv":"B2"},{"id":3025,"w":"official","p":"n.","lv":"B2"},{"id":3026,"w":"opening","p":"n.","lv":"B2"},{"id":3027,"w":"operate","p":"v.","lv":"B2"},{"id":3028,"w":"opponent","p":"n.","lv":"B2"},{"id":3029,"w":"oppose","p":"v.","lv":"B2"},{"id":3030,"w":"opposed","p":"adj.","lv":"B2"},{"id":3031,"w":"opposition","p":"n.","lv":"B2"},{"id":3032,"w":"organ","p":"n.","lv":"B2"},{"id":3033,"w":"origin","p":"n.","lv":"B2"},{"id":3034,"w":"otherwise","p":"adv.","lv":"B2"},{"id":3035,"w":"outcome","p":"n.","lv":"B2"},{"id":3036,"w":"outer","p":"adj.","lv":"B2"},{"id":3037,"w":"outline","p":"n., v.","lv":"B2"},{"id":3038,"w":"overall","p":"adj., adv.","lv":"B2"},{"id":3039,"w":"owe","p":"v.","lv":"B2"},{"id":3040,"w":"pace","p":"n., v.","lv":"B2"},{"id":3041,"w":"package","p":"v.","lv":"B2"},{"id":3042,"w":"panel","p":"n.","lv":"B2"},{"id":3043,"w":"parliament","p":"n.","lv":"B2"},{"id":3044,"w":"participant","p":"n.","lv":"B2"},{"id":3045,"w":"partly","p":"adv.","lv":"B2"},{"id":3046,"w":"passage","p":"n.","lv":"B2"},{"id":3047,"w":"patient","p":"adj.","lv":"B2"},{"id":3048,"w":"pension","p":"n.","lv":"B2"},{"id":3049,"w":"permanent","p":"adj.","lv":"B2"},{"id":3050,"w":"permit","p":"v., n.","lv":"B2"},{"id":3051,"w":"perspective","p":"n.","lv":"B2"},{"id":3052,"w":"phase","p":"n.","lv":"B2"},{"id":3053,"w":"phenomenon","p":"n.","lv":"B2"},{"id":3054,"w":"philosophy","p":"n.","lv":"B2"},{"id":3055,"w":"pick","p":"n.","lv":"B2"},{"id":3056,"w":"picture","p":"v.","lv":"B2"},{"id":3057,"w":"pile","p":"n., v.","lv":"B2"},{"id":3058,"w":"pitch","p":"n.","lv":"B2"},{"id":3059,"w":"plain","p":"adj.","lv":"B2"},{"id":3060,"w":"plot","p":"v.","lv":"B2"},{"id":3061,"w":"plus","p":"adj., n., conj.","lv":"B2"},{"id":3062,"w":"pointed","p":"adj.","lv":"B2"},{"id":3063,"w":"popularity","p":"n.","lv":"B2"},{"id":3064,"w":"pose","p":"v.","lv":"B2"},{"id":3065,"w":"position","p":"v.","lv":"B2"},{"id":3066,"w":"positive","p":"n.","lv":"B2"},{"id":3067,"w":"possess","p":"v.","lv":"B2"},{"id":3068,"w":"potential","p":"adj., n.","lv":"B2"},{"id":3069,"w":"power","p":"v.","lv":"B2"},{"id":3070,"w":"praise","p":"n., v.","lv":"B2"},{"id":3071,"w":"pregnant","p":"adj.","lv":"B2"},{"id":3072,"w":"preparation","p":"n.","lv":"B2"},{"id":3073,"w":"presence","p":"n.","lv":"B2"},{"id":3074,"w":"preserve","p":"v.","lv":"B2"},{"id":3075,"w":"price","p":"v.","lv":"B2"},{"id":3076,"w":"prime","p":"adj.","lv":"B2"},{"id":3077,"w":"principle","p":"n.","lv":"B2"},{"id":3078,"w":"print","p":"n.","lv":"B2"},{"id":3079,"w":"priority","p":"n.","lv":"B2"},{"id":3080,"w":"privacy","p":"n.","lv":"B2"},{"id":3081,"w":"procedure","p":"n.","lv":"B2"},{"id":3082,"w":"process","p":"v.","lv":"B2"},{"id":3083,"w":"produce","p":"n.","lv":"B2"},{"id":3084,"w":"professional","p":"n.","lv":"B2"},{"id":3085,"w":"progress","p":"v.","lv":"B2"},{"id":3086,"w":"project","p":"v.","lv":"B2"},{"id":3087,"w":"proof","p":"n.","lv":"B2"},{"id":3088,"w":"proposal","p":"n.","lv":"B2"},{"id":3089,"w":"propose","p":"v.","lv":"B2"},{"id":3090,"w":"prospect","p":"n.","lv":"B2"},{"id":3091,"w":"protection","p":"n.","lv":"B2"},{"id":3092,"w":"psychologist","p":"n.","lv":"B2"},{"id":3093,"w":"psychology","p":"n.","lv":"B2"},{"id":3094,"w":"publication","p":"n.","lv":"B2"},{"id":3095,"w":"pupil","p":"n.","lv":"B2"},{"id":3096,"w":"purchase","p":"n., v.","lv":"B2"},{"id":3097,"w":"pure","p":"adj.","lv":"B2"},{"id":3098,"w":"pursue","p":"v.","lv":"B2"},{"id":3099,"w":"range","p":"v.","lv":"B2"},{"id":3100,"w":"rank","p":"n., v.","lv":"B2"},{"id":3101,"w":"rapid","p":"adj.","lv":"B2"},{"id":3102,"w":"rapidly","p":"adv.","lv":"B2"},{"id":3103,"w":"rate","p":"v.","lv":"B2"},{"id":3104,"w":"raw","p":"adj.","lv":"B2"},{"id":3105,"w":"reach","p":"n.","lv":"B2"},{"id":3106,"w":"realistic","p":"adj.","lv":"B2"},{"id":3107,"w":"reasonable","p":"adj.","lv":"B2"},{"id":3108,"w":"recall","p":"v.","lv":"B2"},{"id":3109,"w":"recover","p":"v.","lv":"B2"},{"id":3110,"w":"reduction","p":"n.","lv":"B2"},{"id":3111,"w":"regard","p":"v., n.","lv":"B2"},{"id":3112,"w":"regional","p":"adj.","lv":"B2"},{"id":3113,"w":"register","p":"v., n.","lv":"B2"},{"id":3114,"w":"regret","p":"v., n.","lv":"B2"},{"id":3115,"w":"regulation","p":"n.","lv":"B2"},{"id":3116,"w":"relatively","p":"adv.","lv":"B2"},{"id":3117,"w":"relevant","p":"adj.","lv":"B2"},{"id":3118,"w":"relief","p":"n.","lv":"B2"},{"id":3119,"w":"rely","p":"v.","lv":"B2"},{"id":3120,"w":"remark","p":"n., v.","lv":"B2"},{"id":3121,"w":"representative","p":"n., adj.","lv":"B2"},{"id":3122,"w":"reputation","p":"n.","lv":"B2"},{"id":3123,"w":"requirement","p":"n.","lv":"B2"},{"id":3124,"w":"rescue","p":"v., n.","lv":"B2"},{"id":3125,"w":"reserve","p":"n., v.","lv":"B2"},{"id":3126,"w":"resident","p":"n., adj.","lv":"B2"},{"id":3127,"w":"resist","p":"v.","lv":"B2"},{"id":3128,"w":"resolve","p":"v.","lv":"B2"},{"id":3129,"w":"resort","p":"n.","lv":"B2"},{"id":3130,"w":"retain","p":"v.","lv":"B2"},{"id":3131,"w":"reveal","p":"v.","lv":"B2"},{"id":3132,"w":"revolution","p":"n.","lv":"B2"},{"id":3133,"w":"reward","p":"n., v.","lv":"B2"},{"id":3134,"w":"rhythm","p":"n.","lv":"B2"},{"id":3135,"w":"rid","p":"v.","lv":"B2"},{"id":3136,"w":"root","p":"n.","lv":"B2"},{"id":3137,"w":"round","p":"n.","lv":"B2"},{"id":3138,"w":"routine","p":"adj.","lv":"B2"},{"id":3139,"w":"rub","p":"v.","lv":"B2"},{"id":3140,"w":"rubber","p":"n., adj.","lv":"B2"},{"id":3141,"w":"rural","p":"adj.","lv":"B2"},{"id":3142,"w":"rush","p":"v., n.","lv":"B2"},{"id":3143,"w":"sample","p":"v.","lv":"B2"},{"id":3144,"w":"satellite","p":"n.","lv":"B2"},{"id":3145,"w":"satisfied","p":"adj.","lv":"B2"},{"id":3146,"w":"satisfy","p":"v.","lv":"B2"},{"id":3147,"w":"saving","p":"n.","lv":"B2"},{"id":3148,"w":"scale","p":"n.","lv":"B2"},{"id":3149,"w":"schedule","p":"v.","lv":"B2"},{"id":3150,"w":"scheme","p":"n.","lv":"B2"},{"id":3151,"w":"scream","p":"v., n.","lv":"B2"},{"id":3152,"w":"screen","p":"v.","lv":"B2"},{"id":3153,"w":"seat","p":"v.","lv":"B2"},{"id":3154,"w":"sector","p":"n.","lv":"B2"},{"id":3155,"w":"secure","p":"v., adj.","lv":"B2"},{"id":3156,"w":"seek","p":"v.","lv":"B2"},{"id":3157,"w":"select","p":"v.","lv":"B2"},{"id":3158,"w":"selection","p":"n.","lv":"B2"},{"id":3159,"w":"self","p":"n.","lv":"B2"},{"id":3160,"w":"senior","p":"adj.","lv":"B2"},{"id":3161,"w":"sense","p":"v.","lv":"B2"},{"id":3162,"w":"sensitive","p":"adj.","lv":"B2"},{"id":3163,"w":"sentence","p":"v.","lv":"B2"},{"id":3164,"w":"sequence","p":"n.","lv":"B2"},{"id":3165,"w":"session","p":"n.","lv":"B2"},{"id":3166,"w":"settle","p":"v.","lv":"B2"},{"id":3167,"w":"severe","p":"adj.","lv":"B2"},{"id":3168,"w":"shade","p":"n.","lv":"B2"},{"id":3169,"w":"shadow","p":"n.","lv":"B2"},{"id":3170,"w":"shallow","p":"adj.","lv":"B2"},{"id":3171,"w":"shame","p":"n.","lv":"B2"},{"id":3172,"w":"shape","p":"v.","lv":"B2"},{"id":3173,"w":"shelter","p":"n., v.","lv":"B2"},{"id":3174,"w":"shift","p":"v.","lv":"B2"},{"id":3175,"w":"ship","p":"v.","lv":"B2"},{"id":3176,"w":"shock","p":"n., v.","lv":"B2"},{"id":3177,"w":"shocked","p":"adj.","lv":"B2"},{"id":3178,"w":"shooting","p":"n.","lv":"B2"},{"id":3179,"w":"shot","p":"n.","lv":"B2"},{"id":3180,"w":"significant","p":"adj.","lv":"B2"},{"id":3181,"w":"significantly","p":"adv.","lv":"B2"},{"id":3182,"w":"silence","p":"n.","lv":"B2"},{"id":3183,"w":"silk","p":"n.","lv":"B2"},{"id":3184,"w":"sincere","p":"adj.","lv":"B2"},{"id":3185,"w":"slave","p":"n.","lv":"B2"},{"id":3186,"w":"slide","p":"v., n.","lv":"B2"},{"id":3187,"w":"slight","p":"adj.","lv":"B2"},{"id":3188,"w":"slip","p":"v.","lv":"B2"},{"id":3189,"w":"slope","p":"n., v.","lv":"B2"},{"id":3190,"w":"solar","p":"adj.","lv":"B2"},{"id":3191,"w":"somewhat","p":"adv.","lv":"B2"},{"id":3192,"w":"soul","p":"n.","lv":"B2"},{"id":3193,"w":"specialist","p":"n., adj.","lv":"B2"},{"id":3194,"w":"species","p":"n.","lv":"B2"},{"id":3195,"w":"speed","p":"v.","lv":"B2"},{"id":3196,"w":"spiritual","p":"adj.","lv":"B2"},{"id":3197,"w":"split","p":"v., n.","lv":"B2"},{"id":3198,"w":"sponsor","p":"v., n.","lv":"B2"},{"id":3199,"w":"spot","p":"v.","lv":"B2"},{"id":3200,"w":"spread","p":"n.","lv":"B2"},{"id":3201,"w":"stable","p":"adj.","lv":"B2"},{"id":3202,"w":"stage","p":"v.","lv":"B2"},{"id":3203,"w":"stand","p":"n.","lv":"B2"},{"id":3204,"w":"stare","p":"v.","lv":"B2"},{"id":3205,"w":"status","p":"n.","lv":"B2"},{"id":3206,"w":"steady","p":"adj.","lv":"B2"},{"id":3207,"w":"steel","p":"n.","lv":"B2"},{"id":3208,"w":"steep","p":"adj.","lv":"B2"},{"id":3209,"w":"step","p":"v.","lv":"B2"},{"id":3210,"w":"sticky","p":"adj.","lv":"B2"},{"id":3211,"w":"stiff","p":"adj.","lv":"B2"},{"id":3212,"w":"stock","p":"n.","lv":"B2"},{"id":3213,"w":"stream","p":"n.","lv":"B2"},{"id":3214,"w":"stretch","p":"v., n.","lv":"B2"},{"id":3215,"w":"strict","p":"adj.","lv":"B2"},{"id":3216,"w":"strike","p":"v., n.","lv":"B2"},{"id":3217,"w":"structure","p":"v.","lv":"B2"},{"id":3218,"w":"struggle","p":"v., n.","lv":"B2"},{"id":3219,"w":"stuff","p":"v.","lv":"B2"},{"id":3220,"w":"subject","p":"adj.","lv":"B2"},{"id":3221,"w":"submit","p":"v.","lv":"B2"},{"id":3222,"w":"sum","p":"n., v.","lv":"B2"},{"id":3223,"w":"surgery","p":"n.","lv":"B2"},{"id":3224,"w":"surround","p":"v.","lv":"B2"},{"id":3225,"w":"surrounding","p":"adj.","lv":"B2"},{"id":3226,"w":"survey","p":"v.","lv":"B2"},{"id":3227,"w":"suspect","p":"v., n.","lv":"B2"},{"id":3228,"w":"swear","p":"v.","lv":"B2"},{"id":3229,"w":"sweep","p":"v.","lv":"B2"},{"id":3230,"w":"switch","p":"n.","lv":"B2"},{"id":3231,"w":"sympathy","p":"n.","lv":"B2"},{"id":3232,"w":"tale","p":"n.","lv":"B2"},{"id":3233,"w":"tank","p":"n.","lv":"B2"},{"id":3234,"w":"target","p":"v.","lv":"B2"},{"id":3235,"w":"tear","p":"v., n.","lv":"B2"},{"id":3236,"w":"tear","p":"n.","lv":"B2"},{"id":3237,"w":"temporary","p":"adj.","lv":"B2"},{"id":3238,"w":"term","p":"v.","lv":"B2"},{"id":3239,"w":"therapy","p":"n.","lv":"B2"},{"id":3240,"w":"threat","p":"n.","lv":"B2"},{"id":3241,"w":"threaten","p":"v.","lv":"B2"},{"id":3242,"w":"thus","p":"adv.","lv":"B2"},{"id":3243,"w":"time","p":"v.","lv":"B2"},{"id":3244,"w":"title","p":"v.","lv":"B2"},{"id":3245,"w":"tone","p":"n.","lv":"B2"},{"id":3246,"w":"tough","p":"adj.","lv":"B2"},{"id":3247,"w":"track","p":"v.","lv":"B2"},{"id":3248,"w":"transfer","p":"v., n.","lv":"B2"},{"id":3249,"w":"transform","p":"v.","lv":"B2"},{"id":3250,"w":"transition","p":"n.","lv":"B2"},{"id":3251,"w":"trial","p":"n.","lv":"B2"},{"id":3252,"w":"trip","p":"v.","lv":"B2"},{"id":3253,"w":"tropical","p":"adj.","lv":"B2"},{"id":3254,"w":"trouble","p":"v.","lv":"B2"},{"id":3255,"w":"truly","p":"adv.","lv":"B2"},{"id":3256,"w":"trust","p":"n., v.","lv":"B2"},{"id":3257,"w":"try","p":"n.","lv":"B2"},{"id":3258,"w":"tune","p":"n.","lv":"B2"},{"id":3259,"w":"tunnel","p":"n.","lv":"B2"},{"id":3260,"w":"ultimately","p":"adv.","lv":"B2"},{"id":3261,"w":"unconscious","p":"adj.","lv":"B2"},{"id":3262,"w":"unexpected","p":"adj.","lv":"B2"},{"id":3263,"w":"unique","p":"adj.","lv":"B2"},{"id":3264,"w":"universe","p":"n.","lv":"B2"},{"id":3265,"w":"unknown","p":"adj.","lv":"B2"},{"id":3266,"w":"upper","p":"adj.","lv":"B2"},{"id":3267,"w":"upwards","p":"adv.","lv":"B2"},{"id":3268,"w":"urban","p":"adj.","lv":"B2"},{"id":3269,"w":"urge","p":"v.","lv":"B2"},{"id":3270,"w":"value","p":"v.","lv":"B2"},{"id":3271,"w":"vary","p":"v.","lv":"B2"},{"id":3272,"w":"vast","p":"adj.","lv":"B2"},{"id":3273,"w":"venue","p":"n.","lv":"B2"},{"id":3274,"w":"very","p":"adj.","lv":"B2"},{"id":3275,"w":"via","p":"prep.","lv":"B2"},{"id":3276,"w":"victory","p":"n.","lv":"B2"},{"id":3277,"w":"violence","p":"n.","lv":"B2"},{"id":3278,"w":"virtual","p":"adj.","lv":"B2"},{"id":3279,"w":"vision","p":"n.","lv":"B2"},{"id":3280,"w":"visual","p":"adj.","lv":"B2"},{"id":3281,"w":"vital","p":"adj.","lv":"B2"},{"id":3282,"w":"vitamin","p":"n.","lv":"B2"},{"id":3283,"w":"volume","p":"n.","lv":"B2"},{"id":3284,"w":"wage","p":"n.","lv":"B2"},{"id":3285,"w":"way","p":"adv.","lv":"B2"},{"id":3286,"w":"weakness","p":"n.","lv":"B2"},{"id":3287,"w":"wealth","p":"n.","lv":"B2"},{"id":3288,"w":"wealthy","p":"adj.","lv":"B2"},{"id":3289,"w":"whereas","p":"conj.","lv":"B2"},{"id":3290,"w":"wherever","p":"conj.","lv":"B2"},{"id":3291,"w":"whisper","p":"v., n.","lv":"B2"},{"id":3292,"w":"whom","p":"pron.","lv":"B2"},{"id":3293,"w":"widely","p":"adv.","lv":"B2"},{"id":3294,"w":"wildlife","p":"n.","lv":"B2"},{"id":3295,"w":"willing","p":"adj.","lv":"B2"},{"id":3296,"w":"wind","p":"v.","lv":"B2"},{"id":3297,"w":"wire","p":"n.","lv":"B2"},{"id":3298,"w":"wise","p":"adj.","lv":"B2"},{"id":3299,"w":"witness","p":"n., v.","lv":"B2"},{"id":3300,"w":"worse","p":"n.","lv":"B2"},{"id":3301,"w":"worst","p":"n.","lv":"B2"},{"id":3302,"w":"worth","p":"n.","lv":"B2"},{"id":3303,"w":"wound","p":"n., v.","lv":"B2"},{"id":3304,"w":"wrap","p":"v.","lv":"B2"},{"id":3305,"w":"wrong","p":"n.","lv":"B2"},{"id":3306,"w":"yet","p":"conj.","lv":"B2"},{"id":3307,"w":"zone","p":"n.","lv":"B2"}];
+const TOTAL = MASTER.length;
+const LEVEL_ORDER = ["A1","A2","B1","B2"];
+const BOX_INTERVAL_DAYS = {1:1, 2:3, 3:7, 4:14, 5:30};
+
+let settings = { dailyCount: 10 };
+let progress = { nextIndex: 0, lastLearnDate: null, todayLearnedIds: [] };
+let stats = { streak: 0, lastActiveDate: null };
+let cards = {}; // id -> {box, nextReview(ISO date string YYYY-MM-DD), note}
+let translations = {}; // id -> Arabic translation string (cached forever once fetched)
+let quizzes = {}; // id -> {distractors: [4 wrong Arabic options]} (cached forever once fetched)
+
+// window.storage only exists inside Claude.ai's own artifact viewer. When this
+// file is downloaded and opened directly in a browser (e.g. Chrome on Android
+// via a content:// / file:// URL), window.storage is undefined, so every
+// save/load call was silently failing and progress reset on every visit.
+// Fall back to the browser's own localStorage in that case so progress
+// persists on-device when the file is opened standalone.
+(function ensureStorage(){
+  const hasRealStorage = typeof window.storage === 'object' && window.storage !== null &&
+    typeof window.storage.get === 'function' && typeof window.storage.set === 'function';
+  if(hasRealStorage) return;
+  const PREFIX = 'vocabDrawer:';
+  window.storage = {
+    async get(key, shared){
+      let raw;
+      try{ raw = localStorage.getItem(PREFIX + key); }catch(e){ throw new Error('storage unavailable'); }
+      if(raw === null) throw new Error('key not found');
+      return { key, value: raw, shared: !!shared };
+    },
+    async set(key, value, shared){
+      localStorage.setItem(PREFIX + key, value);
+      return { key, value, shared: !!shared };
+    },
+    async delete(key, shared){
+      localStorage.removeItem(PREFIX + key);
+      return { key, deleted: true, shared: !!shared };
+    },
+    async list(prefix, shared){
+      const keys = Object.keys(localStorage)
+        .filter(k => k.startsWith(PREFIX))
+        .map(k => k.slice(PREFIX.length))
+        .filter(k => !prefix || k.startsWith(prefix));
+      return { keys, prefix, shared: !!shared };
+    }
+  };
+})();
+
+function todayStr(){
+  const d = new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,'0')+"-"+String(d.getDate()).padStart(2,'0');
+}
+function addDays(dateStr, n){
+  const d = new Date(dateStr+"T00:00:00");
+  d.setDate(d.getDate()+n);
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,'0')+"-"+String(d.getDate()).padStart(2,'0');
+}
+
+async function loadAll(){
+  try{
+    const s = await window.storage.get('settings', false);
+    if(s && s.value) settings = JSON.parse(s.value);
+  }catch(e){}
+  try{
+    const p = await window.storage.get('progress', false);
+    if(p && p.value) progress = JSON.parse(p.value);
+  }catch(e){}
+  try{
+    const st = await window.storage.get('stats', false);
+    if(st && st.value) stats = JSON.parse(st.value);
+  }catch(e){}
+  try{
+    const c = await window.storage.get('cards', false);
+    if(c && c.value) cards = JSON.parse(c.value);
+  }catch(e){}
+  try{
+    const tr = await window.storage.get('translations', false);
+    if(tr && tr.value) translations = JSON.parse(tr.value);
+  }catch(e){}
+  try{
+    const qz = await window.storage.get('quizzes', false);
+    if(qz && qz.value) quizzes = JSON.parse(qz.value);
+  }catch(e){}
+}
+
+async function saveSettings(){ try{ await window.storage.set('settings', JSON.stringify(settings), false); }catch(e){} }
+async function saveProgress(){ try{ await window.storage.set('progress', JSON.stringify(progress), false); }catch(e){} }
+async function saveStats(){ try{ await window.storage.set('stats', JSON.stringify(stats), false); }catch(e){} }
+async function saveCards(){ try{ await window.storage.set('cards', JSON.stringify(cards), false); }catch(e){} }
+async function saveTranslations(){ try{ await window.storage.set('translations', JSON.stringify(translations), false); }catch(e){} }
+async function saveQuizzes(){ try{ await window.storage.set('quizzes', JSON.stringify(quizzes), false); }catch(e){} }
+
+/* ---------- TRANSLATION (English -> Arabic) ---------- */
+// Strips helper hints in parentheses like "bank (money)" -> "bank"
+function cleanWordForTranslation(w){
+  return (w || '').replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+}
+
+// Uses Google's public (no-key) translate endpoint so this works in any
+// browser, including a plain saved HTML file opened outside claude.ai.
+// The endpoint occasionally returns a transient error (e.g. a 403) with no
+// real connectivity problem, so a single failed call is retried a couple of
+// times before giving up — otherwise one flaky request was enough to silently
+// stop the review quiz options from ever being built.
+function sleep(ms){ return new Promise(r=>setTimeout(r, ms)); }
+
+async function translateWord(text, attempt){
+  attempt = attempt || 0;
+  const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q=' + encodeURIComponent(text);
+  try{
+    const res = await fetch(url);
+    if(!res.ok) throw new Error('http ' + res.status);
+    const data = await res.json();
+    let out = '';
+    if(Array.isArray(data) && Array.isArray(data[0])){
+      out = data[0].map(seg => (seg && seg[0]) ? seg[0] : '').join('').trim();
+    }
+    return out;
+  }catch(e){
+    if(attempt < 2){
+      await sleep(400 * (attempt + 1));
+      return translateWord(text, attempt + 1);
+    }
+    throw e;
+  }
+}
+
+async function fetchTranslation(item){
+  if(translations[item.id]) return translations[item.id];
+  const q = cleanWordForTranslation(item.w);
+  if(!q) return '—';
+  try{
+    let text = await translateWord(q);
+    if(!text) text = '؟';
+    translations[item.id] = text;
+    saveTranslations(); // fire and forget, cached forever so this word never needs re-fetching
+    return text;
+  }catch(e){
+    return null; // signal failure without caching
+  }
+}
+
+// Builds (and caches) a correct Arabic translation plus 4 wrong Arabic
+// options for a review quiz, by translating other real words from the list
+// and retrying until 4 distinct, valid distractors are found.
+async function fetchQuizData(item){
+  const correct = await fetchTranslation(item);
+  if(!correct) return null;
+
+  // Reuse a cached distractor set if we already built one for this word.
+  if(quizzes[item.id] && Array.isArray(quizzes[item.id].distractorIds) && quizzes[item.id].distractorIds.length === 4){
+    const cachedTexts = [];
+    for(const did of quizzes[item.id].distractorIds){
+      const dItem = MASTER[did];
+      if(!dItem) continue;
+      const t = await fetchTranslation(dItem);
+      if(t) cachedTexts.push(t);
+    }
+    if(cachedTexts.length === 4) return { correct: correct, distractors: cachedTexts };
+  }
+
+  const usedTexts = new Set([correct]);
+  const distractorIds = [];
+  const distractorTexts = [];
+  const pool = shuffle(MASTER.filter(w => w.id !== item.id && w.w && w.w.trim() !== '' && w.lv === item.lv));
+  const backupPool = shuffle(MASTER.filter(w => w.id !== item.id && w.w && w.w.trim() !== '' && w.lv !== item.lv));
+  const candidates = pool.concat(backupPool);
+
+  for(const cand of candidates){
+    if(distractorTexts.length >= 4) break;
+    const t = await fetchTranslation(cand);
+    if(!t || t === '؟' || t === '—' || usedTexts.has(t)) continue;
+    usedTexts.add(t);
+    distractorIds.push(cand.id);
+    distractorTexts.push(t);
+  }
+
+  if(distractorTexts.length < 4) return null;
+
+  quizzes[item.id] = { distractorIds: distractorIds };
+  saveQuizzes();
+  return { correct: correct, distractors: distractorTexts };
+}
+
+// Renders the translation into a target box element, showing a loading state first.
+async function renderTranslationInto(boxId, item){
+  const box = document.getElementById(boxId);
+  if(!box) return;
+  if(translations[item.id]){
+    box.innerHTML = '<div class="translation-word">' + translations[item.id] + '</div>';
+    return;
+  }
+  box.innerHTML = '<div class="translation-loading">...جارِ الترجمة</div>';
+  const text = await fetchTranslation(item);
+  // Guard: only update if the box is still showing the loading state for this same word
+  // (user may have flipped/moved to another card while the request was in flight)
+  if(!box.isConnected) return;
+  if(text === null){
+    box.innerHTML = '<div class="translation-error">تعذّر جلب الترجمة — تحقق من الاتصال بالإنترنت</div>' +
+      '<button type="button" class="btn btn-ghost" style="margin-top:10px;" onclick="event.stopPropagation(); renderTranslationInto(\'' + boxId + '\', learnQueue[learnPos])">إعادة المحاولة</button>';
+  } else {
+    box.innerHTML = '<div class="translation-word">' + text + '</div>';
+  }
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+function currentLevelForIndex(i){
+  const w = MASTER[Math.min(i, TOTAL-1)];
+  return w ? w.lv : "B2";
+}
+
+function dueCards(){
+  const t = todayStr();
+  return Object.keys(cards).filter(id => cards[id].nextReview <= t).map(id=>parseInt(id));
+}
+
+function renderHome(){
+  document.getElementById('loadingBox').style.display='none';
+  document.getElementById('homeView').style.display='block';
+
+  const learnedCount = Object.keys(cards).length;
+  document.getElementById('learnedCount').textContent = learnedCount;
+  document.getElementById('progText').textContent = learnedCount + " / " + TOTAL;
+  const pct = Math.round((learnedCount/TOTAL)*100);
+  document.getElementById('progPct').textContent = pct + "%";
+  document.getElementById('progBar').style.width = pct + "%";
+  document.getElementById('levelPill').textContent = currentLevelForIndex(progress.nextIndex);
+  document.getElementById('streakCount').textContent = stats.streak || 0;
+
+  const due = dueCards();
+  document.getElementById('dueCount').textContent = due.length;
+
+  const boxCounts = {1:0,2:0,3:0,4:0,5:0};
+  Object.values(cards).forEach(c => { boxCounts[c.box] = (boxCounts[c.box]||0)+1; });
+  document.getElementById('box1n').textContent = boxCounts[1];
+  document.getElementById('box2n').textContent = boxCounts[2];
+  document.getElementById('box3n').textContent = boxCounts[3];
+  document.getElementById('box4n').textContent = boxCounts[4];
+  document.getElementById('box5n').textContent = boxCounts[5];
+
+  document.getElementById('dailyVal').textContent = settings.dailyCount;
+
+  const t = todayStr();
+  const doneToday = progress.lastLearnDate === t && progress.todayLearnedIds && progress.todayLearnedIds.length>0;
+  document.getElementById('todayDoneMsg').style.display = doneToday ? 'block' : 'none';
+  document.getElementById('startLearnBtn').textContent = doneToday ? 'أضف المزيد لهذا اليوم' : 'ابدأ حفظ كلمات جديدة';
+
+  document.getElementById('startReviewBtn').disabled = due.length===0;
+  document.getElementById('startReviewBtn').textContent = due.length>0 ? ('راجع الكلمات المستحقة الآن ('+due.length+')') : 'لا توجد مراجعة مستحقة';
+}
+
+function goHome(){
+  document.querySelectorAll('.session').forEach(s=>s.classList.remove('active'));
+  document.getElementById('homeView').style.display='block';
+  renderHome();
+}
+
+function hideHomeShowSession(id){
+  document.getElementById('homeView').style.display='none';
+  document.querySelectorAll('.session').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* ---------- LEARN SESSION ---------- */
+let learnQueue = [];
+let learnPos = 0;
+let learnNotes = {};
+
+function startLearnSession(){
+  const n = settings.dailyCount;
+  learnQueue = [];
+  let idx = progress.nextIndex;
+  while(learnQueue.length < n && idx < TOTAL){
+    learnQueue.push(MASTER[idx]);
+    idx++;
+  }
+  if(learnQueue.length===0){
+    showToast('لقد حفظت كل كلمات القائمة! 🎉');
+    return;
+  }
+  learnPos = 0;
+  learnNotes = {};
+  hideHomeShowSession('learnView');
+  renderLearnCard();
+}
+
+function renderLearnCard(){
+  const item = learnQueue[learnPos];
+  document.getElementById('learnCard').classList.remove('flipped');
+  document.getElementById('learnWord').textContent = item.w;
+  document.getElementById('learnPos').textContent = item.p;
+  document.getElementById('learnLevelTab').textContent = item.lv;
+  document.getElementById('learnNote').value = learnNotes[item.id] || '';
+  document.getElementById('learnCounter').textContent = (learnPos+1) + " / " + learnQueue.length;
+  document.getElementById('learnNextBtn').textContent = (learnPos === learnQueue.length-1) ? 'أنهيت حفظ اليوم ✓' : 'التالية ›';
+  document.getElementById('learnTranslationBox').innerHTML = '<div class="translation-loading">...جارِ الترجمة</div>';
+}
+
+function flipLearnCard(){
+  const card = document.getElementById('learnCard');
+  const wasFlipped = card.classList.contains('flipped');
+  card.classList.toggle('flipped');
+  if(!wasFlipped){
+    renderTranslationInto('learnTranslationBox', learnQueue[learnPos]);
+  }
+}
+
+document.getElementById('learnNextBtn').addEventListener('click', async ()=>{
+  const item = learnQueue[learnPos];
+  const noteVal = document.getElementById('learnNote').value;
+  if(noteVal) learnNotes[item.id] = noteVal;
+
+  if(learnPos < learnQueue.length-1){
+    learnPos++;
+    renderLearnCard();
+  } else {
+    // finish today's batch: commit to cards store
+    const t = todayStr();
+    learnQueue.forEach(w=>{
+      cards[w.id] = {
+        box: 1,
+        nextReview: addDays(t, BOX_INTERVAL_DAYS[1]),
+        note: learnNotes[w.id] || ''
+      };
+    });
+    progress.nextIndex = progress.nextIndex + learnQueue.length;
+    progress.lastLearnDate = t;
+    progress.todayLearnedIds = learnQueue.map(w=>w.id);
+
+    // streak
+    if(stats.lastActiveDate !== t){
+      const yesterday = addDays(t, -1);
+      stats.streak = (stats.lastActiveDate === yesterday) ? (stats.streak||0)+1 : 1;
+      stats.lastActiveDate = t;
+    }
+
+    await saveCards();
+    await saveProgress();
+    await saveStats();
+
+    document.getElementById('finishSummary').textContent = 'حفظت ' + learnQueue.length + ' كلمة جديدة اليوم';
+    hideHomeShowSession('finishView');
+  }
+});
+
+function finishToReview(){
+  // review just-learned words first as reinforcement, prioritized, then other due
+  startReviewSession(true);
+}
+
+/* ---------- REVIEW SESSION ---------- */
+let reviewQueue = [];
+let reviewPos = 0;
+
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+function startReviewSession(includeJustLearned){
+  let ids;
+  if(includeJustLearned){
+    const justLearned = progress.todayLearnedIds || [];
+    const otherDue = dueCards().filter(id => !justLearned.includes(id));
+    ids = justLearned.concat(shuffle(otherDue));
+  } else {
+    ids = shuffle(dueCards());
+  }
+  if(ids.length===0){
+    hideHomeShowSession('reviewEmptyView');
+    return;
+  }
+  reviewQueue = ids.map(id => Object.assign({id}, MASTER[id]));
+  reviewPos = 0;
+  hideHomeShowSession('reviewView');
+  renderReviewCard();
+}
+
+function startFreeReview(){
+  const ids = shuffle(Object.keys(cards).map(id=>parseInt(id)));
+  if(ids.length===0){
+    hideHomeShowSession('reviewEmptyView');
+    return;
+  }
+  reviewQueue = ids.map(id => Object.assign({id}, MASTER[id]));
+  reviewPos = 0;
+  hideHomeShowSession('reviewView');
+  renderReviewCard();
+}
+
+let reviewAnswered = false;
+let reviewAnswerCorrect = null;
+
+function renderReviewCard(){
+  const item = reviewQueue[reviewPos];
+  document.getElementById('reviewCard').classList.remove('flipped');
+  document.getElementById('reviewWord').textContent = item.w;
+  document.getElementById('reviewPos').textContent = item.p;
+  document.getElementById('reviewLevelTab').textContent = item.lv;
+  document.getElementById('reviewNote').value = (cards[item.id] && cards[item.id].note) || '';
+  document.getElementById('reviewCounter').textContent = (reviewPos+1) + " / " + reviewQueue.length;
+  document.getElementById('reviewQuizBox').innerHTML = '<div class="translation-loading">...جارِ تحضير الخيارات</div>';
+  reviewAnswered = false;
+  reviewAnswerCorrect = null;
+  const nextBtn = document.getElementById('reviewNextBtn');
+  nextBtn.disabled = true;
+  nextBtn.textContent = 'اختر الإجابة الصحيحة أولاً';
+}
+
+async function flipReviewCard(){
+  const card = document.getElementById('reviewCard');
+  const wasFlipped = card.classList.contains('flipped');
+  card.classList.toggle('flipped');
+  if(wasFlipped || reviewAnswered) return;
+
+  const item = reviewQueue[reviewPos];
+  const box = document.getElementById('reviewQuizBox');
+  const data = await fetchQuizData(item);
+  // Guard: only update if the box is still showing the loading state for this same word
+  if(!box.isConnected) return;
+  if(!data){
+    box.innerHTML = '<div class="translation-error">تعذّر تحضير الخيارات — تحقق من الاتصال بالإنترنت</div>' +
+      '<button type="button" class="btn btn-ghost" style="margin-top:10px;" onclick="event.stopPropagation(); retryReviewQuiz()">إعادة المحاولة</button>';
+    return;
+  }
+  const options = shuffle([
+    { text: data.correct, correct: true },
+    { text: data.distractors[0], correct: false },
+    { text: data.distractors[1], correct: false },
+    { text: data.distractors[2], correct: false },
+    { text: data.distractors[3], correct: false }
+  ]);
+  box.innerHTML = '<div class="quiz-options">' +
+    options.map(o => '<button type="button" class="quiz-option" data-correct="' + o.correct + '" onclick="event.stopPropagation(); selectQuizOption(this)">' + o.text + '</button>').join('') +
+    '</div>';
+}
+
+async function retryReviewQuiz(){
+  const box = document.getElementById('reviewQuizBox');
+  box.innerHTML = '<div class="translation-loading">...جارِ تحضير الخيارات</div>';
+  const item = reviewQueue[reviewPos];
+  const data = await fetchQuizData(item);
+  if(!box.isConnected) return;
+  if(!data){
+    box.innerHTML = '<div class="translation-error">تعذّر تحضير الخيارات — تحقق من الاتصال بالإنترنت</div>' +
+      '<button type="button" class="btn btn-ghost" style="margin-top:10px;" onclick="event.stopPropagation(); retryReviewQuiz()">إعادة المحاولة</button>';
+    return;
+  }
+  const options = shuffle([
+    { text: data.correct, correct: true },
+    { text: data.distractors[0], correct: false },
+    { text: data.distractors[1], correct: false },
+    { text: data.distractors[2], correct: false },
+    { text: data.distractors[3], correct: false }
+  ]);
+  box.innerHTML = '<div class="quiz-options">' +
+    options.map(o => '<button type="button" class="quiz-option" data-correct="' + o.correct + '" onclick="event.stopPropagation(); selectQuizOption(this)">' + o.text + '</button>').join('') +
+    '</div>';
+}
+
+function selectQuizOption(btn){
+  if(reviewAnswered) return;
+  reviewAnswered = true;
+  const isCorrect = btn.getAttribute('data-correct') === 'true';
+  reviewAnswerCorrect = isCorrect;
+  const allBtns = btn.parentElement.querySelectorAll('.quiz-option');
+  allBtns.forEach(b=>{
+    b.disabled = true;
+    if(b.getAttribute('data-correct') === 'true') b.classList.add('correct');
+    else if(b === btn) b.classList.add('wrong');
+  });
+  const nextBtn = document.getElementById('reviewNextBtn');
+  nextBtn.disabled = false;
+  nextBtn.textContent = (reviewPos === reviewQueue.length-1) ? 'أنهيت المراجعة ✓' : 'التالية ›';
+}
+
+async function answerReview(remembered){
+  const item = reviewQueue[reviewPos];
+  const noteVal = document.getElementById('reviewNote').value;
+  const c = cards[item.id] || {box:1, nextReview: todayStr(), note:''};
+  c.note = noteVal;
+  const t = todayStr();
+  if(remembered){
+    c.box = Math.min(5, (c.box||1)+1);
+  } else {
+    c.box = 1;
+  }
+  c.nextReview = addDays(t, BOX_INTERVAL_DAYS[c.box]);
+  cards[item.id] = c;
+  await saveCards();
+
+  if(reviewPos < reviewQueue.length-1){
+    reviewPos++;
+    renderReviewCard();
+  } else {
+    await saveProgress();
+    showToast('أحسنت! أنهيت المراجعة 🌿');
+    goHome();
+  }
+}
+
+document.getElementById('reviewNextBtn').addEventListener('click', ()=>{
+  if(!reviewAnswered) return;
+  answerReview(reviewAnswerCorrect);
+});
+
+/* ---------- HOME CONTROLS ---------- */
+document.getElementById('startLearnBtn').addEventListener('click', startLearnSession);
+document.getElementById('startReviewBtn').addEventListener('click', ()=>startReviewSession(false));
+document.getElementById('reviewAnyBtn').addEventListener('click', startFreeReview);
+document.getElementById('incBtn').addEventListener('click', ()=>{
+  settings.dailyCount = Math.min(50, settings.dailyCount+1);
+  document.getElementById('dailyVal').textContent = settings.dailyCount;
+  saveSettings();
+});
+document.getElementById('decBtn').addEventListener('click', ()=>{
+  settings.dailyCount = Math.max(3, settings.dailyCount-1);
+  document.getElementById('dailyVal').textContent = settings.dailyCount;
+  saveSettings();
+});
+
+/* ---------- INIT ---------- */
+(async function init(){
+  await loadAll();
+  renderHome();
+})();
+</script>
+</body>
+</html>
